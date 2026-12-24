@@ -28,6 +28,8 @@ for (const a of document.querySelectorAll("[data-repo]")) a.href = REPO + a.data
   film.addEventListener("play", () => $("stage").classList.remove("fresh"));
   film.addEventListener("click", toggle);
   $("film-play").onclick = toggle;
+  $("film-mute").onclick = () => { film.muted = !film.muted; };
+  film.addEventListener("volumechange", () => { $("film-mute").textContent = film.muted ? "Unmute" : "Mute"; });
 
   // Full screen takes the whole player, controls included. An iPhone can only do it with the bare video, in its own player.
   const inFull = () => (document.fullscreenElement ?? document.webkitFullscreenElement) === player;

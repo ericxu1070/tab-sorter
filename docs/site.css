@@ -141,7 +141,7 @@ video[controls] { height: calc(56.25cqw + 110px); aspect-ratio: auto; object-pos
 .said summary:hover { color: var(--ink); }
 .said ol { columns: 280px 3; gap: 40px; margin-top: 12px; }
 .said li { padding: 3px 0; break-inside: avoid; }
-#film-play { min-width: 92px; }
+#film-play, #film-mute { min-width: 92px; }
 #film-seek { flex: 1; --done: 0%; min-width: 0; height: 24px; padding: 0; border: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; }
 #film-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blue) var(--done), var(--line) var(--done)); }
 #film-seek::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blue) var(--done), var(--line) var(--done)); }
@@ -201,7 +201,7 @@ footer span { margin-right: auto; }
   .pile { height: 190px; }
   .cloud { top: 8px; width: 120px; } .cloud + .cloud { top: 64px; width: 84px; }
   .lede { font-size: 17px; }
-  #film-bar { flex-wrap: wrap; } #film-seek { flex: 1 0 100%; order: -1; } #film-full { margin-left: auto; }
+  #film-bar { flex-wrap: wrap; } #film-seek { flex: 1 0 calc(100% - 100px); } #film-seek, #film-time { order: -1; } #film-full { margin-left: auto; }
   .fresh::before { width: 64px; height: 64px; margin: -32px; border-radius: 18px; } .fresh::after { width: 20px; height: 24px; margin: -12px -8px; }
   .pile::before { bottom: -130px; width: 260px; }
   .promises { grid-template-columns: minmax(0, 1fr); }

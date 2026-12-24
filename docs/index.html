@@ -75,16 +75,17 @@
 
   <section id="watch">
     <h2>See it work</h2>
-    <!-- The video is silent and its words are in the picture, along the bottom edge. Nothing may be drawn over them:
+    <!-- The video has music but no speech, and its words are in the picture, along the bottom edge. Nothing may be drawn over them:
          no captions track, and controls only ever under the picture. -->
     <div id="player">
-    <div id="stage"><video id="film" controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080" aria-label="TabsForTabs in 54 seconds, without sound" aria-describedby="film-said">
+    <div id="stage"><video id="film" controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080" aria-label="TabsForTabs in 54 seconds, with music and no speech" aria-describedby="film-said">
       <source src="media/launch.mp4" type="video/mp4">
     </video></div>
     <div id="film-bar" hidden>
       <button id="film-play" class="plain">Play</button>
       <input id="film-seek" type="range" min="0" max="54" step="0.1" value="0" aria-label="Position in the video">
       <span id="film-time">0:00 / 0:54</span>
+      <button id="film-mute" class="plain">Mute</button>
       <button id="film-full" class="plain">Full screen</button>
     </div>
     </div>

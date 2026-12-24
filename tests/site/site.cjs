@@ -137,6 +137,11 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
       ok("pause button", await labelled("Pause"));
       await page.click("#film-play");
       ok("paused", await labelled("Play") && await film.evaluate((v) => v.paused));
+      const says = (muted, name) => page.waitForFunction(([muted, name]) => document.querySelector("#film").muted === muted && document.querySelector("#film-mute").textContent === name, [muted, name], { timeout: 3000 }).then(() => true, () => false);
+      await page.click("#film-mute");
+      const loud = await says(false, "Mute");
+      await page.click("#film-mute");
+      ok("mute button turns the music off and on", loud && await says(true, "Unmute"));
       await page.focus("#film-seek"); await page.keyboard.press("End"); await page.keyboard.press("Home");
       ok("slider moves the video", await film.evaluate((v) => v.currentTime < 0.2));
       await page.click("#film-full");
