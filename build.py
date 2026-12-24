@@ -9,7 +9,8 @@ import argparse, json, pathlib, re, shutil, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PAGES = ["popup.html", "welcome.html", "import.html"]
-EXTENSION = ["backup.js", "import.html", "import.js", "links.js", "popup.css", "popup.html", "popup.js", "profiles.js", "rules.js", "sites.js", "sort.js",
+LOCALES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("_locales/*/messages.json"))
+EXTENSION = [*LOCALES, "backup.js", "i18n.js", "import.html", "import.js", "links.js", "popup.css", "popup.html", "popup.js", "profiles.js", "rules.js", "sites.js", "sort.js",
              "theme.css", "welcome.css", "welcome.html", "welcome.js", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png",
              "icons/icon.svg", "LICENSE", "THIRD_PARTY.md"]
 SOURCE = [*EXTENSION, "manifest.json", "build.py", "update-sites.py", "README.md", "PRIVACY.md", "AGENTS.md", "CLAUDE.md", ".gitignore", ".github", "design", "docs", "icons", "tests"]

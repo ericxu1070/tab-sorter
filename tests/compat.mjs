@@ -1,6 +1,6 @@
 import {browser,ok,until,sleep,EXT} from './lib.mjs'; import {cpSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'; import {join} from 'node:path'; import {createServer} from 'node:http';
 // A browser without the feature: the same extension without the permission has no chrome.tabGroups at all.
-const bare=join(process.cwd(),'bare');mkdirSync(bare);for(const f of ['icons','backup.js','import.html','import.js','links.js','popup.css','popup.html','popup.js','profiles.js','rules.js','sites.js','sort.js','theme.css','welcome.css','welcome.html','welcome.js','manifest.json'])cpSync(join(EXT,f),join(bare,f),{recursive:true});
+const bare=join(process.cwd(),'bare');mkdirSync(bare);for(const f of ['icons','_locales','backup.js','i18n.js','import.html','import.js','links.js','popup.css','popup.html','popup.js','profiles.js','rules.js','sites.js','sort.js','theme.css','welcome.css','welcome.html','welcome.js','manifest.json'])cpSync(join(EXT,f),join(bare,f),{recursive:true});
 const m=JSON.parse(readFileSync(join(bare,'manifest.json')));m.permissions=m.permissions.filter(p=>p!=='tabGroups');writeFileSync(join(bare,'manifest.json'),JSON.stringify(m));
 let b;try{b=await browser(9383,{ext:bare,setup:false});
  const w=await b.connect(t=>t.url.endsWith('/welcome.html')); ok('setup explains when tab groups are missing',await until(()=>w(`typeof explain==='function'&&!$('unsupported').hidden&&$('who').hidden`)));

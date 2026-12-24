@@ -3,51 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Set up TabsForTabs</title>
+<title data-t="setup_title"></title>
 <link rel="icon" href="icons/icon.svg">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
-<nav aria-label="Setup steps">
-  <button class="step" id="to-who">You</button>
-  <button class="step" id="to-groups" disabled>Your groups</button>
-  <button class="step" id="to-done" disabled>Done</button>
+<nav data-t-label="setup_steps">
+  <button class="step" id="to-who" data-t="step_you"></button>
+  <button class="step" id="to-groups" disabled data-t="step_groups"></button>
+  <button class="step" id="to-done" disabled data-t="step_done"></button>
 </nav>
 <main>
   <section id="unsupported" hidden>
-    <h1 tabindex="-1">No tab groups in this browser</h1>
-    <p class="lede">This browser doesn't offer tab groups to extensions, so TabsForTabs can't sort your tabs in it.</p>
-    <button id="request" class="make">Ask for support</button>
+    <h1 tabindex="-1" data-t="no_groups_browser"></h1>
+    <p class="lede" data-t="no_groups"></p>
+    <button id="request" class="make" data-t="ask_support"></button>
   </section>
   <section id="who">
-    <h1 tabindex="-1">What are your tabs mostly for?</h1>
-    <p class="lede">Pick the closest one. You can change every group next.</p>
-    <p class="reads">TabsForTabs reads the address and title of your open tabs to pick a group. It saves your settings, the sites you teach it and your last few changes in this browser, and makes no network requests. <a href="https://ericxu1070.github.io/tab-sorter/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+    <h1 tabindex="-1" data-t="setup_question"></h1>
+    <p class="lede" data-t="setup_question_about"></p>
+    <p class="reads"><span data-t="reads"></span> <a href="https://ericxu1070.github.io/tab-sorter/privacy.html" target="_blank" rel="noopener" data-t="privacy_policy"></a></p>
     <div id="profiles"></div>
     <button id="keep" class="quiet"></button>
   </section>
   <section id="groups" hidden>
     <h1 tabindex="-1" id="groups-title"></h1>
-    <p class="lede">Tabs land in these as they open. Untick what you don't need.</p>
+    <p class="lede" data-t="pick_about"></p>
     <ul id="picked"></ul>
-    <h2 id="more-title">Add more</h2>
+    <h2 id="more-title" data-t="add_more"></h2>
     <div id="more" class="chips"></div>
-    <footer><button id="back" class="plain">Back</button><button id="go" class="make"></button></footer>
+    <footer><button id="back" class="plain" data-t="back"></button><button id="go" class="make"></button></footer>
   </section>
   <section id="done" hidden>
     <h1 tabindex="-1" id="done-title"></h1>
     <div id="result" class="chips"></div>
     <dl>
-      <div><dt>Wrong group?</dt><dd>Drag the tab to the right one. Its site goes there from then on.</dd></div>
-      <div><dt>Want a new group?</dt><dd>Click the TabsForTabs icon and make one from the site you're on.</dd></div>
-      <div><dt>Lots of tabs from one site?</dt><dd>Two or more get their own group automatically.</dd></div>
-      <div><dt>Changed your mind?</dt><dd>Click the TabsForTabs icon. Undo is right there.</dd></div>
+      <div><dt data-t="tip_wrong"></dt><dd data-t="tip_wrong_about"></dd></div>
+      <div><dt data-t="tip_new"></dt><dd data-t="tip_new_about"></dd></div>
+      <div><dt data-t="tip_many"></dt><dd data-t="tip_many_about"></dd></div>
+      <div><dt data-t="tip_undo"></dt><dd data-t="tip_undo_about"></dd></div>
     </dl>
-    <p class="more"><button id="feedback" class="link">Send feedback</button><button id="source" class="link">TabsForTabs is free and open source</button></p>
-    <footer><button id="close" class="make">Start browsing</button></footer>
+    <p class="more"><button id="feedback" class="link" data-t="feedback"></button><button id="source" class="link" data-t="open_source"></button></p>
+    <footer><button id="close" class="make" data-t="start_browsing"></button></footer>
   </section>
 </main>
+<script src="i18n.js"></script>
 <script src="sites.js"></script>
 <script src="rules.js"></script>
 <script src="profiles.js"></script>

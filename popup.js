@@ -26,7 +26,7 @@ async function render() {
   if ($("app").hidden) return;
   const { id: windowId, incognito } = await chrome.windows.getCurrent();
   // Zen hides its empty tab from extensions, so there may be none.
-  const [tab = { windowId, incognito, groupId: -1, title: "New tab" }] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const [tab = { windowId, incognito, groupId: -1, title: say("new_tab") }] = await chrome.tabs.query({ active: true, currentWindow: true });
   here = tab;
   const everywhere = await chrome.tabGroups.query({});
   const all = onRecord(everywhere, seen?.pending);
@@ -39,8 +39,7 @@ async function render() {
   const picked = (many ? selected : [tab]).filter((t) => !t.pinned && isWhole(t));
   const lead = [tab, ...picked].find((t) => picked.some((p) => p.id === t.id) && newGroupFor(t)) ?? tab; // names a new group
   const which = many ? [lead.id, ...picked.map((t) => t.id).filter((id) => id !== lead.id)] : tab.id;
-  const these = picked.length === 1 ? "this tab" : `these ${picked.length} tabs`;
-  $("page").textContent = many ? `${selected.length} tabs selected` : tab.title;
+  $("page").textContent = many ? sayN("tabs_selected", selected.length) : tab.title;
   $("dot").className = current ? "on" : "";
   if (current) paint($("dot"), current.color);
 
@@ -51,7 +50,7 @@ async function render() {
     const shared = many ? open.find((g) => picked.length && picked.every((t) => t.groupId === g.id)) : current; // the group they are all in
     const inIt = isAt(shared?.title, fresh);
     $("make").disabled = inIt || !picked.length;
-    $("make").textContent = inIt ? `Already in ${shared.title}` : `Make ${fresh.title} a group${many && picked.length ? ` with ${these}` : ""}`;
+    $("make").textContent = inIt ? say("already_in", shared.title) : many && picked.length ? sayN("make_group_with", picked.length, fresh.title) : say("make_group", fresh.title);
     paint($("make"), colorFor(fresh.title));
     $("make").onclick = () => send({ assign: which });
 
@@ -67,19 +66,18 @@ async function render() {
         return button;
       }),
     );
-    $("or").textContent = `${shared ? "Move" : "Or move"} ${many && picked.length ? these : "it"} to`;
+    $("or").textContent = many && picked.length ? sayN(shared ? "move_tabs_to" : "or_move_tabs_to", picked.length) : say(shared ? "move_to" : "or_move_to");
     // These two are about the group of the tab you are looking at, so with more tabs selected they say which.
     $("manage").hidden = !current?.title;
-    $("manage").className = many ? "many" : "";
-    $("rename").textContent = many ? `Rename ${current?.title}` : "Rename";
-    $("delete").textContent = many ? `Delete ${current?.title}, keep tabs` : "Delete, keep tabs";
+    $("rename").textContent = many ? say("rename_named", current?.title) : say("rename");
+    $("delete").textContent = many ? say("delete_named", current?.title) : say("delete_keep");
     $("naming").hidden = true;
-    $("taken").textContent = current && !same(shown, current.title) ? `Another group is already called ${shown}, so this one still counts as ${current.title}.` : "";
+    $("taken").textContent = current && !same(shown, current.title) ? say("name_shared", shown, current.title) : "";
     const reach = new Set(all.filter((g) => !tab.incognito && same(g.title, current?.title)).map((g) => g.windowId));
     if (reach.size > 1) for (const w of await chrome.windows.getAll()) if (w.incognito) reach.delete(w.id); // private windows are left alone
     const elsewhere = reach.delete(chrome.windows.WINDOW_ID_NONE); // in an Opera workspace you aren't in
     const windows = reach.size;
-    $("reach").textContent = elsewhere ? "Renames or deletes it in your other workspaces too." : windows > 1 ? `Renames or deletes it in ${windows} windows.` : "";
+    $("reach").textContent = elsewhere ? say("reach_workspaces") : windows > 1 ? sayN("reach_windows", windows) : "";
     $("reach").hidden = !$("reach").textContent;
     $("delete").onclick = () => send({ remove: current.title, forget: true });
     $("rename").onclick = () => {
@@ -93,14 +91,14 @@ async function render() {
       const title = $("name").value.trim();
       if (!title || title === current.title) return render();
       if (!same(title, current.title) && [...colors.keys(), ...prefs.off].some((t) => same(t, title))) {
-        $("taken").textContent = `You already have a group called ${title}.`;
+        $("taken").textContent = say("name_taken", title);
         return;
       }
       send({ rename: current.title, title });
     };
     const key = learnKey(tab.url);
-    $("hint").textContent = many ? hintFor(selected, picked) : tab.pinned ? "Unpin this tab to group it." : !isWhole(tab) ? "Tabs in split view can't be grouped." : tab.incognito ? "Private tabs aren't remembered." : key ? `New tabs from ${keyName(key)} will follow${prefs.paused ? " once setup is finished" : ""}.` : "This site covers too many topics, so only this tab moves.";
-    if (pairs && picked.length === 1 && !tab.incognito) $("hint").textContent += " This browser only shows a group once it has two tabs.";
+    $("hint").textContent = many ? hintFor(selected, picked) : tab.pinned ? say("is_pinned") : !isWhole(tab) ? say("is_split") : tab.incognito ? say("is_private") : key ? say(prefs.paused ? "follow_later" : "follow", keyName(key)) : say("too_mixed");
+    if (pairs && picked.length === 1 && !tab.incognito) $("hint").textContent += ` ${say("needs_two")}`;
   }
 
   $("finish").hidden = !prefs.paused;
@@ -111,13 +109,13 @@ async function render() {
   $("learned").replaceChildren(
     ...sites.map(([key, { title, color }]) => {
       const row = el("li");
-      const forget = Object.assign(el("button", "", "Forget"), { ariaLabel: `Forget ${keyName(key)}` });
+      const forget = Object.assign(el("button", "", say("forget")), { ariaLabel: say("forget_named", keyName(key)) });
       forget.onclick = () => send({ forget: key });
       row.append(Object.assign(el("span", "", keyName(key)), { title: keyName(key) }), chip("span", title, groupColors().get(title) ?? color), forget);
       return row;
     }),
   );
-  if (!sites.length) $("learned").append(el("li", "hint", "None yet. Drag a tab into a group, or use the buttons above."));
+  if (!sites.length) $("learned").append(el("li", "hint", say("none_taught")));
 
   $("groups").replaceChildren(
     ...[...new Map([...prefs.off.map((title) => [title, colorFor(title)]), ...groupColors()])].map(([title, color]) => {
@@ -141,18 +139,16 @@ function hintFor(selected, picked) {
   const keys = [...new Set(picked.map((t) => learnKey(t.url)).filter(Boolean))].map(keyName);
   const pinned = selected.filter((t) => t.pinned).length;
   const split = selected.length - picked.length - pinned;
-  const stay = [pinned && `${pinned} pinned`, split && `${split} in split view`].filter(Boolean).join(" and ");
-  const sites = keys.length > 2 ? `these ${keys.length} sites` : keys.join(" and ");
-  const later = prefs.paused ? " once setup is finished" : "";
-  const says = !picked.length ? "" : selected[0].incognito ? "Private tabs aren't remembered." : keys.length ? `New tabs from ${sites} will follow${later}.` : "These sites cover too many topics, so only these tabs move.";
-  return [says, stay && `Not moving ${stay}.`].filter(Boolean).join(" ");
+  const follow = prefs.paused ? "follow_later" : "follow";
+  const says = !picked.length ? "" : selected[0].incognito ? say("is_private") : keys.length > 2 ? sayN(`${follow}_sites`, keys.length) : keys.length ? say(follow, listOut(keys)) : say("too_mixed_many");
+  return [says, pinned && sayN("stay_pinned", pinned), split && sayN("stay_split", split)].filter(Boolean).join(" ");
 }
 
 const ago = (at) => {
   const minutes = Math.floor((Date.now() - at) / 60000);
-  if (minutes < 1) return "now";
-  if (minutes < 60) return `${minutes} min`;
-  return minutes < 1440 ? `${Math.floor(minutes / 60)} h` : `${Math.floor(minutes / 1440)} d`;
+  if (minutes < 1) return say("now");
+  if (minutes < 60) return say("minutes_ago", minutes);
+  return minutes < 1440 ? say("hours_ago", Math.floor(minutes / 60)) : say("days_ago", Math.floor(minutes / 1440));
 };
 
 async function drawHistory() {
@@ -160,14 +156,14 @@ async function drawHistory() {
   // The bar is for what you just did. After an hour it would only be in the way.
   const latest = steps[0] && Date.now() - steps[0].at < 3600000 ? steps[0] : undefined;
   $("undo").hidden = !latest && !undone;
-  $("last").textContent = $("last").title = undone || [latest?.label, latest?.note].filter(Boolean).join(". ");
+  $("last").textContent = $("last").title = undone || (latest?.note ? say("label_note", latest.label, latest.note) : (latest?.label ?? ""));
   $("undo").lastElementChild.hidden = !!undone;
   $("undo").lastElementChild.onclick = () => send({ undo: latest.id });
   $("recent").hidden = !steps.length;
   $("steps").replaceChildren(
     ...steps.map(({ id, label, at }) => {
       const row = el("li");
-      const button = Object.assign(el("button", "", "Undo"), { ariaLabel: `Undo ${label}` });
+      const button = Object.assign(el("button", "", say("undo")), { ariaLabel: say("undo_named", label) });
       button.onclick = () => send({ undo: id });
       row.append(Object.assign(el("span", "", label), { title: label }), el("small", "", ago(at)), button);
       return row;

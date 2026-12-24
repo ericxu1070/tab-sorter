@@ -49,7 +49,8 @@ eq('google keeps mail safe',N.newGroupFor({url:'https://www.google.com/search?q=
 eq('chrome page has none',N.newGroupFor({url:'chrome://settings',title:''}),undefined);
 eq('unknown site falls to its name',N.ruleFor({url:'https://a.newblog.example/',title:''}),'Newblog'); eq('sign-in left alone',N.ruleFor({url:'https://login.newblog.example/',title:''}),undefined);
 eq('nobody picked: everyday groups',new Function('chrome',readFileSync(EXT+'/sites.js','utf8')+readFileSync(EXT+'/rules.js','utf8')+';return fallback===EVERYDAY&&prefs.groups===null&&!inUse("School")&&inUse("Travel")')(chromeStub),true);
-const B=new Function('chrome',sites+src+readFileSync(EXT+'/backup.js','utf8')+';return {readBackup,makeBackup,prefs}')({...chromeStub,runtime:{getManifest:()=>({version:'2.0'})}});
+const en=JSON.parse(readFileSync(EXT+'/_locales/en/messages.json','utf8')), say=(k,...p)=>en[k].message.replace(/\$(\d)/g,(_,i)=>p[i-1]);
+const B=new Function('chrome','say',sites+src+readFileSync(EXT+'/backup.js','utf8')+';return {readBackup,makeBackup,prefs}')({...chromeStub,runtime:{getManifest:()=>({version:'2.0'})}},say);
 Object.assign(B.prefs,{learned:{'github.com/a/b':{title:'Thesis',color:'red'},'file:/home/a/b%20c':{title:'X',color:'grey'},'devbox:4777':{title:'X',color:'blue'}},off:['News'],names:{Reading:'Papers'}});
 const file=B.makeBackup(), good=JSON.parse(file); eq('backup comes back the same',JSON.stringify(B.readBackup(file)),JSON.stringify(good.settings));
 const S=(o)=>JSON.stringify({...good,settings:{...good.settings,...o}});

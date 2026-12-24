@@ -18,20 +18,20 @@ function readBackup(text) {
   try {
     file = JSON.parse(text);
   } catch {
-    throw Error("That file isn't a TabsForTabs backup.");
+    throw Error(say("not_backup"));
   }
-  need(isObject(file) && file.app === "tab-sorter", "That file isn't a TabsForTabs backup.");
-  need(file.format === 1, "That backup comes from a newer TabsForTabs. Update this one first.");
+  need(isObject(file) && file.app === "tab-sorter", say("not_backup"));
+  need(file.format === 1, say("backup_newer"));
   const { settings } = file;
-  need(only(settings, BACKUP), "That backup is missing something, or has something extra.");
+  need(only(settings, BACKUP), say("backup_shape"));
   const { learned, off, names, siteNames, groups, perSite } = settings;
-  need(isObject(learned) && Object.keys(learned).length <= 20000, "The taught sites in that backup are damaged.");
+  need(isObject(learned) && Object.keys(learned).length <= 20000, say("backup_taught"));
   for (const [key, v] of Object.entries(learned))
-    need(isKey(key) && only(v, ["title", "color"]) && isTitle(v.title) && COLORS.includes(v.color), `The taught site "${key.slice(0, 60)}" in that backup is damaged.`);
-  need(Array.isArray(off) && off.length <= 5000 && off.every(isTitle), "The switched-off groups in that backup are damaged.");
-  need(isObject(names) && Object.entries(names).every(([title, name]) => isBuiltIn(title) && isTitle(name)), "The renamed groups in that backup are damaged.");
-  need(isObject(siteNames) && Object.entries(siteNames).every(([label, name]) => isKey(label) && !label.includes("/") && isTitle(name)), "The renamed groups in that backup are damaged.");
-  need(groups === null || (Array.isArray(groups) && groups.length > 0 && new Set(groups).size === groups.length && groups.every(isBuiltIn)), "The list of groups in that backup is damaged.");
-  need(typeof perSite === "boolean", "The repeat sites setting in that backup is damaged.");
+    need(isKey(key) && only(v, ["title", "color"]) && isTitle(v.title) && COLORS.includes(v.color), say("backup_site", key.slice(0, 60)));
+  need(Array.isArray(off) && off.length <= 5000 && off.every(isTitle), say("backup_off"));
+  need(isObject(names) && Object.entries(names).every(([title, name]) => isBuiltIn(title) && isTitle(name)), say("backup_names"));
+  need(isObject(siteNames) && Object.entries(siteNames).every(([label, name]) => isKey(label) && !label.includes("/") && isTitle(name)), say("backup_names"));
+  need(groups === null || (Array.isArray(groups) && groups.length > 0 && new Set(groups).size === groups.length && groups.every(isBuiltIn)), say("backup_groups"));
+  need(typeof perSite === "boolean", say("backup_repeat"));
   return { learned, off, names, siteNames, groups, perSite };
 }

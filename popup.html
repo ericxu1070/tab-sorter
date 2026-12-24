@@ -9,55 +9,56 @@
 </head>
 <body>
 <section id="unsupported" class="alone" hidden>
-  <h1>No tab groups here</h1>
-  <p>This browser doesn't offer tab groups to extensions, so TabsForTabs can't sort your tabs in it.</p>
-  <button id="request" class="make" style="--c: var(--blue)">Ask for support</button>
-  <button id="retry" class="plain">Try again</button>
+  <h1 data-t="no_groups_title"></h1>
+  <p data-t="no_groups"></p>
+  <button id="request" class="make" style="--c: var(--blue)" data-t="ask_support"></button>
+  <button id="retry" class="plain" data-t="try_again"></button>
 </section>
 <div id="app">
 <header><div class="tab"><i id="dot"></i><span id="page"></span></div></header>
 <main>
-  <button id="finish" class="make" style="--c: var(--yellow); margin-bottom: 16px" hidden>Finish setup</button>
+  <button id="finish" class="make" style="--c: var(--yellow); margin-bottom: 16px" hidden data-t="finish_setup"></button>
   <section id="here">
     <button id="make" class="make"></button>
     <p id="or" class="label"></p>
     <div id="chips" class="chips"></div>
     <p id="hint" class="hint"></p>
     <div id="manage">
-      <button id="rename" class="plain">Rename</button>
-      <button id="delete" class="plain">Delete, keep tabs</button>
+      <button id="rename" class="plain" data-t="rename"></button>
+      <button id="delete" class="plain" data-t="delete_keep"></button>
     </div>
     <form id="naming" hidden>
-      <input id="name" aria-label="Group name" autocomplete="off" maxlength="40">
-      <button class="plain">Save</button>
+      <input id="name" data-t-label="group_name" autocomplete="off" maxlength="40">
+      <button class="plain" data-t="save"></button>
     </form>
     <p id="reach" class="hint" hidden></p>
     <p id="taken" class="hint" role="alert"></p>
   </section>
-  <p id="nowhere" class="hint" hidden>Open a website to group it.</p>
+  <p id="nowhere" class="hint" hidden data-t="open_website"></p>
 </main>
-<div id="undo" class="undo" role="status" hidden><span id="last"></span><button>Undo</button></div>
+<div id="undo" class="undo" role="status" hidden><span id="last"></span><button data-t="undo"></button></div>
 <details id="advanced">
-  <summary>Advanced settings</summary>
-  <button id="sort" class="plain first">Sort all tabs now</button>
-  <label class="line"><span>Group repeat sites<small>2 or more tabs from one site get a group with its name</small></span><input type="checkbox" role="switch" id="perSite"></label>
+  <summary data-t="advanced"></summary>
+  <button id="sort" class="plain first" data-t="sort_now"></button>
+  <label class="line"><span><span data-t="repeat_sites"></span><small data-t="repeat_sites_about"></small></span><input type="checkbox" role="switch" id="perSite"></label>
   <div id="recent" hidden>
-    <p class="label">Recent changes <small>Undoing one also undoes the ones above it.</small></p>
+    <p class="label"><span data-t="recent"></span> <small data-t="recent_about"></small></p>
     <ul id="steps"></ul>
   </div>
-  <p class="label">Sites you taught it</p>
+  <p class="label" data-t="taught"></p>
   <ul id="learned"></ul>
-  <p class="label">Groups in use <small>Tap to turn off or on. Tabs stay open.</small></p>
+  <p class="label"><span data-t="in_use"></span> <small data-t="in_use_about"></small></p>
   <div id="groups" class="chips"></div>
-  <button id="setup" class="plain">Pick a different setup</button>
+  <button id="setup" class="plain" data-t="other_setup"></button>
   <div class="row">
-    <button id="export" class="plain">Export</button>
-    <button id="import" class="plain">Import</button>
-    <button id="reset" class="plain">Start over</button>
+    <button id="export" class="plain" data-t="export"></button>
+    <button id="import" class="plain" data-t="import"></button>
+    <button id="reset" class="plain" data-t="start_over"></button>
   </div>
 </details>
 </div>
-<footer><button id="feedback" class="link">Send feedback</button><button id="source" class="link">TabsForTabs is free and open source</button></footer>
+<footer><button id="feedback" class="link" data-t="feedback"></button><button id="source" class="link" data-t="open_source"></button></footer>
+<script src="i18n.js"></script>
 <script src="sites.js"></script>
 <script src="rules.js"></script>
 <script src="links.js"></script>

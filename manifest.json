@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "TabsForTabs",
   "version": "2.1",
-  "description": "Sorts tabs into named groups as they load, and learns when you drag a tab to another group.",
+  "default_locale": "en",
+  "description": "__MSG_ext_description__",
   "minimum_chrome_version": "123",
   "icons": {
     "16": "icons/icon-16.png",
@@ -18,6 +19,7 @@
   "background": {
     "service_worker": "sort.js",
     "scripts": [
+      "i18n.js",
       "sites.js",
       "rules.js",
       "profiles.js",

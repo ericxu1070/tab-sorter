@@ -1,7 +1,9 @@
 const $ = (id) => document.getElementById(id);
 const el = (tag, className = "", textContent = "") => Object.assign(document.createElement(tag), { className, textContent });
 const COLOR = new Map(RULES.map(([title, color]) => [title, color]));
-const chip = (tag, title, color = COLOR.get(title)) => {
+// Built-in groups are known by their English title and shown under the name they go by here.
+const builtIn = (tag, id) => chip(tag, nameOf(id), COLOR.get(id));
+const chip = (tag, title, color) => {
   const node = el(tag, "chip", title);
   node.style.setProperty("--c", `var(--${color})`);
   return node;
@@ -38,7 +40,7 @@ function drawGroups() {
         drawButton();
       };
       const name = el("span", "name");
-      name.append(chip("span", title));
+      name.append(builtIn("span", title));
       label.append(name, el("span", "about", ABOUT[title] ?? ""), box);
       const row = el("li");
       row.append(label);
@@ -49,7 +51,7 @@ function drawGroups() {
   $("more-title").hidden = !rest.length;
   $("more").replaceChildren(
     ...rest.map((title) => {
-      const button = chip("button", title);
+      const button = builtIn("button", title);
       button.title = ABOUT[title];
       button.onclick = () => {
         offered.push(title);
@@ -65,7 +67,7 @@ function drawGroups() {
 
 function drawButton() {
   $("go").disabled = !chosen.size;
-  $("go").textContent = chosen.size ? "Sort my tabs" : "Pick at least one group";
+  $("go").textContent = say(chosen.size ? "sort_mine" : "pick_one");
 }
 
 async function finish(groups) {
@@ -75,8 +77,8 @@ async function finish(groups) {
   const tabs = (await chrome.tabs.query({})).filter((t) => open.some((g) => g.id === t.groupId));
   const names = new Map(open.map((g) => [g.title, g.color]));
   $("done-title").textContent = tabs.length
-    ? `${tabs.length} ${tabs.length === 1 ? "tab" : "tabs"}, ${names.size} ${names.size === 1 ? "group" : "groups"}. All sorted.`
-    : "You're set. Groups appear as you open tabs.";
+    ? say("all_sorted", sayN("count_tabs", tabs.length), sayN("count_groups", names.size))
+    : say("all_set");
   $("result").replaceChildren(...[...names].map(([title, color]) => chip("span", title, color)));
   $("to-done").disabled = false;
   show("done");
@@ -88,16 +90,6 @@ function explain() {
   $("unsupported").hidden = false;
 }
 
-$("profiles").append(
-  ...PROFILES.map(({ name, line, groups }) => {
-    const card = el("button", "profile");
-    const chips = el("span", "chips");
-    chips.append(...groups.map((title) => chip("span", title)));
-    card.append(el("b", "", name), el("span", "", line), chips);
-    card.onclick = () => pick(name, groups);
-    return card;
-  }),
-);
 for (const id of ["who", "groups", "done"]) $(`to-${id}`).onclick = () => show(id);
 $("back").onclick = () => show("who");
 $("go").onclick = async () => {
@@ -112,9 +104,20 @@ $("close").onclick = async () => chrome.tabs.remove((await chrome.tabs.getCurren
 
 ready.then(() => {
   if (!SUPPORTED) return explain();
+  $("profiles").append(
+    ...PROFILES.map(({ id, groups }) => {
+      const name = say(`profile_${id}`);
+      const card = el("button", "profile");
+      const chips = el("span", "chips");
+      chips.append(...groups.map((title) => builtIn("span", title)));
+      card.append(el("b", "", name), el("span", "", say(`profile_${id}_about`)), chips);
+      card.onclick = () => pick(name, groups);
+      return card;
+    }),
+  );
   // Someone who used it before profiles existed can always go back to those groups.
   const personal = fallback !== EVERYDAY && (prefs.groups === null || prefs.hadPersonal);
-  $("keep").textContent = personal ? "Keep my original groups" : "Skip, use the everyday groups";
+  $("keep").textContent = say(personal ? "keep_mine" : "skip");
   $("keep").onclick = () => finish(personal ? null : EVERYDAY);
   show("who");
 });

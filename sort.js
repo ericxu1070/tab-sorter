@@ -1,6 +1,6 @@
 // Chromium runs this as a service worker. Firefox loads the same files from the manifest.
 if (typeof importScripts === "function") {
-  importScripts("sites.js", "rules.js", "profiles.js");
+  importScripts("i18n.js", "sites.js", "rules.js", "profiles.js");
 }
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -210,8 +210,8 @@ async function assign(step, which, title) {
     if (key && !keys.has(key)) keys.set(key, t);
   }
   const [key] = keys.keys();
-  const some = picked.length > 1 && `${picked.length} tabs`;
-  step.label = make ? `Made ${title} a group${some ? ` from ${some}` : ""}` : `Moved ${some || (key ? keyName(key) : "a tab")} to ${title}`;
+  const n = picked.length;
+  step.label = n > 1 ? sayN(make ? "made_from" : "moved_tabs", n, title) : make ? say("made", title) : key ? say("moved", keyName(key), title) : say("moved_tab", title);
   const color = colorFor(title);
   let tabIds = picked.map((t) => t.id);
   if (!listed && key) {
@@ -221,7 +221,7 @@ async function assign(step, which, title) {
   const existing = (await openGroups(tab.windowId)).find((g) => isAt(g.title, { title, site: make && fresh.site }));
   // Move first: if the browser refuses, nothing is remembered either.
   if (existing) await group({ groupId: existing.id, tabIds });
-  else if (!(await openGroup(tabIds, tab.windowId, { title, color }))) step.note = `${title} opens once it has two tabs.`;
+  else if (!(await openGroup(tabIds, tab.windowId, { title, color }))) step.note = say("opens_later", title);
   if (!keys.size) return;
   const learned = without(prefs.learned, keys);
   prefs.learned = learned;
@@ -246,7 +246,7 @@ async function tabsIn(title) {
 
 // Switch a group off. With forget, also drop the sites taught to it, so it's gone for good.
 async function removeGroup(step, title, forget) {
-  step.label = `${forget ? "Deleted" : "Switched off"} ${title}`;
+  step.label = say(forget ? "deleted" : "switched_off", title);
   const tabs = await tabsIn(title);
   if (forget) prefs.siteNames = Object.fromEntries(Object.entries(prefs.siteNames).filter(([, name]) => !same(name, title)));
   if (forget) prefs.learned = Object.fromEntries(Object.entries(prefs.learned).filter(([, v]) => !same(v.title, title)));
@@ -260,7 +260,7 @@ async function removeGroup(step, title, forget) {
     if (place && isAt(title, place)) add(place.title);
     else if (place?.label) others[t.id] = siteOf(t);
   }
-  if (forget && off.length > prefs.off.length) step.note = "It stays off.";
+  if (forget && off.length > prefs.off.length) step.note = say("stays_off");
   await save({ learned: prefs.learned, siteNames: prefs.siteNames, off });
   await setLeft({ ...left, ...others });
   await ungroup(tabs);
@@ -268,7 +268,7 @@ async function removeGroup(step, title, forget) {
 
 // Give a group a new name everywhere: open groups, taught sites, switched-off groups and built-in rules.
 async function renameGroup(step, old, title) {
-  step.label = `Renamed ${old} to ${title}`;
+  step.label = say("renamed", old, title);
   step.rename = { from: old, to: title };
   const swap = (t) => (same(t, old) ? title : t);
   const learned = Object.fromEntries(Object.entries(prefs.learned).map(([key, v]) => [key, { ...v, title: swap(v.title) }]));
@@ -288,7 +288,7 @@ async function renameGroup(step, old, title) {
 async function forgetSite(step, key) {
   const { [key]: lesson, ...learned } = prefs.learned;
   if (!lesson) return;
-  step.label = `Forgot ${keyName(key)}`;
+  step.label = say("forgot", keyName(key));
   const tabs = (await tabsIn(lesson.title)).filter((t) => [learnKey(t.url), newGroupFor(t)?.key].includes(key));
   await save({ learned });
   await ungroup(tabs);
@@ -301,11 +301,11 @@ const ACTIONS = {
   remove: (step, title, { forget }) => removeGroup(step, title, forget),
   forget: forgetSite,
   async on(step, title) {
-    step.label = `Switched on ${title}`;
+    step.label = say("switched_on", title);
     await save({ off: prefs.off.filter((t) => !same(t, title)) });
     // Back to how it was when it was switched off, with the tabs you had put there yourself.
     const steps = await readHistory();
-    const last = steps.find((s) => s.session === seen?.id && s.label === `Switched off ${title}`);
+    const last = steps.find((s) => s.session === seen?.id && s.label === say("switched_off", title));
     if (last) {
       await putBack(last, steps).catch(console.warn);
       await chrome.storage.local.set({ history: steps });
@@ -313,28 +313,28 @@ const ACTIONS = {
     await sortTabs();
   },
   async perSite(step, perSite) {
-    step.label = `Turned ${perSite ? "on" : "off"} repeat site groups`;
+    step.label = say(perSite ? "repeat_on" : "repeat_off");
     await save({ perSite });
     if (perSite) await sortTabs();
   },
   async sort(step) {
-    step.label = "Sorted all tabs";
+    step.label = say("sorted");
     await setLeft({});
     await sortTabs();
   },
   async setup(step, groups) {
-    step.label = "Finished setup";
+    step.label = say("finished_setup");
     // A chosen group is on again. Others stay switched off or deleted.
     const off = prefs.off.filter((t) => !(groups ?? fallback).some((id) => same(nameOf(id), t)));
     await choose({ groups, off });
   },
   async restore(step, settings) {
-    step.label = "Imported settings";
+    step.label = say("imported");
     await choose(settings);
   },
   async reset(step) {
-    step.label = "Started over";
-    await save({ ...DEFAULTS, groups: EVERYDAY, paused: true, hadPersonal: prefs.hadPersonal || prefs.groups === null });
+    step.label = say("started_over");
+    await save({ ...DEFAULTS, groups: EVERYDAY, names: localNames(), paused: true, hadPersonal: prefs.hadPersonal || prefs.groups === null });
     await chrome.tabs.create({ url: "welcome.html" });
   },
 };
@@ -488,7 +488,7 @@ async function undo(id) {
   if (known(steps[n])) await setLeft(steps[n].left);
   if (lost.length && !prefs.paused) await patiently(() => refile(filed, lost.flatMap((s) => Object.values(s.groups).map((g) => g.title))));
   await remember();
-  return lost.length ? "Settings are back. Tabs may differ." : exact ? "Undone." : "Undone, except tabs changed since.";
+  return say(lost.length ? "undone_settings" : exact ? "undone" : "undone_partly");
 }
 
 // Open groups with the new name get the old one again, or join the group that already has it.
@@ -613,7 +613,7 @@ async function reorder(windowId, ids) {
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   if (reason !== "install") return; // after an update, everything stays where it is
   // Nothing moves until they've picked a profile.
-  await chrome.storage.local.set({ paused: true, groups: EVERYDAY });
+  await chrome.storage.local.set({ paused: true, groups: EVERYDAY, names: localNames() });
   await chrome.action.setBadgeText({ text: "!" });
   await chrome.tabs.create({ url: "welcome.html" });
 });
@@ -773,7 +773,7 @@ async function ungrouped(ids, then) {
   for (const g of new Set(tabs.map((id) => then.tabs[id].group))) {
     if (now.groups[g] || !then.groups[g]) continue;
     await undoable(
-      (step) => (step.label = `Ungrouped ${then.groups[g].title || "a group"}`),
+      (step) => (step.label = then.groups[g].title ? say("ungrouped", then.groups[g].title) : say("ungrouped_one")),
       (before) => {
         before.groups[g] = then.groups[g];
         for (const id of tabs) if (then.tabs[id].group === g) before.tabs[id] = then.tabs[id];
@@ -890,7 +890,7 @@ async function learn(ids, then, over = []) {
   if (!keys.size) return;
   await undoable(
     async (step) => {
-      step.label = `Dragged ${keys.size > 1 ? `${keys.size} sites` : keyName([...keys.keys()][0])} to ${title}`;
+      step.label = keys.size > 1 ? sayN("dragged_sites", keys.size, title) : say("dragged", keyName([...keys.keys()][0]), title);
       const learned = without(prefs.learned, keys);
       prefs.learned = learned;
       // Dragged back to where the built-in rules put it: forgetting is enough.
