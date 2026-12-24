@@ -11,6 +11,8 @@ main { padding: 16px; background: var(--panel); }
 #groups .chip[aria-pressed=false] { background: none; color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); text-decoration: line-through; }
 #manage, #naming { display: flex; gap: 8px; margin-top: 16px; }
 #manage .plain { flex: 1; margin-top: 0; }
+#manage.many { flex-wrap: wrap; }
+#manage.many .plain { flex: 1 1 auto; max-width: 100%; overflow-wrap: anywhere; }
 #naming .plain { flex: none; width: auto; margin-top: 0; padding-inline: 18px; }
 #name { flex: 1; min-width: 0; padding: 0 12px; border: 0; border-radius: 10px; background: var(--press); color: inherit; font: inherit; }
 .plain { width: 100%; margin-top: 16px; padding: 9px; border-radius: 10px; background: var(--press); font-weight: 600; }

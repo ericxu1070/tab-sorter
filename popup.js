@@ -3,6 +3,7 @@ const el = (tag, className = "", textContent = "") => Object.assign(document.cre
 const paint = (node, color) => (node.style.setProperty("--c", `var(--${color})`), node);
 const chip = (tag, title, color) => paint(Object.assign(el(tag, "chip", title), { title }), color);
 let here; // the tab the popup is about
+const isWhole = (tab) => (tab.splitViewId ?? -1) === (chrome.tabs.SPLIT_VIEW_ID_NONE ?? -1);
 const listOf = new WeakMap(); // button -> the list it is in
 let undone = ""; // what was just undone, said once in place of the Undo bar
 const send = async (message) => {
@@ -23,27 +24,36 @@ async function render() {
   $("app").hidden = !SUPPORTED || refused;
   $("retry").hidden = !SUPPORTED;
   if ($("app").hidden) return;
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab) return;
+  const { id: windowId, incognito } = await chrome.windows.getCurrent();
+  // Zen hides its empty tab from extensions, so there may be none.
+  const [tab = { windowId, incognito, groupId: -1, title: "New tab" }] = await chrome.tabs.query({ active: true, currentWindow: true });
   here = tab;
   const everywhere = await chrome.tabGroups.query({});
   const all = onRecord(everywhere, seen?.pending);
   const open = all.filter((g) => g.windowId === tab.windowId);
   const current = open.find((g) => g.id === tab.groupId);
   const shown = everywhere.find((g) => g.id === tab.groupId)?.title;
-  $("page").textContent = tab.title;
+  // Tabs you selected in the strip move together. Pinned and split view tabs stay where they are.
+  const selected = await chrome.tabs.query({ highlighted: true, currentWindow: true });
+  const many = selected.length > 1;
+  const picked = (many ? selected : [tab]).filter((t) => !t.pinned && isWhole(t));
+  const lead = [tab, ...picked].find((t) => picked.some((p) => p.id === t.id) && newGroupFor(t)) ?? tab; // names a new group
+  const which = many ? [lead.id, ...picked.map((t) => t.id).filter((id) => id !== lead.id)] : tab.id;
+  const these = picked.length === 1 ? "this tab" : `these ${picked.length} tabs`;
+  $("page").textContent = many ? `${selected.length} tabs selected` : tab.title;
   $("dot").className = current ? "on" : "";
   if (current) paint($("dot"), current.color);
 
-  const fresh = newGroupFor(tab);
+  const fresh = newGroupFor(lead);
   $("here").hidden = !fresh;
   $("nowhere").hidden = !!fresh;
   if (fresh) {
-    const inIt = isAt(current?.title, fresh);
-    $("make").disabled = inIt || tab.pinned;
-    $("make").textContent = inIt ? `Already in ${current.title}` : `Make ${fresh.title} a group`;
+    const shared = many ? open.find((g) => picked.length && picked.every((t) => t.groupId === g.id)) : current; // the group they are all in
+    const inIt = isAt(shared?.title, fresh);
+    $("make").disabled = inIt || !picked.length;
+    $("make").textContent = inIt ? `Already in ${shared.title}` : `Make ${fresh.title} a group${many && picked.length ? ` with ${these}` : ""}`;
     paint($("make"), colorFor(fresh.title));
-    $("make").onclick = () => send({ assign: tab.id });
+    $("make").onclick = () => send({ assign: which });
 
     // Groups open in this window come first, then the rest.
     const colors = new Map(open.filter((g) => g.title).map((g) => [g.title, g.color]));
@@ -51,14 +61,18 @@ async function render() {
     $("chips").replaceChildren(
       ...[...colors].map(([title, color]) => {
         const button = chip("button", title, color);
-        button.disabled = tab.pinned;
-        if (title === current?.title) button.ariaCurrent = "true";
-        button.onclick = () => send({ assign: tab.id, title });
+        button.disabled = !picked.length;
+        if (title === shared?.title) button.ariaCurrent = "true";
+        button.onclick = () => send({ assign: which, title });
         return button;
       }),
     );
-    $("or").textContent = current ? "Move it to" : "Or move it to";
+    $("or").textContent = `${shared ? "Move" : "Or move"} ${many && picked.length ? these : "it"} to`;
+    // These two are about the group of the tab you are looking at, so with more tabs selected they say which.
     $("manage").hidden = !current?.title;
+    $("manage").className = many ? "many" : "";
+    $("rename").textContent = many ? `Rename ${current?.title}` : "Rename";
+    $("delete").textContent = many ? `Delete ${current?.title}, keep tabs` : "Delete, keep tabs";
     $("naming").hidden = true;
     $("taken").textContent = current && !same(shown, current.title) ? `Another group is already called ${shown}, so this one still counts as ${current.title}.` : "";
     const reach = new Set(all.filter((g) => !tab.incognito && same(g.title, current?.title)).map((g) => g.windowId));
@@ -84,7 +98,7 @@ async function render() {
       send({ rename: current.title, title });
     };
     const key = learnKey(tab.url);
-    $("hint").textContent = tab.pinned ? "Unpin this tab to group it." : tab.incognito ? "Private tabs aren't remembered." : key ? `New tabs from ${keyName(key)} will follow${prefs.paused ? " once setup is finished" : ""}.` : "This site covers too many topics, so only this tab moves.";
+    $("hint").textContent = many ? hintFor(selected, picked) : tab.pinned ? "Unpin this tab to group it." : !isWhole(tab) ? "Tabs in split view can't be grouped." : tab.incognito ? "Private tabs aren't remembered." : key ? `New tabs from ${keyName(key)} will follow${prefs.paused ? " once setup is finished" : ""}.` : "This site covers too many topics, so only this tab moves.";
   }
 
   $("finish").hidden = !prefs.paused;
@@ -118,6 +132,18 @@ async function render() {
     (buttons.find((b) => b.textContent === held.textContent && b.ariaLabel === held.ariaLabel) ?? buttons[0] ?? document.querySelector("summary")).focus();
   }
   for (const list of [$("chips"), $("learned"), $("steps"), $("groups")]) for (const button of list.querySelectorAll("button")) listOf.set(button, list);
+}
+
+// What happens to several selected tabs, and to the ones among them that can't move.
+function hintFor(selected, picked) {
+  const keys = [...new Set(picked.map((t) => learnKey(t.url)).filter(Boolean))].map(keyName);
+  const pinned = selected.filter((t) => t.pinned).length;
+  const split = selected.length - picked.length - pinned;
+  const stay = [pinned && `${pinned} pinned`, split && `${split} in split view`].filter(Boolean).join(" and ");
+  const sites = keys.length > 2 ? `these ${keys.length} sites` : keys.join(" and ");
+  const later = prefs.paused ? " once setup is finished" : "";
+  const says = !picked.length ? "" : selected[0].incognito ? "Private tabs aren't remembered." : keys.length ? `New tabs from ${sites} will follow${later}.` : "These sites cover too many topics, so only these tabs move.";
+  return [says, stay && `Not moving ${stay}.`].filter(Boolean).join(" ");
 }
 
 const ago = (at) => {

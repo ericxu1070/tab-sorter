@@ -13,7 +13,7 @@ async function save(changes) {
 //   id: names the session. groups, tabs: where everything was. pending: { group id: the name on record }, for groups whose new
 //   name isn't settled. hand: groups you made. passing: tabs the sorter filed only for the page they were on
 //   (a search, or a site's own group), so they may move on by themselves.
-//   unnamed: { group id: the tab, and where it was }, for a new group you haven't named yet.
+//   unnamed: { group id: the tabs, and where they were }, for a new group you haven't named yet.
 let seen;
 // These outlive the session. mark: the session's id and a picture of the strip, to know it again after the extension reloads.
 let mark;
@@ -101,9 +101,16 @@ const publicGroups = async () => {
 const NO_SPLIT = chrome.tabs.SPLIT_VIEW_ID_NONE ?? -1;
 // Groups under the name on record, also in the middle of you typing a new one.
 async function openGroups(windowId) {
-  const groups = windowId === undefined ? await publicGroups() : await chrome.tabGroups.query({ windowId });
+  const groups = windowId === undefined ? await publicGroups() : await fillable(windowId);
   const typing = groups.filter((g) => naming.has(g.id) && ours.get(g.id) !== g.title && seen?.groups[g.id]).map((g) => [g.id, seen.groups[g.id].title]);
   return onRecord(groups, { ...Object.fromEntries(typing), ...seen?.pending });
+}
+
+// Zen also lists its folders, which pin what you put in them, and the groups of spaces you aren't in. Neither has a tab we could
+// see and move here, and a tab added to one would vanish from view. In other browsers every group has such a tab.
+async function fillable(windowId) {
+  const used = new Set((await chrome.tabs.query({ windowId, pinned: false })).map((t) => t.groupId));
+  return (await chrome.tabGroups.query({ windowId })).filter((g) => used.has(g.id));
 }
 
 const isWhole = (tab) => (tab.splitViewId ?? NO_SPLIT) === NO_SPLIT;
@@ -152,42 +159,56 @@ async function sortTabs(tabId, only) {
   await remember();
 }
 
-// The popup's choice: file this tab, and its site from now on, under a group. No title = a new group for the site.
-async function assign(step, tabId, title) {
-  const tab = await chrome.tabs.get(tabId);
+// The popup's choice: file a tab, and its site from now on, under a group. No title = a new group for the site.
+// Given one tab, its site's other tabs in the window come along. Given a list, exactly those tabs move, and the first one names a new group.
+async function assign(step, which, title) {
+  const listed = Array.isArray(which);
+  const asked = listed ? (await Promise.all(which.map((id) => chrome.tabs.get(id).catch(() => null)))).filter(Boolean) : [await chrome.tabs.get(which)];
+  const picked = asked.filter((t) => !t.pinned && isWhole(t) && t.windowId === asked[0].windowId);
+  const [tab] = picked;
+  if (!tab) return;
   const fresh = newGroupFor(tab);
-  const key = title ? learnKey(tab.url) : fresh?.key;
-  if (tab.pinned) return;
-  if (tab.incognito) return assignPrivately(tab, title ?? newGroupFor(tab)?.title);
   const make = !title;
   title ??= fresh?.title;
   if (!title) return;
-  step.label = make ? `Made ${title} a group` : key ? `Moved ${keyName(key)} to ${title}` : `Moved a tab to ${title}`;
+  if (tab.incognito) return assignPrivately(picked, title);
+  const keys = new Map(); // site -> one of its tabs
+  for (const t of picked) {
+    const key = make && t === tab ? fresh.key : learnKey(t.url);
+    if (key && !keys.has(key)) keys.set(key, t);
+  }
+  const [key] = keys.keys();
+  const some = picked.length > 1 && `${picked.length} tabs`;
+  step.label = make ? `Made ${title} a group${some ? ` from ${some}` : ""}` : `Moved ${some || (key ? keyName(key) : "a tab")} to ${title}`;
   const color = colorFor(title);
-  const { [key]: old, ...learned } = prefs.learned;
-  const tabs = await chrome.tabs.query({ windowId: tab.windowId, pinned: false });
-  const tabIds = tabs.filter((t) => t.id === tabId || (key && isWhole(t) && !isLeft(t) && [learnKey(t.url), newGroupFor(t)?.key].includes(key))).map((t) => t.id);
+  let tabIds = picked.map((t) => t.id);
+  if (!listed && key) {
+    const tabs = await chrome.tabs.query({ windowId: tab.windowId, pinned: false });
+    tabIds = tabs.filter((t) => t.id === tab.id || (isWhole(t) && !isLeft(t) && [learnKey(t.url), newGroupFor(t)?.key].includes(key))).map((t) => t.id);
+  }
   const existing = (await openGroups(tab.windowId)).find((g) => isAt(g.title, { title, site: make && fresh.site }));
   // Move first: if the browser refuses, nothing is remembered either.
   if (existing) await group({ groupId: existing.id, tabIds });
   else await dress(await group({ tabIds, createProperties: { windowId: tab.windowId } }), { title, color });
-  if (!key) return;
+  if (!keys.size) return;
+  const learned = without(prefs.learned, keys);
   prefs.learned = learned;
-  if (!same(learnedGroup(tab) ?? builtInGroup(tab), title)) learned[key] = { title, color };
+  for (const [k, t] of keys) if (!same(learnedGroup(t) ?? builtInGroup(t), title)) learned[k] = { title, color };
   await save({ learned, off: prefs.off.filter((t) => !isAt(t, { title, site: make })) });
 }
+const without = (all, keys) => Object.fromEntries(Object.entries(all).filter(([key]) => !keys.has(key)));
 
-// In a private window only this tab moves, and nothing is kept: not its site, not a step to undo.
-async function assignPrivately(tab, title) {
-  if (!title) return;
-  const existing = (await openGroups(tab.windowId)).find((g) => same(g.title, title));
-  const id = await group({ tabIds: [tab.id], ...(existing ? { groupId: existing.id } : { createProperties: { windowId: tab.windowId } }) });
+// In a private window only these tabs move, and nothing is kept: not their sites, not a step to undo.
+async function assignPrivately(tabs, title) {
+  const { windowId } = tabs[0];
+  const existing = (await openGroups(windowId)).find((g) => same(g.title, title));
+  const id = await group({ tabIds: tabs.map((t) => t.id), ...(existing ? { groupId: existing.id } : { createProperties: { windowId } }) });
   if (!existing) await dress(id, { title, color: colorFor(title) }, true);
 }
 
 async function tabsIn(title) {
   const groups = (await openGroups()).filter((g) => same(g.title, title));
-  return (await Promise.all(groups.map((g) => chrome.tabs.query({ groupId: g.id })))).flat();
+  return (await Promise.all(groups.map((g) => chrome.tabs.query({ groupId: g.id, pinned: false })))).flat();
 }
 
 // Switch a group off. With forget, also drop the sites taught to it, so it's gone for good.
@@ -242,7 +263,7 @@ async function forgetSite(step, key) {
 
 // Everything the popup and setup page can ask for. Each fills in step.label, the words shown beside Undo.
 const ACTIONS = {
-  assign: (step, id, { title }) => assign(step, id, title), // no title = a new group for the site
+  assign: (step, tabs, { title }) => assign(step, tabs, title), // a tab or a list of them; no title = a new group for the site
   rename: (step, old, { title }) => renameGroup(step, old, title),
   remove: (step, title, { forget }) => removeGroup(step, title, forget),
   forget: forgetSite,
@@ -321,7 +342,13 @@ const readHistory = async () => (await chrome.storage.local.get({ history: [] })
 async function snapshot() {
   const now = { groups: {}, tabs: {} };
   for (const { id, title, color, collapsed, windowId } of await publicGroups()) now.groups[id] = { title, color, collapsed, windowId };
-  for (const t of await publicTabs({})) now.tabs[t.id] = { group: t.groupId, window: t.windowId, index: t.index };
+  const add = (t) => (now.tabs[t.id] = { group: t.groupId, window: t.windowId, index: t.index });
+  (await publicTabs({})).forEach(add);
+  // In Zen a query leaves out the tabs of other spaces, but asking for one by its number still finds it.
+  for (const id in seen?.tabs) {
+    const away = !now.tabs[id] && (await chrome.tabs.get(+id).catch(() => null));
+    if (away && !away.incognito) add(away);
+  }
   return now;
 }
 
@@ -623,11 +650,12 @@ on(chrome.tabs.onRemoved, async (tabId) => {
   lookSoon();
 });
 
-// --- Learning: when you drag one tab into a group, remember its site. ---
+// --- Learning: when you drag a tab, or several you selected, into a group, remember their sites. ---
 const created = new Map(); // links opened from a grouped tab start in that group; that isn't you moving them
 let look;
 const dragged = new Set();
 const pulled = new Set();
+const selected = new Set(); // which of the dragged ones were selected as they moved
 on(chrome.tabs.onCreated, (tab) => {
   created.set(tab.id, { at: Date.now(), opener: tab.openerTabId });
   setTimeout(() => created.delete(tab.id), 3000);
@@ -639,12 +667,14 @@ const lookSoon = () => {
   look = setTimeout(() => enqueue(undefined, async () => dragged.size || pulled.size || (await remember())), 1000);
 };
 on(chrome.tabs.onMoved, lookSoon);
+on(chrome.tabs.onActivated, ({ tabId }) => seen && !seen.tabs[tabId] && lookSoon()); // you went to another space in Zen
 on(chrome.tabs.onAttached, lookSoon);
 
 let settle;
 let earlier; // how things were before the first of these
 on(chrome.tabs.onUpdated, async (tabId, change, tab) => {
   if (change.groupId === undefined || tab.incognito || isMoving(tabId)) return;
+  if (tab.pinned && change.groupId !== -1) return; // into a folder in Zen: groups never hold a pinned tab
   const born = created.get(tabId);
   if (born && change.groupId !== -1) {
     if (Date.now() - born.at < 500) return;
@@ -654,15 +684,17 @@ on(chrome.tabs.onUpdated, async (tabId, change, tab) => {
   if (seen) seen.passing = seen.passing.filter((id) => id !== tabId);
   if (!dragged.size && !pulled.size) earlier = seen;
   (change.groupId === -1 ? pulled : dragged).add(tabId);
+  if (tab.highlighted) selected.add(tabId);
   clearTimeout(settle);
   settle = setTimeout(() => {
-    const [moved, out, then] = [[...dragged], [...pulled], earlier];
+    const [moved, out, then, chosen] = [[...dragged], [...pulled], earlier, new Set(selected)];
     dragged.clear();
     pulled.clear();
+    selected.clear();
     enqueue(undefined, async () => {
-      // Several at once is a whole group moving between windows, not a correction.
-      if (moved.length === 1) await learn(moved[0], then);
-      else if (!moved.length && then) await ungrouped(out, then);
+      if (moved.length === 1) await learn(moved, then);
+      else if (moved.length) await learnSeveral(moved, then, chosen);
+      else if (then) await ungrouped(out, then);
       // What you took out of a group stays out. A tab that closed or went to another window doesn't count.
       const tabs = (await publicTabs({ pinned: false })).filter((t) => out.includes(t.id) && t.groupId === -1 && siteOf(t) && then?.tabs[t.id]?.window === t.windowId);
       if (tabs.length) await setLeft({ ...left, ...Object.fromEntries(tabs.map((t) => [t.id, siteOf(t)])) });
@@ -720,7 +752,7 @@ async function named(id) {
   const { title } = (await publicGroups()).find((g) => g.id === id) ?? {};
   if (!title) return void naming.delete(id);
   const old = id in seen.pending ? seen.pending[id] : seen.groups[id]?.title; // empty or missing: it had no name yet
-  const mine = ours.get(id) === title;
+  const mine = ours.get(id) === title || !(await chrome.tabs.query({ groupId: id, pinned: false })).length; // or a folder in Zen
   ours.delete(id);
   naming.delete(id);
   if (mine || title === old) delete seen.pending[id];
@@ -729,9 +761,9 @@ async function named(id) {
     const taken = await isTaken(title, id, old);
     if (taken) seen.pending[id] = old ?? "";
     if (seen.unnamed[id]) {
-      const { tabId, then } = seen.unnamed[id];
+      const { ids, then } = seen.unnamed[id];
       if (!taken) delete seen.unnamed[id];
-      await learn(tabId, then);
+      await learn(ids, then);
     } else if (old && !taken) {
       seen.pending[id] = old;
       await undoable(
@@ -744,31 +776,57 @@ async function named(id) {
   await remember();
 }
 
-async function learn(tabId, then) {
-  const tab = await chrome.tabs.get(tabId);
-  if (tab.groupId === -1) return;
-  const [{ title, color, id }] = onRecord([await chrome.tabGroups.get(tab.groupId)], seen.pending);
+// Several tabs changed group at once. That is you only if you had them all selected. A group with a name and no other tabs in it
+// is a whole group on the move or being restored, and says nothing about its sites.
+async function learnSeveral(ids, then, selected) {
+  const tabs = (await Promise.all(ids.map((id) => chrome.tabs.get(id).catch(() => null)))).filter((t) => t && t.groupId !== -1);
+  if (!tabs.length || tabs.some((t) => t.groupId !== tabs[0].groupId || !(t.highlighted || selected.has(t.id)))) return;
+  const { title } = await chrome.tabGroups.get(tabs[0].groupId);
+  const members = await chrome.tabs.query({ groupId: tabs[0].groupId });
+  if (title && members.every((t) => ids.includes(t.id))) return;
+  // The same goes for a group without a name: its tabs were together before.
+  const from = new Set(tabs.map((t) => then?.tabs[t.id]?.group));
+  const [only] = from;
+  if (!title && from.size === 1 && then?.groups[only] && !then.groups[only].title && members.every((t) => ids.includes(t.id))) return;
+  await learn(tabs.map((t) => t.id), then);
+}
+
+async function learn(ids, then) {
+  const found = (await Promise.all(ids.map((id) => chrome.tabs.get(id).catch(() => null)))).filter((t) => t && t.groupId !== -1);
+  if (!found.length) return;
+  const tabs = found.filter((t) => t.groupId === found[0].groupId);
+  const [{ title, color, id }] = onRecord([await chrome.tabGroups.get(tabs[0].groupId)], seen.pending);
+  // Where they were before you moved them.
+  const were = { tabs: {}, groups: {} };
+  for (const t of tabs) {
+    const was = then?.tabs[t.id];
+    if (!was) continue;
+    were.tabs[t.id] = was;
+    if (then.groups[was.group]) were.groups[was.group] = then.groups[was.group];
+  }
   if (!title) {
-    const was = then?.tabs[tabId];
-    if (seen) seen.unnamed[id] = { tabId, then: was && { tabs: { [tabId]: was }, groups: then.groups[was.group] ? { [was.group]: then.groups[was.group] } : {} } };
+    const more = seen.unnamed[id];
+    seen.unnamed[id] = { ids: [...new Set([...(more?.ids ?? []), ...tabs.map((t) => t.id)])], then: { tabs: { ...were.tabs, ...more?.then.tabs }, groups: { ...were.groups, ...more?.then.groups } } };
     return;
   }
-  const key = learnKey(tab.url);
-  if (!key || isAt(title, placeFor(tab))) return;
+  const keys = new Map(); // site -> one of its tabs
+  for (const t of tabs) {
+    const key = learnKey(t.url);
+    if (key && !keys.has(key) && !isAt(title, placeFor(t))) keys.set(key, t);
+  }
+  if (!keys.size) return;
   await undoable(
     async (step) => {
-      step.label = `Dragged ${keyName(key)} to ${title}`;
-      const { [key]: old, ...learned } = prefs.learned;
+      step.label = `Dragged ${keys.size > 1 ? `${keys.size} sites` : keyName([...keys.keys()][0])} to ${title}`;
+      const learned = without(prefs.learned, keys);
       prefs.learned = learned;
       // Dragged back to where the built-in rules put it: forgetting is enough.
-      if (!isAt(title, placeFor(tab))) learned[key] = { title, color };
+      for (const [key, t] of keys) if (!isAt(title, placeFor(t))) learned[key] = { title, color };
       await save({ learned });
     },
     (before) => {
-      const was = then?.tabs[tabId];
-      if (!was) return;
-      before.tabs[tabId] = was;
-      if (then.groups[was.group]) before.groups[was.group] ??= then.groups[was.group];
+      Object.assign(before.tabs, were.tabs);
+      for (const g in were.groups) before.groups[g] ??= were.groups[g];
     },
   );
   learnedNow = true;
