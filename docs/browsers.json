@@ -221,7 +221,7 @@
       "storeName": "Chrome Web Store",
       "storeUrl": null,
       "extensionsPage": "chrome://extensions",
-      "note": "Helium follows current Chromium and keeps its tab groups, but we have not tested it.",
+      "note": "Helium's source keeps Chromium's tab groups, but we have not run it in Helium.",
       "sources": [
         "https://raw.githubusercontent.com/imputnet/helium/main/chromium_version.txt",
         "https://raw.githubusercontent.com/imputnet/helium/main/patches/series"

@@ -174,7 +174,7 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
       ok("privacy page says everything PRIVACY.md does", !missing.length, missing);
       await page.close();
     }
-    for (const file of ["", "privacy.html"]) for (const width of [320, 390, 768, 1000, 1440, 2200]) {
+    for (const file of ["", "privacy.html", "privacy-edge.html"]) for (const width of [320, 390, 768, 1000, 1440, 2200]) {
       page = await browser.newPage({ viewport: { width, height: 900 } });
       if (!fs.existsSync(path.join(docs, "browsers.json"))) await page.route("**/browsers.json", (r) => r.fulfill({ body: JSON.stringify(FIX) }));
       await page.goto(URL_ + file); await page.waitForTimeout(600);
@@ -183,7 +183,7 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
       await page.close();
     }
     // Contrast of every visible piece of text, both themes.
-    for (const file of ["", "privacy.html"]) for (const colorScheme of ["light", "dark"]) {
+    for (const file of ["", "privacy.html", "privacy-edge.html"]) for (const colorScheme of ["light", "dark"]) {
       page = await open(chrome, FIX, { colorScheme });
       if (file) await page.goto(URL_ + file); await page.waitForTimeout(500);
       const low = await page.evaluate(() => {

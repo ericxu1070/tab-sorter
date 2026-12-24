@@ -26,7 +26,7 @@ export async function browser(port,{ext=EXT,setup=true,hosts='',dir:kept,args=[]
   is:(s,want)=>until(async()=>(await b.at(s))===want),
   prefs:()=>ev('chrome.storage.local.get()'), idle:async()=>{await ev('enqueue(undefined,()=>{})');await ev('enqueue(undefined,()=>{})')},
   page:async f=>{await ev(`chrome.tabs.create({url:chrome.runtime.getURL('${f}'),active:false}).then(()=>1)`);const o=await connect(t=>t.url.endsWith('/'+f));await until(()=>o(`document.readyState==='complete'&&typeof ready==='object'`));await sleep(150);return o},
-  manage:async()=>{await fetch(`http://127.0.0.1:${port}/json/new?chrome://extensions`,{method:'PUT'});const x=await connect(t=>t.url.startsWith('chrome://extensions'));await until(()=>x(`!!globalThis.chrome?.developerPrivate`));await x(`chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode:true}).then(()=>1)`);await sleep(300);return x},
+  manage:async()=>{await fetch(`http://127.0.0.1:${port}/json/new?chrome://extensions`,{method:'PUT'});const x=await connect(t=>/^\w+:\/\/extensions/.test(t.url));await until(()=>x(`!!globalThis.chrome?.developerPrivate`));await x(`chrome.developerPrivate.updateProfileConfiguration({inDeveloperMode:true}).then(()=>1)`);await sleep(300);return x},
   // everything Undo has to bring back
   look:()=>ev(`(async()=>{const g=await chrome.tabGroups.query({});return JSON.stringify([(await chrome.tabs.query({})).map(t=>{const x=g.find(x=>x.id===t.groupId);return [t.id,t.windowId,t.index,x?[x.title,x.color,x.collapsed]:0]}),flat(prefs)])})()`),
  };

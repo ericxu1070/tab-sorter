@@ -1,5 +1,5 @@
 // Takes the store screenshots in store/images from the real extension in real, headed browsers. Linux only.
-// Run: node store/shots.mjs [chrome|firefox|tiles ...]   Needs Xvfb, ffmpeg, openssl, certutil, and Playwright for the tiles.
+// Run: node store/shots.mjs [chrome|firefox|tiles ...], or with CHROMIUM set to Edge: node store/shots.mjs edge    Needs Xvfb, ffmpeg, openssl, certutil, and Playwright for the tiles.
 // Every page shown is a made-up one served from this file. The certificate it makes is trusted only in throwaway profiles.
 import { spawn, execFileSync as sh } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, rmSync } from "node:fs";
@@ -74,9 +74,9 @@ async function walk(b, n) {
   await sleep(500); await b.open(); await shoot(name + n.several);
 }
 
-async function chrome(ca) {
+async function chrome(ca, name = "chrome") {
   const home = join(work, "home"), at = 9477; trust(join(home, ".pki/nssdb"), ca);
-  const p = start(process.env.CHROMIUM ?? "/usr/lib/chromium/chromium", ["--user-data-dir=" + join(work, "chrome"), "--remote-debugging-port=" + at, "--disable-features=DisableLoadExtensionCommandLineSwitch,DialMediaRouteProvider,GlobalMediaControls", "--load-extension=" + EXT, `--host-resolver-rules=MAP *.example 127.0.0.1:${port},MAP * 127.0.0.1:9`, "--no-first-run", "--no-default-browser-check", "--test-type", "--disable-infobars", "--disable-sync", "--no-proxy-server", "--force-light-mode", `--window-size=${W + 2},${H + 2}`, "--window-position=0,0", "about:blank"], { HOME: home, GOOGLE_API_KEY: "no", GOOGLE_DEFAULT_CLIENT_ID: "no", GOOGLE_DEFAULT_CLIENT_SECRET: "no" });
+  const p = start(process.env.CHROMIUM ?? "/usr/lib/chromium/chromium", ["--user-data-dir=" + join(work, name), "--remote-debugging-port=" + at, "--disable-features=DisableLoadExtensionCommandLineSwitch,DialMediaRouteProvider,GlobalMediaControls", "--load-extension=" + EXT, `--host-resolver-rules=MAP *.example 127.0.0.1:${port},MAP * 127.0.0.1:9`, "--no-first-run", "--no-default-browser-check", "--test-type", "--disable-infobars", "--disable-sync", "--no-proxy-server", "--force-light-mode", `--window-size=${W + 2},${H + 2}`, "--window-position=0,0", "about:blank"], { HOME: home, GOOGLE_API_KEY: "no", GOOGLE_DEFAULT_CLIENT_ID: "no", GOOGLE_DEFAULT_CLIENT_SECRET: "no" });
   const list = async () => (await fetch(`http://127.0.0.1:${at}/json`)).json();
   const to = async (end) => {
     const t = await until(async () => (await list()).find((t) => t.url.endsWith(end))); if (!t) throw Error("no " + end);
@@ -86,10 +86,10 @@ async function chrome(ca) {
   };
   const ev = await to("/sort.js"), setup = await to("/welcome.html"); await until(() => setup(`document.querySelectorAll('.profile').length===12`));
   const id = await ev("chrome.runtime.id"); await fetch(`http://127.0.0.1:${at}/json/new?chrome://extensions`, { method: "PUT" });
-  const x = await to("chrome://extensions/"); await until(() => x(`!!chrome.developerPrivate`)); await x(`chrome.developerPrivate.updateExtensionConfiguration({extensionId:'${id}',pinnedToToolbar:true}).then(()=>1)`);
+  const x = await to("://extensions/"); await until(() => x(`!!chrome.developerPrivate`)); await x(`chrome.developerPrivate.updateExtensionConfiguration({extensionId:'${id}',pinnedToToolbar:true}).then(()=>1)`);
   await ev(`chrome.tabs.query({}).then(t=>chrome.tabs.remove(t.filter(t=>!t.url.includes('welcome')).map(t=>t.id))).then(()=>1)`); await sleep(800);
   let pop;
-  await walk({ name: "chrome-", ev, setup, closeSetup: () => ev(`chrome.tabs.query({}).then(t=>chrome.tabs.remove(t.find(t=>t.url.includes('welcome')).id)).then(()=>1)`),
+  await walk({ name: name + "-", ev, setup, closeSetup: () => ev(`chrome.tabs.query({}).then(t=>chrome.tabs.remove(t.find(t=>t.url.includes('welcome')).id)).then(()=>1)`),
     open: async () => { await ev("chrome.action.openPopup().then(()=>1)"); pop = await to("/popup.html"); await until(() => pop(`!$('app').hidden&&$('page').textContent!==''`)); }, popup: (e) => pop(e),
     close: async () => { await pop("(setTimeout(()=>window.close(),50),1)"); await sleep(500); } }, { setup: 3, strip: 1, popup: 2, undo: 4, several: 5 });
   p.kill();
@@ -158,6 +158,7 @@ try {
   const ca = await serve();
   if (all || want.includes("tiles")) await tiles();
   if (all || want.includes("chrome")) await chrome(ca);
+  if (want.includes("edge")) await chrome(ca, "edge");
   if (all || want.includes("firefox")) await firefox(ca);
 } catch (e) { console.log("FAILED", e.stack); code = 1; }
 for (const p of running) p.kill(); await sleep(800); rmSync(work, { recursive: true, force: true }); process.exit(code);
