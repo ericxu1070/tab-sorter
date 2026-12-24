@@ -192,7 +192,7 @@ data_collection_permissions is "none". There are no fetch, XMLHttpRequest, WebSo
 HOW TO TEST (desktop Firefox)
 1. Install. A setup page opens. Nothing is sorted yet.
 2. Pick "Student", then "Sort my tabs".
-3. Open https://arxiv.org/. It goes into a group called Reading.
+3. Open https://arxiv.org/ in two tabs. They go into a group called Reading. A new group needs two tabs.
 4. Open https://example.com/ in two tabs. They go into a group of their own.
 5. Wait 5 seconds, then drag one example.com tab into Reading. The toolbar popup shows the change with Undo. New example.com tabs now open in Reading.
 6. In the popup, press Undo. The tab goes back.
