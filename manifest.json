@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Sorter",
-  "version": "2.0",
+  "version": "2.1",
   "description": "Sorts tabs into named groups as they load, and learns when you drag a tab to another group.",
   "minimum_chrome_version": "123",
   "icons": {
