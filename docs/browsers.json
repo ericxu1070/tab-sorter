@@ -499,10 +499,11 @@
       "storeName": null,
       "storeUrl": null,
       "extensionsPage": null,
-      "note": "It only allows a short list of password manager extensions on Windows.",
+      "note": "It only allows a short list of password manager extensions on Windows and Mac.",
       "sources": [
         "https://duckduckgo.com/duckduckgo-help-pages/passwords-autofill/adding-third-party-extensions",
-        "https://piunikaweb.com/2026/11/11/duckduckgo-password-manager-extensions-windows/"
+        "https://github.com/duckduckgo/privacy-configuration/blob/main/overrides/windows/extensions-catalog.jsonc",
+        "https://github.com/duckduckgo/privacy-configuration/blob/main/overrides/macos/extensions-catalog.jsonc"
       ]
     },
     {
