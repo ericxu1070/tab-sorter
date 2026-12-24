@@ -1,6 +1,6 @@
 # Tab Sorter
 
-A browser extension that sorts tabs into named groups as they load. Pick what your tabs are mostly for, and it starts with groups that fit. Drag a tab to another group and its site goes there from then on.
+A browser extension that sorts tabs into named groups as they load. Pick what your tabs are mostly for, and it starts with groups that fit. Drag a tab to another group and its site goes there from then on. Select several tabs with Shift or Ctrl (Cmd on a Mac) and you can drag them together, or move them all from the popup.
 
 - **Undo.** Take back a delete, a rename, a move, a drag it learned from, a new setup, an import, Sort all tabs now or Start over. A tab filed as it loads, or a drag that taught it nothing, leaves nothing to undo.
 - **Private.** It makes no network requests. Your settings stay in your browser. See [PRIVACY.md](PRIVACY.md).
@@ -26,6 +26,13 @@ The browser has to offer tab groups to extensions. If yours doesn't, the popup s
 ## Develop
 
 There is no build step for working on it: load this folder as it is. `tests/run.sh` runs the tests (Linux, with node 22, Chromium and Firefox). `python3 build.py` writes the zips to `docs/downloads`. [AGENTS.md](AGENTS.md) says which file does what.
+
+### Rebuild the packages
+
+You need Linux or macOS and Python 3.12 or later, with nothing else to install.
+
+1. `python3 update-sites.py` makes `sites.js` from a fixed commit of the public site list. This is the only generated file, and the only step that goes online.
+2. `python3 build.py --out out` writes both zips to `out`. The same source always makes the same zips.
 
 ## License
 
