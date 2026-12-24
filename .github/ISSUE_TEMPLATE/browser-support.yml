@@ -1,5 +1,5 @@
 name: Browser support
-description: Ask for Tab Sorter in a browser where it doesn't work yet
+description: Ask for TabsForTabs in a browser where it doesn't work yet
 body:
   - type: input
     id: browser
@@ -11,7 +11,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Tab Sorter version
+      label: TabsForTabs version
       description: Leave this empty if you haven't installed it.
   - type: input
     id: os

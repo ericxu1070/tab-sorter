@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tab Sorter: browser tabs that sort themselves into groups</title>
+<title>TabsForTabs: browser tabs that sort themselves into groups</title>
 <meta name="description" content="A free, open source browser extension that puts your tabs into named groups as they open. Everything stays on your computer.">
 <link rel="canonical" href="https://ericxu1070.github.io/tab-sorter/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tab Sorter">
+<meta property="og:title" content="TabsForTabs">
 <meta property="og:description" content="Browser tabs that sort themselves into groups. Free, open source, and everything stays on your computer.">
 <meta property="og:url" content="https://ericxu1070.github.io/tab-sorter/">
 <meta property="og:image" content="https://ericxu1070.github.io/tab-sorter/media/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tab Sorter: a tab strip sorted into colored groups">
+<meta property="og:image:alt" content="TabsForTabs: a tab strip sorted into colored groups">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#b5dbff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#061a30" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="sky" id="demo">
   <header class="wrap top">
-    <a class="brand" href="./"><img src="media/icon.svg" alt="" width="28" height="28">Tab Sorter</a>
+    <a class="brand" href="./"><img src="media/icon.svg" alt="" width="28" height="28">TabsForTabs</a>
     <a href="#browsers">Browsers</a>
     <a class="extra" href="privacy.html">Privacy</a>
     <a href="#source" data-repo="">Source code</a>
@@ -34,12 +34,15 @@
   <div class="wrap hero">
     <div>
       <h1>Your tabs sort themselves into groups</h1>
-      <p class="lede">Tab Sorter puts each tab in a named group as it opens. Move one to another group and it remembers.</p>
+      <p class="lede">TabsForTabs puts each tab in a named group as it opens. Move one to another group and it remembers.</p>
       <a id="get" class="make" href="downloads/tab-sorter-chromium.zip" download>Download for Chrome</a>
       <p id="about-get" role="status">On Firefox 139 or newer, use the Firefox download instead. For any other browser, check the list below first.</p>
       <p id="alt"><a href="downloads/tab-sorter-firefox.zip" download>Download for Firefox</a><a href="#install">How to install it</a></p>
     </div>
-    <div class="pile" aria-hidden="true"></div>
+    <div class="pile" aria-hidden="true">
+      <svg class="cloud" viewBox="0 0 170 70"><path d="M28 70a27 27 0 0 1 0-54h3a41 41 0 0 1 76 6 25 25 0 0 1 33 6h2a21 21 0 0 1 0 42z"/></svg>
+      <svg class="cloud" viewBox="0 0 170 70"><path d="M28 70a27 27 0 0 1 0-54h3a41 41 0 0 1 76 6 25 25 0 0 1 33 6h2a21 21 0 0 1 0 42z"/></svg>
+    </div>
   </div>
   <ul id="strip" aria-label="Example tabs, sorted into groups">
     <li class="group" style="--c: var(--yellow)"><button class="chip" aria-expanded="true">School</button><ul>
@@ -72,21 +75,42 @@
 
   <section id="watch">
     <h2>See it work</h2>
-    <video id="film" controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080">
+    <!-- The video is silent and its words are in the picture, along the bottom edge. Nothing may be drawn over them:
+         no captions track, and controls only ever under the picture. -->
+    <div id="player">
+    <div id="stage"><video id="film" controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080" aria-label="TabsForTabs in 54 seconds, without sound" aria-describedby="film-said">
       <source src="media/launch.mp4" type="video/mp4">
-      <track kind="captions" src="media/launch.vtt" srclang="en" label="English">
-    </video>
+    </video></div>
     <div id="film-bar" hidden>
       <button id="film-play" class="plain">Play</button>
       <input id="film-seek" type="range" min="0" max="54" step="0.1" value="0" aria-label="Position in the video">
       <span id="film-time">0:00 / 0:54</span>
       <button id="film-full" class="plain">Full screen</button>
     </div>
+    </div>
+    <details class="said">
+      <summary>What the video says</summary>
+      <ol id="film-said">
+        <li>Too many tabs?</li>
+        <li>Add TabsForTabs.</li>
+        <li>Say what your tabs are for.</li>
+        <li>Keep the groups you want.</li>
+        <li>Tabs snap into groups.</li>
+        <li>Find things fast.</li>
+        <li>Fold away what you don't need.</li>
+        <li>Wrong group? Drag the tab.</li>
+        <li>New tabs from that site follow.</li>
+        <li>Delete a group, keep the tabs.</li>
+        <li>Changed your mind? Undo.</li>
+        <li>Works in Google Chrome, Microsoft Edge and Firefox. More browsers on the site.</li>
+        <li>TabsForTabs. Free and open source.</li>
+      </ol>
+    </details>
   </section>
 
   <section id="install">
     <h2 id="install-title" tabindex="-1">Install it</h2>
-    <p class="lede">It isn't in any browser's store yet, so you add the downloaded file yourself. It takes a few clicks.</p>
+    <p class="lede" id="install-about">It isn't in any browser's store yet, so you add the downloaded file yourself. It takes a few clicks.</p>
     <div class="window">
       <div class="bar"><div class="tab" id="window-title">Install steps</div></div>
       <div class="page">
@@ -124,8 +148,8 @@
         <div class="shot tabs"><picture><source srcset="media/tabs-dark.png" media="(prefers-color-scheme: dark)"><img src="media/tabs-light.png" width="1280" height="420" loading="lazy" alt="A browser window with its tabs sorted into named, colored groups along the top."></picture></div>
       </li>
       <li>
-        <div><h3>Fix it by dragging</h3><p>If a tab lands in the wrong group, drag it to the right one. Its site goes there from then on. You can also move, rename and delete groups from the toolbar button.</p></div>
-        <div class="shot popup"><picture><source srcset="media/popup-dark.png" media="(prefers-color-scheme: dark)"><img src="media/popup-light.png" width="340" height="399" loading="lazy" alt="The Tab Sorter popup. It can make the current site a group or move the tab to another one, and it has an Undo button."></picture></div>
+        <div><h3>Fix it by dragging</h3><p>If a tab lands in the wrong group, drag it to the right one. Its site goes there from then on. Select several tabs first to move them all at once. You can also move, rename and delete groups from the toolbar button.</p></div>
+        <div class="shot popup"><picture><source srcset="media/popup-dark.png" media="(prefers-color-scheme: dark)"><img src="media/popup-light.png" width="340" height="399" loading="lazy" alt="The TabsForTabs popup. It can make the current site a group or move the tab to another one, and it has an Undo button."></picture></div>
       </li>
     </ol>
   </section>
@@ -138,7 +162,7 @@
 
   <section id="request">
     <h2 id="request-title" tabindex="-1">Request support for a browser</h2>
-    <p class="lede">This opens a GitHub issue with these details filled in. Nothing is sent until you submit it there, and issues are public.</p>
+    <p class="lede">This opens a GitHub issue with these details filled in. GitHub gets them when the page opens. Nothing is posted until you submit it there, and issues are public.</p>
     <form id="ask">
       <label><b>Browser and version</b><input name="browser" autocomplete="off" maxlength="60"></label>
       <label><b>System</b><input name="os" autocomplete="off" maxlength="40"></label>
@@ -165,6 +189,6 @@
     <div class="links"><a id="repo" class="make" href="https://github.com/ericxu1070/tab-sorter">See the code on GitHub</a><a class="plain" href="#request" data-repo="/issues/new?template=feedback.yml">Send feedback</a></div>
   </section>
 </main>
-<footer class="wrap"><span>Tab Sorter</span><a href="privacy.html">Privacy</a><a href="#source" data-repo="/issues">Issues</a><a href="#source" data-repo="">Source code</a></footer>
+<footer class="wrap"><span>TabsForTabs</span><a href="privacy.html">Privacy</a><a href="#source" data-repo="/issues">Issues</a><a href="#source" data-repo="">Source code</a></footer>
 </body>
 </html>

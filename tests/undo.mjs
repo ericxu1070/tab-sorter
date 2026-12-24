@@ -20,7 +20,7 @@ let b;try{b=await browser(9381);const {ev,mk,is,at,look,prefs,idle}=b;
  ok('import',await trip({restore:{learned:{'loose.example':{title:'AI',color:'red'}},off:['School'],names:{Docs:'Papers'},siteNames:{},groups:['Docs','AI'],perSite:false}},'Imported settings'));
  ok('history is empty again',(await steps()).length===0&&await o(`$('recent').hidden`));
  const n0=(await b.tabs()).length; const was=await look(); await o(`$('reset').click()`);await until(async()=>(await b.list()).some(t=>t.url.endsWith('/welcome.html')));await idle();
- ok('start over clears and pauses',(await prefs()).paused&&(await label())==='Started over'); await ev(`chrome.tabs.query({}).then(ts=>chrome.tabs.remove(ts.find(t=>t.url.endsWith('/welcome.html')).id))`);await undo(); const back=await look();if(back!==was)console.log('was ',was,'\nback',back);ok('and comes back',back===was);
+ ok('start over clears and pauses',(await prefs()).paused&&(await label())==='Started over'); await ev(`chrome.tabs.query({}).then(ts=>chrome.tabs.remove(ts.find(t=>t.url.endsWith('/welcome.html')).id))`);await o('render()');await undo(); const back=await look();if(back!==was)console.log('was ',was,'\nback',back);ok('and comes back',back===was);
  // the import page, with a real file
  const i=await b.page('import.html'), choose=text=>i(`(async()=>{const d=new DataTransfer();d.items.add(new File([${JSON.stringify(text)}],'x.json'));$('said').textContent='';$('file').files=d.files;$('file').dispatchEvent(new Event('change'))})()`).then(()=>until(()=>i(`$('said').textContent`)));
  const saved=await o('makeBackup()'); ok('a bad file changes nothing',(await choose('{"app":"tab-sorter"}')).includes('Nothing changed')&&(await steps()).length===0);

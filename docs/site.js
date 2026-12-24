@@ -9,27 +9,39 @@ const link = (text, href, props = {}) => el("a", { textContent: text, href, ...p
 const REPO = $("repo").href;
 for (const a of document.querySelectorAll("[data-repo]")) a.href = REPO + a.dataset.repo;
 
-// The video's controls sit under it. The browser's own stay for full screen and for people without JavaScript.
+// The video's own words run along its bottom edge, so its controls sit under it, in full screen too. The browser's own stay
+// for people without JavaScript, with room made for them in site.css.
 {
-  const film = $("film"), seek = $("film-seek");
+  const film = $("film"), seek = $("film-seek"), player = $("player");
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const toggle = () => (film.paused ? film.play().catch(() => {}) : film.pause());
   const show = () => {
     const total = film.duration || Number(seek.max);
     seek.max = total;
     seek.value = film.currentTime;
+    seek.style.setProperty("--done", `${(film.currentTime / total) * 100}%`);
     $("film-time").textContent = `${clock(film.currentTime)} / ${clock(total)}`;
     seek.setAttribute("aria-valuetext", $("film-time").textContent);
     $("film-play").textContent = film.paused ? "Play" : "Pause";
   };
-  for (const type of ["play", "pause", "timeupdate", "durationchange", "ended"]) film.addEventListener(type, show);
-  const inFull = () => (document.fullscreenElement ?? document.webkitFullscreenElement) === film;
-  for (const type of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(type, () => { film.controls = inFull(); });
-  film.addEventListener("click", () => film.controls || toggle());
+  for (const type of ["play", "pause", "timeupdate", "seeking", "durationchange", "ended"]) film.addEventListener(type, show);
+  film.addEventListener("play", () => $("stage").classList.remove("fresh"));
+  film.addEventListener("click", toggle);
   $("film-play").onclick = toggle;
-  $("film-full").onclick = () => (film.requestFullscreen ?? film.webkitRequestFullscreen ?? film.webkitEnterFullscreen)?.call(film);
-  seek.oninput = () => { film.currentTime = Number(seek.value); };
+
+  // Full screen takes the whole player, controls included. An iPhone can only do it with the bare video, in its own player.
+  const inFull = () => (document.fullscreenElement ?? document.webkitFullscreenElement) === player;
+  const enter = player.requestFullscreen ?? player.webkitRequestFullscreen;
+  const leave = document.exitFullscreen ?? document.webkitExitFullscreen;
+  for (const type of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(type, () => {
+    player.classList.toggle("full", inFull());
+    $("film-full").textContent = inFull() ? "Exit" : "Full screen";
+  });
+  $("film-full").onclick = () => (inFull() ? leave.call(document) : enter ? enter.call(player) : film.webkitEnterFullscreen?.())?.catch?.(() => {});
+  $("film-full").hidden = !enter && !film.webkitEnterFullscreen;
+  seek.oninput = () => { film.currentTime = Number(seek.value); show(); };
   film.controls = false;
+  $("stage").classList.add("fresh");
   $("film-bar").hidden = false;
 }
 
@@ -137,6 +149,7 @@ function verdict(now) {
   return { kind: entry.store ? "store" : "zip" };
 }
 
+const NO_STORE = $("install-about").textContent;
 function draw() {
   const now = shown();
   const { entry } = now;
@@ -153,7 +166,7 @@ function draw() {
   if (kind === "mobile") {
     button("Copy the link for your computer", "./");
     get.onclick = (e) => { e.preventDefault(); copy(location.href.split("#")[0], get, "Link copied"); };
-    say("Tab Sorter runs in desktop browsers. Phone and tablet browsers don't let extensions group tabs.");
+    say("TabsForTabs runs in desktop browsers. Phone and tablet browsers don't let extensions group tabs.");
     also(link("See which browsers work", "#browsers"));
   } else if (kind === "unknown") {
     button("Pick your browser", "#install");
@@ -163,7 +176,7 @@ function draw() {
   } else if (kind === "unlisted") {
     button(`Request support for ${name}`, "#request");
     get.onclick = () => fillAsk(now);
-    say(`${name} isn't on our list, so we don't know if Tab Sorter works in it.`);
+    say(`${name} isn't on our list, so we don't know if TabsForTabs works in it.`);
     also(pickAnother("Pick a different browser"));
   } else if (kind === "no") {
     button(`Request support for ${name}`, "#request");
@@ -177,7 +190,7 @@ function draw() {
     also(link("See which browsers work", "#browsers"));
   } else if (kind === "old") {
     button(`Update ${name} first`, "#install");
-    say(`Tab Sorter needs ${name} ${entry.version} or newer. You have ${now.version}.`);
+    say(`TabsForTabs needs ${name} ${entry.version} or newer. You have ${now.version}.`);
     also(pickAnother("Pick a different browser"));
   } else {
     button(kind === "store" ? `Add to ${name}` : `Download for ${name}`, entry.store || entry.zip);
@@ -196,6 +209,8 @@ function draw() {
   $("window-title").textContent = name ? (kind === "zip" || kind === "store" ? `Install in ${name}` : kind === "mobile" ? "On your computer" : name) : "Pick your browser";
   $("browser").value = picked ?? entry?.id ?? "";
   $("steps").replaceChildren(...steps(kind, entry, name, now));
+  $("install-about").textContent = kind === "store" ? "Your browser adds it from its store and keeps it up to date."
+    : browsers.some((b) => b.store) ? "Some browsers can add it from their store. In the others, you add the downloaded file yourself." : NO_STORE;
   const mark = entry && STATUS[entry.status];
   $("standing").replaceChildren(...(mark ? [chip(mark), el("p", { textContent: [entry.note, proof(entry)].filter(Boolean).join(" ") })] : []));
 }
@@ -214,8 +229,8 @@ function steps(kind, entry, name, now) {
   if (kind === "unknown") return [el("h3", { textContent: "Which browser do you use?" }), p("Pick it from the menu to see if it works and how to install it."), gap(askFor("Mine isn't listed"))];
   if (kind === "unlisted") return [el("h3", { textContent: `We haven't looked at ${name} yet` }), p("Ask for it and we'll know someone wants it."), gap(el("p", {}, askFor(`Request support for ${name}`)))];
   if (kind === "against") return [el("h3", { textContent: `Not recommended in ${name}` }), p(entry.note)];
-  if (kind === "old") return [el("h3", { textContent: `Update ${name}, then come back` }), p(`Tab Sorter needs version ${entry.version} or newer. You have ${now.version}. In most browsers, opening the About page from the menu starts the update.`)];
-  if (kind === "store") return [el("h3", { textContent: "Add it from the store" }), el("p", {}, link(`Open it in ${entry.storeName || "the store"}`, entry.store)), gap(p("A setup page opens when it's done. Pick what your tabs are for."))];
+  if (kind === "old") return [el("h3", { textContent: `Update ${name}, then come back` }), p(`TabsForTabs needs version ${entry.version} or newer. You have ${now.version}. In most browsers, opening the About page from the menu starts the update.`)];
+  if (kind === "store") return [el("h3", { textContent: "Add it from the store" }), el("p", {}, link(`Get it from ${entry.storeName || "the store"}`, entry.store, { className: "make" })), gap(p("A setup page opens when it's done. Pick what your tabs are for."))];
   if (kind === "no" && !(entry.status === "partial" && entry.zip)) return [el("h3", { textContent: `Not in ${name} for now` }), p(entry.note || "It can't run here today."), gap(el("p", {}, askFor(`Request support for ${name}`)))];
 
   const row = (...parts) => el("li", {}, ...parts);

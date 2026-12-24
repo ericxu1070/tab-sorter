@@ -2,7 +2,9 @@
 """Regenerate sites.js from v2fly/domain-list-community. Run: python3 update-sites.py"""
 import io, json, pathlib, re, tarfile, urllib.request
 
-URL = "https://github.com/v2fly/domain-list-community/archive/refs/heads/master.tar.gz"
+# Pinned, so anyone can rebuild the same sites.js. Move it to a newer commit to refresh the list.
+COMMIT = "2bf8665122405d576138a21d3c7d98858850b3ef"
+URL = f"https://github.com/v2fly/domain-list-community/archive/{COMMIT}.tar.gz"
 GROUPS = {
     "Reading": ["category-scholar-!cn", "category-tech-media"],
     "AI": ["category-ai-!cn"],
@@ -12,7 +14,7 @@ GROUPS = {
     "Entertainment": ["category-entertainment", "category-games"],
 }
 # University sites are more than papers; adult sites shouldn't name a group.
-SKIP = re.compile(r"\.edu$|\.ac\.\w+$|porn|onlyfans|fansly")
+SKIP = re.compile(r"\.edu$|\.ac\.\w+$|porn|onlyfans|fansly|facebook(dusexe|nude|ofsex)")
 
 with tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(URL, timeout=60).read())) as tar:
     lists = {m.name.split("/data/")[1]: tar.extractfile(m).read().decode() for m in tar if m.isfile() and "/data/" in m.name}

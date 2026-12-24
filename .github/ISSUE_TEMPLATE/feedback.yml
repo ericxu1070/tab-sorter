@@ -1,5 +1,5 @@
 name: Feedback
-description: A bug, an idea, or anything else about Tab Sorter
+description: A bug, an idea, or anything else about TabsForTabs
 body:
   - type: textarea
     id: details
@@ -16,7 +16,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Tab Sorter version
+      label: TabsForTabs version
       description: Leave this empty if you haven't installed it.
   - type: input
     id: os

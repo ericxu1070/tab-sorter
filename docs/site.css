@@ -23,15 +23,18 @@ ul, ol { padding: 0; list-style: none; }
 .skip:focus { left: 16px; top: 12px; z-index: 9; padding: 8px 14px; border-radius: 10px; background: var(--panel); }
 h1 { font-size: clamp(38px, 5.6vw, 68px); line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; }
 h2 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
-h3 { font-size: 20px; line-height: 1.25; letter-spacing: -.01em; }
-.lede { max-width: 60ch; margin-top: 10px; color: var(--soft); }
+h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
+.lede { max-width: 58ch; margin-top: 12px; color: var(--soft); font-size: 18px; text-wrap: pretty; }
 section { padding-top: 104px; scroll-margin-top: -40px; }
 .chip { display: inline-block; max-width: 100%; padding: 5px 10px; border-radius: 8px; background: var(--c); color: var(--dark); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; }
 .make, .plain { display: inline-block; padding: 14px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; text-align: center; }
 .make { background: var(--c, var(--green)); color: var(--dark); }
 .plain { padding: 11px 18px; background: var(--press); font-weight: 600; }
+.make, .plain, .chip, .copy button, .set button, a { transition: background-color .15s, filter .15s, transform .15s, text-decoration-color .15s; }
 .make:hover { filter: brightness(1.06); } .plain:hover { background: var(--line); }
-.make:active, .plain:active, button.chip:active { filter: brightness(.88); }
+.make:active, .plain:active, button.chip:active { filter: brightness(.88); transform: translateY(1px); }
+.lede a, .text a, #alt a, .promises + p a, footer a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.lede a:hover, .text a:hover, #alt a:hover, .promises + p a:hover, footer a:hover { text-decoration-color: currentColor; }
 
 /* The sky, with the tab strip along its lower edge. */
 .sky { background: var(--strip); overflow: hidden; }
@@ -52,6 +55,10 @@ section { padding-top: 104px; scroll-margin-top: -40px; }
 .pile { position: relative; align-self: end; height: 400px; overflow: hidden; }
 .pile::before { content: ""; position: absolute; bottom: -170px; left: 0; right: 0; width: 400px; max-width: 100%; aspect-ratio: 1; margin: auto; border-radius: 50%; background: var(--sun); transition: transform 1.1s .3s cubic-bezier(.2, .8, .3, 1); }
 .messy .pile::before { transform: translateY(280px); }
+.cloud { position: absolute; overflow: visible; top: 34px; left: 4%; width: 170px; fill: #fff; opacity: .6; animation: drift 26s ease-in-out infinite alternate; }
+.cloud + .cloud { top: 150px; left: auto; right: 34px; width: 118px; opacity: .8; animation-duration: 34s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(26px); } }
+@media (prefers-color-scheme: dark) { .cloud { opacity: .07; } .cloud + .cloud { opacity: .1; } }
 
 #strip { display: flex; align-items: flex-end; gap: 14px; padding-inline: 28px; }
 .group { position: relative; display: flex; flex: 3 1 0; align-items: center; min-width: 0; }
@@ -113,27 +120,48 @@ select, input, textarea { width: 100%; padding: 11px 12px; border: 1px solid var
 .how p { margin-top: 8px; color: var(--soft); }
 .shot { border: 1px solid var(--line); border-radius: 16px; background: var(--press); overflow: hidden; }
 .shot img { display: block; max-width: 100%; height: auto; }
-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 28px; border-radius: 16px; background: var(--strip); }
-/* Under the video, because the browser's own controls put a dark fade over the captions. */
-#film-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+#player { container-type: inline-size; margin-top: 28px; }
+#stage { position: relative; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--strip); }
+/* The browser's own controls (no JavaScript) put a dark fade over the picture's bottom edge, where its words are. This is room for them below it. */
+video[controls] { height: calc(56.25cqw + 110px); aspect-ratio: auto; object-position: top; background: #26384d; }
+#stage.fresh video { cursor: pointer; }
+/* Until it first plays: a play mark, clear of the words. */
+.fresh::before, .fresh::after { content: ""; position: absolute; top: 50%; left: 50%; pointer-events: none; }
+.fresh::before { width: 84px; height: 84px; margin: -42px; border-radius: 24px; background: var(--green); box-shadow: 0 10px 30px rgba(6, 26, 48, .28); transition: transform .2s; }
+.fresh::after { width: 26px; height: 32px; margin: -16px -11px; background: var(--dark); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.fresh:hover::before { transform: scale(1.06); }
+#film-bar { display: flex; align-items: center; gap: 10px 16px; margin-top: 14px; }
+#player.full { display: flex; flex-direction: column; margin: 0; background: var(--panel); }
+.full #stage { flex: 1; min-height: 0; }
+.full video { height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: contain; }
+.full #film-bar { margin: 0; padding: 14px max(20px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.said { margin-top: 18px; color: var(--soft); font-size: 16px; }
+.said summary { width: fit-content; cursor: pointer; }
+.said summary:hover { color: var(--ink); }
+.said ol { columns: 280px 3; gap: 40px; margin-top: 12px; }
+.said li { padding: 3px 0; break-inside: avoid; }
 #film-play { min-width: 92px; }
-#film-seek { flex: 1 1 200px; min-width: 0; height: 24px; padding: 0; border: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; }
-#film-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line); }
-#film-seek::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+#film-seek { flex: 1; --done: 0%; min-width: 0; height: 24px; padding: 0; border: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; }
+#film-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blue) var(--done), var(--line) var(--done)); }
+#film-seek::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blue) var(--done), var(--line) var(--done)); }
 #film-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--blue); }
 #film-seek::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--blue); }
 #film-time { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
 
 /* Browsers are listed the way the product would: as named groups. */
-.set { margin-top: 36px; padding-left: 18px; border-left: 3px solid var(--c); }
-.set > .chip { font-size: 15px; }
-.set > p { margin-top: 8px; color: var(--soft); font-size: 16px; }
-.set li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; gap: 2px 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.set { margin-top: 44px; }
+.set > .chip, .set summary { position: relative; }
+/* A chip on a line in its color, the way the strip draws a group. */
+.set > .chip { display: block; width: fit-content; max-width: none; font-size: 15px; }
+.set > .chip + p { margin-top: 4px; padding-top: 10px; border-top: 3px solid var(--c); }
+.set > p { color: var(--soft); font-size: 16px; }
+.set li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; gap: 2px 24px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .set li:last-child { border: 0; }
 .set li small { display: block; color: var(--soft); font-size: 15px; }
 .set button { padding: 6px 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
-.set summary { cursor: pointer; }
+.set summary { padding-top: 14px; border-top: 3px solid var(--c); cursor: pointer; }
 .set summary > * { display: inline; }
 .set summary p { margin-top: 8px; color: var(--soft); font-size: 16px; }
 .set summary .chip { font-size: 15px; }
@@ -148,7 +176,7 @@ form .make { margin-top: 16px; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
 footer.wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 104px; padding-block: 28px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
 footer span { margin-right: auto; }
-.text { max-width: 760px; padding-block: 56px 0; }
+.text { max-width: 700px; padding-block: 56px 0; }
 .text h2 { margin: 44px 0 8px; font-size: 24px; }
 .text p, .text li { margin-top: 10px; }
 .text ul { padding-left: 1.2em; list-style: disc; }
@@ -171,6 +199,10 @@ footer span { margin-right: auto; }
   .hero > :first-child { padding-bottom: 0; }
   .hero .lede { margin: 14px 0 22px; font-size: 18px; }
   .pile { height: 190px; }
+  .cloud { top: 8px; width: 120px; } .cloud + .cloud { top: 64px; width: 84px; }
+  .lede { font-size: 17px; }
+  #film-bar { flex-wrap: wrap; } #film-seek { flex: 1 0 100%; order: -1; } #film-full { margin-left: auto; }
+  .fresh::before { width: 64px; height: 64px; margin: -32px; border-radius: 18px; } .fresh::after { width: 20px; height: 24px; margin: -12px -8px; }
   .pile::before { bottom: -130px; width: 260px; }
   .promises { grid-template-columns: minmax(0, 1fr); }
   .page, form { padding: 24px 18px; }
@@ -183,7 +215,7 @@ footer span { margin-right: auto; }
   .report button { margin-left: 0; }
   .tabs img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; object-position: 0 0; } /* readable beats complete */
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 .here { background: var(--panel); }
 .here::before { background: radial-gradient(circle at 0 0, transparent 9.5px, var(--panel) 10px); }
 .here::after { background: radial-gradient(circle at 100% 0, transparent 9.5px, var(--panel) 10px); }
