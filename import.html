@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Import settings</title>
+<title data-t="import_title"></title>
 <link rel="icon" href="icons/icon.svg">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
-<nav><span class="step" aria-current="page"><span>Import settings</span></span></nav>
+<nav><span class="step" aria-current="page"><span data-t="import_title"></span></span></nav>
 <main>
-  <h1>Bring your settings back</h1>
-  <p class="lede">Choose a file you exported from TabsForTabs. It replaces the settings you have now, and you can undo it.</p>
-  <label id="choose" class="make">Choose a file<input id="file" type="file" accept=".json,application/json" class="unseen"></label>
+  <h1 data-t="import_heading"></h1>
+  <p class="lede" data-t="import_about"></p>
+  <label id="choose" class="make"><span data-t="choose_file"></span><input id="file" type="file" accept=".json,application/json" class="unseen"></label>
   <p id="said" role="status"></p>
-  <button id="undo" class="plain" hidden>Undo</button>
+  <button id="undo" class="plain" hidden data-t="undo"></button>
 </main>
+<script src="i18n.js"></script>
 <script src="sites.js"></script>
 <script src="rules.js"></script>
 <script src="backup.js"></script>

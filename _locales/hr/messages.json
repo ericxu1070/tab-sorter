@@ -1,0 +1,719 @@
+{
+  "lang": {
+    "message": "hr"
+  },
+  "ext_description": {
+    "message": "Razvrstava kartice u imenovane grupe dok se učitavaju i uči kad karticu povučeš u drugu grupu."
+  },
+  "group_name": {
+    "message": "Naziv grupe"
+  },
+  "no_groups_title": {
+    "message": "Ovdje nema grupa kartica"
+  },
+  "no_groups": {
+    "message": "Ovaj preglednik proširenjima ne nudi grupe kartica, pa TabsForTabs u njemu ne može razvrstati tvoje kartice."
+  },
+  "ask_support": {
+    "message": "Zatraži podršku"
+  },
+  "try_again": {
+    "message": "Pokušaj ponovno"
+  },
+  "finish_setup": {
+    "message": "Dovrši postavljanje"
+  },
+  "rename": {
+    "message": "Preimenuj"
+  },
+  "delete_keep": {
+    "message": "Izbriši, zadrži kartice"
+  },
+  "save": {
+    "message": "Spremi"
+  },
+  "open_website": {
+    "message": "Otvori web-stranicu da je grupiraš."
+  },
+  "undo": {
+    "message": "Poništi"
+  },
+  "advanced": {
+    "message": "Napredne postavke"
+  },
+  "sort_now": {
+    "message": "Razvrstaj sve kartice"
+  },
+  "repeat_sites": {
+    "message": "Grupiraj iste stranice"
+  },
+  "repeat_sites_about": {
+    "message": "2 ili više kartica s iste stranice dobivaju grupu s njezinim nazivom"
+  },
+  "recent": {
+    "message": "Nedavne promjene"
+  },
+  "recent_about": {
+    "message": "Kad poništiš jednu, poništavaju se i sve iznad nje."
+  },
+  "taught": {
+    "message": "Naučene stranice"
+  },
+  "in_use": {
+    "message": "Grupe u upotrebi"
+  },
+  "in_use_about": {
+    "message": "Dodirni za isključivanje ili uključivanje. Kartice ostaju otvorene."
+  },
+  "other_setup": {
+    "message": "Odaberi drugi skup grupa"
+  },
+  "export": {
+    "message": "Izvezi"
+  },
+  "import": {
+    "message": "Uvezi"
+  },
+  "start_over": {
+    "message": "Počni ispočetka"
+  },
+  "feedback": {
+    "message": "Pošalji povratne informacije"
+  },
+  "open_source": {
+    "message": "TabsForTabs je besplatan i otvorenog koda"
+  },
+  "import_title": {
+    "message": "Uvoz postavki"
+  },
+  "import_heading": {
+    "message": "Vrati svoje postavke"
+  },
+  "import_about": {
+    "message": "Odaberi datoteku izvezenu iz proširenja TabsForTabs. Zamijenit će sadašnje postavke, a to možeš i poništiti."
+  },
+  "choose_file": {
+    "message": "Odaberi datoteku"
+  },
+  "setup_steps": {
+    "message": "Koraci postavljanja"
+  },
+  "setup_title": {
+    "message": "Postavi TabsForTabs"
+  },
+  "step_you": {
+    "message": "Ti"
+  },
+  "step_groups": {
+    "message": "Tvoje grupe"
+  },
+  "step_done": {
+    "message": "Gotovo"
+  },
+  "no_groups_browser": {
+    "message": "U ovom pregledniku nema grupa kartica"
+  },
+  "setup_question": {
+    "message": "Za što najviše koristiš kartice?"
+  },
+  "setup_question_about": {
+    "message": "Odaberi ono što ti je najbliže. Svaku grupu možeš promijeniti u sljedećem koraku."
+  },
+  "reads": {
+    "message": "TabsForTabs čita adrese i naslove otvorenih kartica da bi odabrao grupu. Tvoje postavke, naučene stranice i zadnjih nekoliko promjena sprema u ovom pregledniku i ne šalje nikakve mrežne zahtjeve."
+  },
+  "privacy_policy": {
+    "message": "Pravila o privatnosti"
+  },
+  "pick_about": {
+    "message": "Kartice idu u ove grupe čim se otvore. Isključi one koje ti ne trebaju."
+  },
+  "add_more": {
+    "message": "Dodaj još"
+  },
+  "back": {
+    "message": "Natrag"
+  },
+  "tip_wrong": {
+    "message": "Pogrešna grupa?"
+  },
+  "tip_wrong_about": {
+    "message": "Povuci karticu u pravu. Njezina stranica otad ide tamo."
+  },
+  "tip_new": {
+    "message": "Želiš novu grupu?"
+  },
+  "tip_new_about": {
+    "message": "Klikni ikonu TabsForTabs i napravi grupu od otvorene stranice."
+  },
+  "tip_many": {
+    "message": "Puno kartica s iste stranice?"
+  },
+  "tip_many_about": {
+    "message": "Dvije ili više automatski dobivaju svoju grupu."
+  },
+  "tip_undo": {
+    "message": "Ipak ne želiš promjenu?"
+  },
+  "tip_undo_about": {
+    "message": "Klikni ikonu TabsForTabs. Tamo te čeka gumb Poništi."
+  },
+  "start_browsing": {
+    "message": "Počni pregledavati"
+  },
+  "new_tab": {
+    "message": "Nova kartica"
+  },
+  "already_in": {
+    "message": "Već je u grupi $1"
+  },
+  "make_group": {
+    "message": "Napravi grupu $1"
+  },
+  "move_to": {
+    "message": "Premjesti u grupu:"
+  },
+  "or_move_to": {
+    "message": "Ili premjesti u grupu:"
+  },
+  "rename_named": {
+    "message": "Preimenuj grupu $1"
+  },
+  "delete_named": {
+    "message": "Izbriši grupu $1, zadrži kartice"
+  },
+  "name_shared": {
+    "message": "Već postoji druga grupa s nazivom $1, pa se ova i dalje vodi kao $2."
+  },
+  "reach_workspaces": {
+    "message": "Preimenuje je ili briše i u ostalim radnim prostorima."
+  },
+  "name_taken": {
+    "message": "Već imaš grupu s nazivom $1."
+  },
+  "is_pinned": {
+    "message": "Otkvači ovu karticu da je grupiraš."
+  },
+  "is_split": {
+    "message": "Kartice u podijeljenom prikazu ne mogu se grupirati."
+  },
+  "is_private": {
+    "message": "Privatne kartice se ne pamte."
+  },
+  "follow": {
+    "message": "Tamo idu i nove kartice za $1."
+  },
+  "follow_later": {
+    "message": "Nakon postavljanja tamo idu i nove kartice za $1."
+  },
+  "too_mixed": {
+    "message": "Ova stranica pokriva previše tema, pa se premješta samo ova kartica."
+  },
+  "too_mixed_many": {
+    "message": "Ove stranice pokrivaju previše tema, pa se premještaju samo ove kartice."
+  },
+  "needs_two": {
+    "message": "Ovaj preglednik prikazuje grupu tek kad ima dvije kartice."
+  },
+  "forget": {
+    "message": "Zaboravi"
+  },
+  "forget_named": {
+    "message": "Zaboravi $1"
+  },
+  "none_taught": {
+    "message": "Još ih nema. Povuci karticu u grupu ili upotrijebi gumbe iznad."
+  },
+  "now": {
+    "message": "sada"
+  },
+  "minutes_ago": {
+    "message": "$1 min"
+  },
+  "hours_ago": {
+    "message": "$1 h"
+  },
+  "days_ago": {
+    "message": "$1 d"
+  },
+  "label_note": {
+    "message": "$1. $2"
+  },
+  "undo_named": {
+    "message": "Poništi: $1"
+  },
+  "tabs_selected_one": {
+    "message": "Odabrana $1 kartica"
+  },
+  "tabs_selected_few": {
+    "message": "Odabrane $1 kartice"
+  },
+  "tabs_selected_other": {
+    "message": "Odabrano $1 kartica"
+  },
+  "make_group_with_one": {
+    "message": "Napravi grupu $2 od $1 kartice"
+  },
+  "make_group_with_few": {
+    "message": "Napravi grupu $2 od ove $1 kartice"
+  },
+  "make_group_with_other": {
+    "message": "Napravi grupu $2 od ovih $1 kartica"
+  },
+  "move_tabs_to_one": {
+    "message": "Premjesti $1 karticu u grupu:"
+  },
+  "move_tabs_to_few": {
+    "message": "Premjesti ove $1 kartice u grupu:"
+  },
+  "move_tabs_to_other": {
+    "message": "Premjesti ovih $1 kartica u grupu:"
+  },
+  "or_move_tabs_to_one": {
+    "message": "Ili premjesti $1 karticu u grupu:"
+  },
+  "or_move_tabs_to_few": {
+    "message": "Ili premjesti ove $1 kartice u grupu:"
+  },
+  "or_move_tabs_to_other": {
+    "message": "Ili premjesti ovih $1 kartica u grupu:"
+  },
+  "reach_windows_one": {
+    "message": "Preimenuje je ili briše u $1 prozoru."
+  },
+  "reach_windows_few": {
+    "message": "Preimenuje je ili briše u $1 prozora."
+  },
+  "reach_windows_other": {
+    "message": "Preimenuje je ili briše u $1 prozora."
+  },
+  "follow_sites_one": {
+    "message": "Tamo idu i nove kartice s $1 stranice."
+  },
+  "follow_sites_few": {
+    "message": "Tamo idu i nove kartice s ove $1 stranice."
+  },
+  "follow_sites_other": {
+    "message": "Tamo idu i nove kartice s ovih $1 stranica."
+  },
+  "follow_later_sites_one": {
+    "message": "Nakon postavljanja tamo idu i nove kartice s $1 stranice."
+  },
+  "follow_later_sites_few": {
+    "message": "Nakon postavljanja tamo idu i nove kartice s ove $1 stranice."
+  },
+  "follow_later_sites_other": {
+    "message": "Nakon postavljanja tamo idu i nove kartice s ovih $1 stranica."
+  },
+  "stay_pinned_one": {
+    "message": "$1 prikvačena kartica ostaje na mjestu."
+  },
+  "stay_pinned_few": {
+    "message": "$1 prikvačene kartice ostaju na mjestu."
+  },
+  "stay_pinned_other": {
+    "message": "$1 prikvačenih kartica ostaje na mjestu."
+  },
+  "stay_split_one": {
+    "message": "$1 kartica u podijeljenom prikazu ostaje na mjestu."
+  },
+  "stay_split_few": {
+    "message": "$1 kartice u podijeljenom prikazu ostaju na mjestu."
+  },
+  "stay_split_other": {
+    "message": "$1 kartica u podijeljenom prikazu ostaje na mjestu."
+  },
+  "import_done_one": {
+    "message": "Gotovo. Uvezena je $1 naučena stranica, a kartice su razvrstane."
+  },
+  "import_done_few": {
+    "message": "Gotovo. Uvezene su $1 naučene stranice, a kartice su razvrstane."
+  },
+  "import_done_other": {
+    "message": "Gotovo. Uvezeno je $1 naučenih stranica, a kartice su razvrstane."
+  },
+  "file_too_big": {
+    "message": "Ta je datoteka prevelika za sigurnosnu kopiju proširenja TabsForTabs."
+  },
+  "same_settings": {
+    "message": "To su postavke koje već imaš."
+  },
+  "import_undone": {
+    "message": "Poništeno. Postavke su opet kakve su bile."
+  },
+  "nothing_changed": {
+    "message": "Ništa se nije promijenilo."
+  },
+  "not_backup": {
+    "message": "Ta datoteka nije sigurnosna kopija proširenja TabsForTabs."
+  },
+  "backup_newer": {
+    "message": "Ta je kopija iz novije verzije proširenja TabsForTabs. Najprije ažuriraj ovu."
+  },
+  "backup_shape": {
+    "message": "Toj sigurnosnoj kopiji nešto nedostaje ili ima nešto viška."
+  },
+  "backup_taught": {
+    "message": "Naučene stranice u toj sigurnosnoj kopiji su oštećene."
+  },
+  "backup_off": {
+    "message": "Isključene grupe u toj sigurnosnoj kopiji su oštećene."
+  },
+  "backup_names": {
+    "message": "Preimenovane grupe u toj sigurnosnoj kopiji su oštećene."
+  },
+  "backup_groups": {
+    "message": "Popis grupa u toj sigurnosnoj kopiji je oštećen."
+  },
+  "backup_repeat": {
+    "message": "Postavka za iste stranice u toj sigurnosnoj kopiji je oštećena."
+  },
+  "backup_site": {
+    "message": "Naučena stranica „$1” u toj sigurnosnoj kopiji je oštećena."
+  },
+  "sort_mine": {
+    "message": "Razvrstaj moje kartice"
+  },
+  "pick_one": {
+    "message": "Odaberi barem jednu grupu"
+  },
+  "all_sorted": {
+    "message": "$1, $2. Sve je razvrstano."
+  },
+  "all_set": {
+    "message": "Sve je spremno. Grupe se pojavljuju kako otvaraš kartice."
+  },
+  "keep_mine": {
+    "message": "Zadrži moje prvotne grupe"
+  },
+  "skip": {
+    "message": "Preskoči i koristi svakodnevne grupe"
+  },
+  "count_tabs_one": {
+    "message": "$1 kartica"
+  },
+  "count_tabs_few": {
+    "message": "$1 kartice"
+  },
+  "count_tabs_other": {
+    "message": "$1 kartica"
+  },
+  "count_groups_one": {
+    "message": "$1 grupa"
+  },
+  "count_groups_few": {
+    "message": "$1 grupe"
+  },
+  "count_groups_other": {
+    "message": "$1 grupa"
+  },
+  "profile_student": {
+    "message": "Škola i studij"
+  },
+  "profile_student_about": {
+    "message": "Predavanja, radovi i rokovi"
+  },
+  "profile_work": {
+    "message": "Posao"
+  },
+  "profile_work_about": {
+    "message": "Sastanci, projekti i dokumenti"
+  },
+  "profile_everyday": {
+    "message": "Svakodnevica"
+  },
+  "profile_everyday_about": {
+    "message": "Kupnja, serije i planovi"
+  },
+  "profile_developer": {
+    "message": "Programiranje"
+  },
+  "profile_developer_about": {
+    "message": "Kod, zadaci i konzole"
+  },
+  "profile_designer": {
+    "message": "Dizajn"
+  },
+  "profile_designer_about": {
+    "message": "Datoteke, komentari i inspiracija"
+  },
+  "profile_researcher": {
+    "message": "Istraživanje"
+  },
+  "profile_researcher_about": {
+    "message": "Radovi, nacrti i podaci"
+  },
+  "profile_teacher": {
+    "message": "Nastava"
+  },
+  "profile_teacher_about": {
+    "message": "Satovi, ocjene i roditelji"
+  },
+  "profile_investor": {
+    "message": "Ulaganje"
+  },
+  "profile_investor_about": {
+    "message": "Grafikoni, filtri dionica i računi"
+  },
+  "profile_creator": {
+    "message": "Izrada sadržaja"
+  },
+  "profile_creator_about": {
+    "message": "Objave, montaža i brojke"
+  },
+  "profile_business": {
+    "message": "Mala tvrtka"
+  },
+  "profile_business_about": {
+    "message": "Narudžbe, knjigovodstvo i kupci"
+  },
+  "profile_jobs": {
+    "message": "Traženje posla"
+  },
+  "profile_jobs_about": {
+    "message": "Oglasi, prijave i priprema"
+  },
+  "profile_gamer": {
+    "message": "Igranje"
+  },
+  "profile_gamer_about": {
+    "message": "Trgovine, vodiči i streamovi"
+  },
+  "group_school": {
+    "message": "Škola"
+  },
+  "about_school": {
+    "message": "Canvas, Google Classroom, Gradescope"
+  },
+  "group_mail_calendar": {
+    "message": "Pošta i kalendar"
+  },
+  "about_mail_calendar": {
+    "message": "Gmail, Outlook, Google Calendar"
+  },
+  "group_team_chat": {
+    "message": "Timski chat"
+  },
+  "about_team_chat": {
+    "message": "Slack, Teams, Zoom"
+  },
+  "group_projects": {
+    "message": "Projekti"
+  },
+  "about_projects": {
+    "message": "Jira, Linear, Asana, Trello"
+  },
+  "group_docs": {
+    "message": "Dokumenti"
+  },
+  "about_docs": {
+    "message": "Google Docs, Drive, Notion"
+  },
+  "group_ai": {
+    "message": "AI"
+  },
+  "about_ai": {
+    "message": "ChatGPT, Claude, Gemini"
+  },
+  "group_reading": {
+    "message": "Čitanje"
+  },
+  "about_reading": {
+    "message": "arXiv, Wikipedia, Google pretraživanja"
+  },
+  "group_github": {
+    "message": "GitHub"
+  },
+  "about_github": {
+    "message": "GitHub, GitLab"
+  },
+  "group_code_help": {
+    "message": "Pomoć za kod"
+  },
+  "about_code_help": {
+    "message": "Stack Overflow, MDN, npm"
+  },
+  "group_local": {
+    "message": "Lokalno"
+  },
+  "about_local": {
+    "message": "stranice na localhostu"
+  },
+  "group_design": {
+    "message": "Dizajn"
+  },
+  "about_design": {
+    "message": "Figma, Dribbble, Canva"
+  },
+  "group_news": {
+    "message": "Vijesti"
+  },
+  "about_news": {
+    "message": "New York Times, BBC, Reuters"
+  },
+  "group_social": {
+    "message": "Društvene mreže"
+  },
+  "about_social": {
+    "message": "Instagram, Reddit, X"
+  },
+  "group_shopping": {
+    "message": "Kupnja"
+  },
+  "about_shopping": {
+    "message": "Amazon, eBay, Etsy"
+  },
+  "group_entertainment": {
+    "message": "Zabava"
+  },
+  "about_entertainment": {
+    "message": "Netflix, Spotify, YouTube"
+  },
+  "group_travel": {
+    "message": "Putovanja"
+  },
+  "about_travel": {
+    "message": "Airbnb, Google Maps, Booking"
+  },
+  "group_finance": {
+    "message": "Financije"
+  },
+  "about_finance": {
+    "message": "Banke, brokeri, PayPal"
+  },
+  "group_markets": {
+    "message": "Tržišta"
+  },
+  "about_markets": {
+    "message": "TradingView, Finviz, Yahoo Finance"
+  },
+  "group_selling": {
+    "message": "Prodaja"
+  },
+  "about_selling": {
+    "message": "Shopify, Square, QuickBooks"
+  },
+  "group_creator_tools": {
+    "message": "Za kreatore"
+  },
+  "about_creator_tools": {
+    "message": "YouTube Studio, Buffer, Mailchimp"
+  },
+  "group_games": {
+    "message": "Igre"
+  },
+  "about_games": {
+    "message": "Steam, Roblox, Chess.com"
+  },
+  "group_jobs": {
+    "message": "Poslovi"
+  },
+  "about_jobs": {
+    "message": "LinkedIn Jobs, Handshake, Greenhouse"
+  },
+  "group_grad_apps": {
+    "message": "Prijave na studij"
+  },
+  "about_grad_apps": {
+    "message": "Portali za prijavu na sveučilišta"
+  },
+  "group_cloud": {
+    "message": "Oblak"
+  },
+  "about_cloud": {
+    "message": "AWS, Google Cloud, Vercel"
+  },
+  "made": {
+    "message": "Napravljena grupa $1"
+  },
+  "moved": {
+    "message": "$1 premješteno u grupu $2"
+  },
+  "moved_tab": {
+    "message": "Kartica premještena u grupu $1"
+  },
+  "opens_later": {
+    "message": "Grupa $1 otvorit će se kad bude imala dvije kartice."
+  },
+  "deleted": {
+    "message": "Izbrisana grupa $1"
+  },
+  "switched_off": {
+    "message": "Isključena grupa $1"
+  },
+  "stays_off": {
+    "message": "Ostaje isključena."
+  },
+  "renamed": {
+    "message": "$1 preimenovano u $2"
+  },
+  "forgot": {
+    "message": "Zaboravljeno: $1"
+  },
+  "switched_on": {
+    "message": "Uključena grupa $1"
+  },
+  "repeat_on": {
+    "message": "Uključeno grupiranje istih stranica"
+  },
+  "repeat_off": {
+    "message": "Isključeno grupiranje istih stranica"
+  },
+  "sorted": {
+    "message": "Sve kartice razvrstane"
+  },
+  "finished_setup": {
+    "message": "Postavljanje dovršeno"
+  },
+  "imported": {
+    "message": "Postavke uvezene"
+  },
+  "started_over": {
+    "message": "Sve vraćeno na početak"
+  },
+  "undone_settings": {
+    "message": "Postavke su vraćene. Kartice se mogu razlikovati."
+  },
+  "undone": {
+    "message": "Poništeno."
+  },
+  "undone_partly": {
+    "message": "Poništeno, osim za kartice promijenjene u međuvremenu."
+  },
+  "ungrouped": {
+    "message": "Razgrupirana grupa $1"
+  },
+  "ungrouped_one": {
+    "message": "Razgrupirana jedna grupa"
+  },
+  "dragged": {
+    "message": "$1 povučeno u grupu $2"
+  },
+  "made_from_one": {
+    "message": "Napravljena grupa $2 od $1 kartice"
+  },
+  "made_from_few": {
+    "message": "Napravljena grupa $2 od $1 kartice"
+  },
+  "made_from_other": {
+    "message": "Napravljena grupa $2 od $1 kartica"
+  },
+  "moved_tabs_one": {
+    "message": "$1 kartica premještena u grupu $2"
+  },
+  "moved_tabs_few": {
+    "message": "$1 kartice premještene u grupu $2"
+  },
+  "moved_tabs_other": {
+    "message": "$1 kartica premješteno u grupu $2"
+  },
+  "dragged_sites_one": {
+    "message": "$1 stranica povučena u grupu $2"
+  },
+  "dragged_sites_few": {
+    "message": "$1 stranice povučene u grupu $2"
+  },
+  "dragged_sites_other": {
+    "message": "$1 stranica povučeno u grupu $2"
+  }
+}

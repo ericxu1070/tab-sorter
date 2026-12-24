@@ -12,7 +12,7 @@ Fields marked **check** use something that could not be confirmed, so trust Part
 
 ## Packages
 
-Upload `docs/downloads/tab-sorter-chromium.zip`. Edge uses the same package as the other Chromium browsers.
+Upload `tab-sorter-edge.zip`, made by `python3 build.py --out DIR`. It is the Chromium package with its description in English only. Partner Center asks for a description and a logo for every language it finds behind a translated description, and [finds only one](https://github.com/MicrosoftDocs/edge-developer/blob/main/microsoft-edge/extensions/publish/publish-extension.md#if-a-single-locale-appears-but-the-package-includes-multiple-languages) when it is plain text. The extension itself still shows every language.
 
 ## Availability
 
@@ -100,7 +100,7 @@ If a separate Edge policy page is made instead, use its address here and in the 
 
 ## Store listings: English (United States)
 
-The extension has no `_locales` folder, so one language is enough.
+Only English should be listed. If more appear, Remove takes a language off the listing.
 
 ### Extension name (from the manifest)
 
@@ -132,6 +132,7 @@ What it does
 - Undoes changes. The last 10 are kept, including deletes, renames and moves.
 - Renames groups or switches them off. Your tabs stay open.
 - Exports your settings to a file and imports them again.
+- Follows your browser's language, in 53 languages.
 
 Pinned tabs and tabs in split screen are left alone.
 

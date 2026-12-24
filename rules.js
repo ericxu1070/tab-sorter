@@ -46,6 +46,10 @@ const SIGN_IN = /^(accounts?|auth(n|z|entication|enticate|orize)?\d*(-[\w-]+)?|c
 
 // A built-in group under the name you gave it.
 const nameOf = (title) => prefs.names[title] ?? title;
+const slug = (title) => title.toLowerCase().replace(/\W+/g, "_"); // "Mail & Calendar" -> mail_calendar, as in _locales
+// What the built-in groups are called in the browser's language. Saved as if you had renamed them, and only by a first setup:
+// the groups you have keep their names when the browser's language changes, or when an update brings a new one.
+const localNames = () => Object.fromEntries(RULES.map(([id]) => [id, say(`group_${slug(id)}`)]).filter(([id, name]) => name && name !== id));
 
 function builtInGroup(tab) {
   const title = matchRules(tab);

@@ -14,12 +14,12 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .hint, small { color: var(--soft); font-size: 12px; font-weight: 400; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { max-width: 100%; padding: 5px 10px; border-radius: 8px; background: var(--c); color: #1b1e21; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip { max-width: 100%; padding: 5px 10px; border-radius: 8px; background: var(--c); color: #1b1e21; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; unicode-bidi: plaintext; }
 .tab { display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 14px; border-radius: 10px 10px 0 0; background: var(--panel); position: relative; }
 .tab::before, .tab::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 10px; }
 .tab::before { left: -10px; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--panel) 10px); }
 .tab::after { right: -10px; background: radial-gradient(circle at 100% 0, transparent 9.5px, var(--panel) 10px); }
-.make { width: 100%; padding: 13px 14px; border-radius: 12px; background: var(--c); color: #1b1e21; font-size: 16px; font-weight: 700; text-align: left; overflow-wrap: anywhere; text-wrap: balance; }
+.make { width: 100%; padding: 13px 14px; border-radius: 12px; background: var(--c); color: #1b1e21; font-size: 16px; font-weight: 700; text-align: start; overflow-wrap: anywhere; text-wrap: balance; }
 .make:hover { filter: brightness(1.06); }
 .make:active, button.chip:active:enabled { filter: brightness(.88); }
 .make:disabled { background: var(--press); color: var(--soft); filter: none; cursor: default; font-weight: 400; font-size: 14px; }

@@ -1,6 +1,6 @@
 # Firefox Add-ons listing
 
-Paste-ready text for a listed submission of TabsForTabs 2.1 on addons.mozilla.org (AMO). The rules behind it are in [audit.md](audit.md).
+Paste-ready text for a listed submission of TabsForTabs 2.2 on addons.mozilla.org (AMO). The rules behind it are in [audit.md](audit.md).
 
 Lines marked **CONFIRM** need a check before submitting. Mozilla published a post about a new Developer Hub on November 20, 2026, and its contents could not be read, so form labels and order may differ from the ones here.
 
@@ -16,7 +16,7 @@ Lines marked **CONFIRM** need a check before submitting. Mozilla published a pos
 | Distribution | On this site (listed) |
 | File | `tab-sorter-firefox.zip`, from `python3 build.py --out DIR` |
 | Add-on ID | `tab-sorter@ericxu1070` (already in the manifest; keep it for every later version) |
-| Version | `2.1` |
+| Version | `2.2` |
 
 ## Compatibility
 
@@ -72,6 +72,7 @@ What it does
 - Moves several selected tabs together, from the toolbar button or by dragging them.
 - Keeps your last 10 changes so you can undo them.
 - Exports your settings to a file and imports them again.
+- Follows your browser's language, in 53 languages.
 
 What it leaves alone
 - Pinned tabs and tabs in split view.
@@ -192,7 +193,7 @@ data_collection_permissions is "none". There are no fetch, XMLHttpRequest, WebSo
 HOW TO TEST (desktop Firefox)
 1. Install. A setup page opens. Nothing is sorted yet.
 2. Pick "Student", then "Sort my tabs".
-3. Open https://arxiv.org/. It goes into a group called Reading.
+3. Open https://arxiv.org/ in two tabs. They go into a group called Reading. A new group needs two tabs.
 4. Open https://example.com/ in two tabs. They go into a group of their own.
 5. Wait 5 seconds, then drag one example.com tab into Reading. The toolbar popup shows the change with Undo. New example.com tabs now open in Reading.
 6. In the popup, press Undo. The tab goes back.
@@ -205,7 +206,7 @@ Android is not supported.
 
 - **CONFIRM:** walk through steps 1 to 9 once in Firefox with the final build. The automated Firefox test covers setup, sorting, repeat sites, dragging one tab, rename, delete and undo with other sites. Steps 7 and 9 were not run in Firefox.
 
-## Release notes for 2.1
+## Release notes for 2.2
 
 ```
 First public release.
