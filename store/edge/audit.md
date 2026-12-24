@@ -54,7 +54,7 @@ Policy 1.1.2 bars names similar to other extensions (**search**). The extension 
 | Working, up-to-date privacy policy URL | [Publish][publish] | Pass once the page is live | `docs/privacy.html`. Not opened from here |
 | Privacy answers complete and consistent with the code | [Publish][publish] | Pass with [listing.md](listing.md#data-usage) | |
 | 1.6 Only permissions needed now, none for later | [Policies][policies], search. [Publish][publish] | Pass | `tabs`: `rules.js:55-58`. `tabGroups`: `sort.js:89`, `sort.js:570`. `storage`: `sort.js:9`, `sort.js:380` |
-| 1.7 Localized for each language claimed | [Policies][policies], search | Pass | English only, no `_locales` |
+| 1.7 Localized for each language claimed | [Policies][policies], search | Pass | The listing is in English only; the package holds more languages |
 | 1.8 to 1.10 Payments, notifications, ads | [Policies][policies], search | Not applicable | None used |
 | 2.1 No mature content | [Policies][policies], search | Pass | Domains in `sites.js` are data. See Recommended |
 | `tabs`, `tabGroups`, `storage`, `runtime` work in Edge | [Supported APIs][apis] | Pass | Listed for Manifest V3 on Windows, macOS and Linux. `tabGroups` isn't listed for Android, so this is desktop only |

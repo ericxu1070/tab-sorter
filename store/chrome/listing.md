@@ -40,6 +40,7 @@ What it does
 - Undoes changes. The last 10 are kept, including deletes, renames and moves.
 - Renames groups or switches them off. Your tabs stay open.
 - Exports your settings to a file and imports them again.
+- Follows your browser's language, in 53 languages.
 
 Pinned tabs and tabs in split view are left alone.
 
@@ -72,7 +73,7 @@ It is in the Productivity group and described as helping users "perform their ta
 English
 ```
 
-The extension has no `_locales` folder. **check:** the dashboard should ask for one language.
+The short description is translated in the package. The detailed description can be added per language later, from the menu at the top of the tab. **check:** English should show where there is none.
 
 ### URLs
 

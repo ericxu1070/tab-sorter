@@ -2,7 +2,7 @@
 """Pack the extension for each browser, or export the public source.
 
 python3 build.py                write docs/downloads/tab-sorter-{chromium,firefox}.zip
-python3 build.py --out DIR      write the two zips to DIR instead
+python3 build.py --out DIR      write them to DIR instead, with a third one to submit to Edge Add-ons
 python3 build.py --source DIR   also copy the public source to DIR, which must be empty or not exist
 """
 import argparse, json, pathlib, re, shutil, sys, zipfile
@@ -32,7 +32,10 @@ def clean(path):
 
 def manifest(browser):
     m = json.loads(clean("manifest.json"))
-    if browser == "chromium":
+    if browser == "edge":
+        # Partner Center wants a full listing for every language it finds behind a translated description.
+        m["description"] = json.loads(clean("_locales/en/messages.json"))["ext_description"]["message"]
+    if browser != "firefox":
         del m["browser_specific_settings"], m["background"]["scripts"]
     else:
         del m["minimum_chrome_version"], m["background"]["service_worker"]
@@ -42,6 +45,8 @@ def manifest(browser):
 def package(browser):
     m = manifest(browser)
     files = {path: clean(path) for path in EXTENSION}
+    if norwegian := files.get("_locales/no/messages.json"):
+        files["_locales/nb/messages.json"] = norwegian  # the store calls it no, but browsers set to Norwegian look for nb
     files["manifest.json"] = (json.dumps(m, indent=2) + "\n").encode()
     # Everything the manifest, the pages and the service worker load has to be in the zip.
     needs = [*m["icons"].values(), *m["action"]["default_icon"].values(), *m["background"].get("scripts", [m["background"].get("service_worker")])]
@@ -103,7 +108,7 @@ if __name__ == "__main__":
     args.add_argument("--out", type=pathlib.Path, default=ROOT / "docs/downloads")
     args.add_argument("--source", type=pathlib.Path)
     args = args.parse_args()
-    built = {browser: package(browser) for browser in ("chromium", "firefox")}
+    built = {browser: package(browser) for browser in ("chromium", "firefox", *(["edge"] if args.out != ROOT / "docs/downloads" else []))}
     for browser, files in built.items():
         check(files, browser)
     for browser, files in built.items():

@@ -4,6 +4,7 @@ A browser extension that sorts tabs into named groups as they load. Pick what yo
 
 - **Undo.** Take back a delete, a rename, a move, a drag it learned from, a new setup, an import, Sort all tabs now or Start over. A tab filed as it loads, or a drag that taught it nothing, leaves nothing to undo.
 - **Private.** It makes no network requests. Your settings stay in your browser. See [PRIVACY.md](PRIVACY.md).
+- **In your language.** It follows the browser's language, in 53 languages. The translations were made with AI, so corrections are welcome: each language is one file in `_locales`.
 - **Yours.** Rename groups, switch them off, or make one from any site. Export your settings to a file and import them elsewhere.
 
 ## Install

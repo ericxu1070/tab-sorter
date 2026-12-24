@@ -2,13 +2,14 @@
 
 Browser extension (Manifest V3, no build step to work on it) that sorts tabs into named groups. Chromium 123+ and Firefox 139+.
 
-Status: 2.1. Not in any store yet.
+Status: 2.2. Not in any store yet.
 
 | Task | Where |
 |---|---|
 | Which site goes in which group | `rules.js` |
 | Moving tabs, learning, rename, delete, undo | `sort.js` |
-| Setup profiles and group descriptions | `profiles.js` |
+| Every word people see, in each language | `_locales/`; `i18n.js` fills them in |
+| Setup profiles | `profiles.js` |
 | Setup page | `welcome.html`, `.css`, `.js` |
 | Toolbar popup | `popup.html`, `.css`, `.js` |
 | Settings file: export and strict check | `backup.js`; the page that reads one is `import.html`, `.js` |
@@ -37,11 +38,16 @@ Status: 2.1. Not in any store yet.
 - Save settings with `save()`, group tabs with `group()` and name groups with `dress()`, or the extension mistakes its own work for the user's.
 - Tab and group numbers survive an extension reload, not a browser restart. `sameBrowser()` in `sort.js` decides if old ones can be trusted; `tests/restart.mjs` checks both.
 
+## Words and languages
+- No text for people in the code. Add a message to `_locales/en/messages.json`, use `say("key")`, or `sayN("key", n)` for one that counts, or `data-t="key"` in a page. Then add it to every language.
+- `node tests/languages.mjs de` checks one language: missing messages, plural forms, `$1` marks and lengths.
+- Built-in groups are known in code and settings by their English title. The local name is saved as a rename by the first setup, so nobody's groups change name later.
+
 ## Private windows
 - Nothing about a private tab may reach storage. Read tabs and groups for anything saved with `publicTabs()` and `publicGroups()`. `tests/private.mjs` checks it in a real private window.
 
 ## Do not
 - Edit `sites.js` by hand.
 - Move the extension files or this folder: the browser loads them from here.
-- Name a folder with a leading underscore: Chromium refuses to load the extension.
+- Name a folder with a leading underscore, except `_locales`: Chromium refuses to load the extension.
 - Fill in sites, tab titles or groups in a feedback link.

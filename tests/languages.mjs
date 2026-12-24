@@ -7,7 +7,7 @@ const marks=s=>[...new Set(s.match(/\$\d/g)??[])].sort().join(), norm=s=>s.norma
 // What it may not be longer than, so it fits where it is shown.
 const LIMIT={ext_description:132,sort_mine:32,undo:14,forget:18,save:16,step_you:16,step_groups:22,step_done:16,now:12,minutes_ago:12,hours_ago:12,days_ago:12};
 export function problems(l){const m=read(l), out=[], lang=m.lang?.message; let forms;
- if(!lang||lang.replace('-','_')!==l&&l!=='en')out.push(`lang is "${lang}", expected "${l.replace('_','-')}"`);
+ if(!lang||lang.replace('-','_')!==l&&!['en','nb'].includes(l))out.push(`lang is "${lang}", expected "${l.replace('_','-')}"`);
  try{forms=new Intl.PluralRules(lang).resolvedOptions().pluralCategories}catch{return [...out,'lang is not a language code']}
  const want=new Set(Object.keys(en).flatMap(k=>plural.has(base(k))?forms.map(f=>`${base(k)}_${f}`):[k]));
  for(const k of want)if(!m[k]?.message?.trim())out.push('missing '+k);
