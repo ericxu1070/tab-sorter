@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-const EXT=process.env.EXT??new URL('..',import.meta.url).pathname;
+const EXT=process.env.EXT??new URL('../extension',import.meta.url).pathname;
 const chromeStub={storage:{local:{get:async d=>d},onChanged:{addListener(){}}}};
 const sites=readFileSync(EXT+'/sites.js','utf8');
 const src=readFileSync(EXT+'/rules.js','utf8')+';prefs.groups=["Mail & Calendar","Grad apps","School","Jobs","Cloud","GitHub","AI","Docs","Reading","Social","Shopping","Entertainment","Local","Finance"];';

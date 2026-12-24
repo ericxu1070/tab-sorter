@@ -1,6 +1,6 @@
 // Shared by the newer sets: a throwaway Chromium with the extension, and waiting for a result instead of a fixed time.
 import {spawn} from 'node:child_process'; import {mkdtempSync} from 'node:fs';
-export const EXT=process.env.EXT??new URL('..',import.meta.url).pathname, sleep=ms=>new Promise(r=>setTimeout(r,ms));
+export const EXT=process.env.EXT??new URL('../extension',import.meta.url).pathname, sleep=ms=>new Promise(r=>setTimeout(r,ms));
 export const ok=(n,c)=>console.log(c?'PASS':'FAIL',n);
 export const until=async(f,ms=7000)=>{for(const end=Date.now()+ms;;await sleep(80)){let v;try{v=await f()}catch{}if(v||Date.now()>end)return v}};
 export async function browser(port,{ext=EXT,setup=true,hosts='',dir:kept,args=[]}={}){
