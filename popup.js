@@ -18,7 +18,7 @@ async function render() {
   const held = document.activeElement;
   await ready;
   // Either the feature is missing, or the browser has it and refused to group tabs in a normal window.
-  const { noGroups, seen } = SUPPORTED ? await chrome.storage.session.get(["noGroups", "seen"]) : {};
+  const { noGroups, seen, pairs } = SUPPORTED ? await chrome.storage.session.get(["noGroups", "seen", "pairs"]) : {};
   const refused = !!noGroups;
   $("unsupported").hidden = SUPPORTED && !refused;
   $("app").hidden = !SUPPORTED || refused;
@@ -77,9 +77,10 @@ async function render() {
     $("taken").textContent = current && !same(shown, current.title) ? `Another group is already called ${shown}, so this one still counts as ${current.title}.` : "";
     const reach = new Set(all.filter((g) => !tab.incognito && same(g.title, current?.title)).map((g) => g.windowId));
     if (reach.size > 1) for (const w of await chrome.windows.getAll()) if (w.incognito) reach.delete(w.id); // private windows are left alone
+    const elsewhere = reach.delete(chrome.windows.WINDOW_ID_NONE); // in an Opera workspace you aren't in
     const windows = reach.size;
-    $("reach").textContent = windows > 1 ? `Renames or deletes it in ${windows} windows.` : "";
-    $("reach").hidden = windows < 2;
+    $("reach").textContent = elsewhere ? "Renames or deletes it in your other workspaces too." : windows > 1 ? `Renames or deletes it in ${windows} windows.` : "";
+    $("reach").hidden = !$("reach").textContent;
     $("delete").onclick = () => send({ remove: current.title, forget: true });
     $("rename").onclick = () => {
       $("manage").hidden = true;
@@ -99,6 +100,7 @@ async function render() {
     };
     const key = learnKey(tab.url);
     $("hint").textContent = many ? hintFor(selected, picked) : tab.pinned ? "Unpin this tab to group it." : !isWhole(tab) ? "Tabs in split view can't be grouped." : tab.incognito ? "Private tabs aren't remembered." : key ? `New tabs from ${keyName(key)} will follow${prefs.paused ? " once setup is finished" : ""}.` : "This site covers too many topics, so only this tab moves.";
+    if (pairs && picked.length === 1 && !tab.incognito) $("hint").textContent += " This browser only shows a group once it has two tabs.";
   }
 
   $("finish").hidden = !prefs.paused;

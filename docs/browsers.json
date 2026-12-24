@@ -94,16 +94,15 @@
       "id": "opera",
       "name": "Opera One",
       "engine": "chromium",
-      "status": "partial",
-      "evidence": "documented",
+      "status": "supported",
+      "evidence": "tested",
       "minVersion": null,
       "package": "chromium",
       "storeName": "Opera add-ons",
       "storeUrl": null,
       "extensionsPage": "opera://extensions",
-      "note": "Another tab group extension says it works once automatic Tab Islands are turned off, but we have not tested it.",
+      "note": "Tested in Opera One 142 on Linux. Groups are Tab Islands, which need two tabs, and Opera shows some colors differently.",
       "sources": [
-        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md",
         "https://www.opera.com/features/tab-islands"
       ]
     },
@@ -111,17 +110,16 @@
       "id": "opera-gx",
       "name": "Opera GX",
       "engine": "chromium",
-      "status": "partial",
-      "evidence": "documented",
+      "status": "supported",
+      "evidence": "tested",
       "minVersion": null,
       "package": "chromium",
       "storeName": "Opera add-ons",
       "storeUrl": null,
       "extensionsPage": "opera://extensions",
-      "note": "Reports conflict: one extension lists it as working with automatic Tab Islands off, and one developer got a grouping error.",
+      "note": "Tested in Opera GX 142 on Linux. A group needs two tabs, and each workspace is sorted on its own while you are in it.",
       "sources": [
-        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md",
-        "https://forums.opera.com/user/salimalbitar"
+        "https://www.opera.com/features/tab-islands"
       ]
     },
     {

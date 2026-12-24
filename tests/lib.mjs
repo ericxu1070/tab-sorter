@@ -19,7 +19,7 @@ export async function browser(port,{ext=EXT,setup=true,hosts='',dir:kept,args=[]
   again:async()=>{run=await worker();await until(()=>run(`!!seen`));await b.idle()},
   // quit the way a person does, so the browser keeps the session
   quit:async()=>{const gone=new Promise(r=>p.once('exit',r));const {webSocketDebuggerUrl}=await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();const ws=new WebSocket(webSocketDebuggerUrl);ws.onopen=()=>ws.send(JSON.stringify({id:1,method:'Browser.close'}));await Promise.race([gone,sleep(8000).then(()=>p.kill())]);await gone},
-  mk:url=>ev(`chrome.tabs.create({url:'${url}',active:false}).then(t=>t.id)`),
+  mk:url=>ev(`chrome.tabs.create({url:'${url}',active:false,index:99}).then(t=>t.id)`),
   // [title, address] of every tab, in strip order; '-' is loose
   tabs:()=>ev(`(async()=>{const g=await chrome.tabGroups.query({});return (await chrome.tabs.query({})).map(t=>[g.find(x=>x.id===t.groupId)?.title??'-',t.url||t.pendingUrl])})()`),
   at:async s=>(await b.tabs()).filter(t=>t[1].includes(s)).map(t=>t[0]).join(),

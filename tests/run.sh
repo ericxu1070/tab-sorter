@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs every test set in throwaway browser profiles. Needs node, chromium and firefox.
 here=$(cd "$(dirname "$0")" && pwd)
-sets="several zen popup sorting fixes firefox undo restart build private setup compat rules"
+sets="several islands workspaces zen popup sorting fixes firefox undo restart build private setup compat rules"
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT; cd "$work" || exit 1
 # Longest first, five at a time: more than that and the browsers get too slow for the fixed waits.
 export here; echo $sets | tr ' ' '\n' | xargs -P 5 -I{} sh -c 'timeout 58 node "$here/{}.mjs" > "{}.log" 2>&1; echo $? > "{}.code"'

@@ -6,7 +6,7 @@ const conn=async t=>{const ws=new WebSocket(t.webSocketDebuggerUrl);await new Pr
 const ok=(n,c)=>console.log(c?'PASS':'FAIL',n);
 try{let sw;for(let i=0;i<30&&!sw;i++){await sleep(400);try{sw=(await list()).find(t=>t.url.endsWith('/sort.js'))}catch{}}
  const ev=await conn(sw); for(let i=0;i<60&&!(await list()).some(t=>t.url.endsWith('/welcome.html'));i++)await sleep(200); await sleep(700); await ev(`chrome.storage.local.set({groups:["Mail & Calendar","Grad apps","School","Jobs","Cloud","GitHub","AI","Docs","Reading","Social","Shopping","Entertainment","Local","Finance"],paused:false}).then(()=>chrome.tabs.query({})).then(ts=>chrome.tabs.remove(ts.filter(t=>/welcome/.test(t.url||t.pendingUrl)).map(t=>t.id))).then(()=>1)`);
- const mk=u=>ev(`chrome.tabs.create({url:'${u}',active:false}).then(t=>t.id)`); const gs=()=>ev(`(async()=>{const g=await chrome.tabGroups.query({});return (await chrome.tabs.query({})).map(t=>[t.id,g.find(x=>x.id===t.groupId)?.title??'-',t.url])})()`);
+ const mk=u=>ev(`chrome.tabs.create({url:'${u}',active:false,index:99}).then(t=>t.id)`); const gs=()=>ev(`(async()=>{const g=await chrome.tabGroups.query({});return (await chrome.tabs.query({})).map(t=>[t.id,g.find(x=>x.id===t.groupId)?.title??'-',t.url])})()`);
  const at=(v,s)=>v.filter(t=>t[2].includes(s)).map(t=>t[1]).join();
  await mk('https://blog.newsite.example/1'); await sleep(1200); ok('one tab alone stays loose',at(await gs(),'newsite')==='-');
  await mk('https://www.newsite.example/2'); await sleep(1500); ok('two tabs of a site get a group with its name',at(await gs(),'newsite')==='Newsite,Newsite');

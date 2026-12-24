@@ -14,14 +14,17 @@ async function save(changes) {
 //   name isn't settled. hand: groups you made. passing: tabs the sorter filed only for the page they were on
 //   (a search, or a site's own group), so they may move on by themselves.
 //   unnamed: { group id: the tabs, and where they were }, for a new group you haven't named yet.
+//   owed: { group id: name and color }, for a group in an Opera workspace you aren't in.
+//   auto: groups the browser made by itself. Opera puts a link you open in an island with the page it came from.
 let seen;
 // These outlive the session. mark: the session's id and a picture of the strip, to know it again after the extension reloads.
 let mark;
 // left: { tab id: site }, tabs you took out of a group. made: built-in groups the sorter has opened.
 let left = {};
 let made = [];
-const loaded = Promise.all([ready, chrome.storage.session.get("seen"), chrome.storage.local.get({ left: {}, made: [], mark: null })]).then(([, session, local]) => {
-  seen = session.seen;
+let pairs = false; // Opera only keeps a group with two tabs or more; known once it lets go of one with a single tab
+const loaded = Promise.all([ready, chrome.storage.session.get(["seen", "pairs"]), chrome.storage.local.get({ left: {}, made: [], mark: null })]).then(([, session, local]) => {
+  ({ seen, pairs = false } = session);
   ({ left, made, mark } = local);
 });
 
@@ -70,6 +73,14 @@ async function tidy(id, ids) {
   await remember();
 }
 
+// Open a new group with a name. Undefined if the browser won't keep a group of one tab.
+async function openGroup(tabIds, windowId, look, isPrivate) {
+  const id = await group({ tabIds, createProperties: { windowId } });
+  if (tabIds.length < 2 && !(await chrome.tabGroups.get(id).catch(() => null))) return void (await chrome.storage.session.set({ pairs: (pairs = true) }));
+  await dress(id, look, isPrivate);
+  return id;
+}
+
 // Take tabs out of their group and leave them open. A group with no tabs left disappears.
 async function ungroup(tabs) {
   const ids = tabs.map((t) => t.id);
@@ -86,7 +97,22 @@ async function dress(id, { title, color }, isPrivate) {
   delete seen?.pending[id];
   const rule = RULES.find(([t]) => nameOf(t) === title)?.[0];
   if (rule && !isPrivate && !made.includes(rule)) await chrome.storage.local.set({ made: (made = [...made, rule]) });
-  await chrome.tabGroups.update(id, color ? { title, color } : { title });
+  const look = color ? { title, color } : { title };
+  if (seen) delete seen.owed?.[id];
+  if (!isAway(await chrome.tabGroups.get(id))) return void (await chrome.tabGroups.update(id, look));
+  if (!seen || isPrivate) return;
+  seen.pending[id] = title; // it goes by its new name from now on, and shows it once you are back there
+  seen.owed = { ...seen.owed, [id]: look };
+}
+
+// A group in an Opera workspace you aren't in is in no window. Tabs can't join it, and naming it crashes Opera GX 142.
+const isAway = (group) => group.windowId === chrome.windows.WINDOW_ID_NONE;
+async function payOwed() {
+  for (const [id, look] of Object.entries(seen?.owed ?? {})) {
+    const there = await chrome.tabGroups.get(+id).catch(() => null);
+    if (!there) delete seen.owed[id];
+    else if (!isAway(there)) await dress(+id, look);
+  }
 }
 
 // Nothing about a private window is ever saved or remembered, not even until the browser closes: every query that ends up in
@@ -94,7 +120,10 @@ async function dress(id, { title, color }, isPrivate) {
 const publicTabs = async (query) => (await chrome.tabs.query(query)).filter((t) => !t.incognito);
 const publicGroups = async () => {
   const hidden = new Set((await chrome.windows.getAll()).filter((w) => w.incognito).map((w) => w.id));
-  return (await chrome.tabGroups.query({})).filter((g) => !hidden.has(g.windowId));
+  const groups = (await chrome.tabGroups.query({})).filter((g) => !hidden.has(g.windowId));
+  if (!groups.some(isAway)) return groups;
+  const known = new Set((await publicTabs({})).map((t) => t.groupId)); // no window to tell if it is private, so ask its tabs
+  return groups.filter((g) => !isAway(g) || known.has(g.id));
 };
 
 // Grouping split-view tabs can crash Chrome (see loilo/auto-group-tabs). Not every browser has split view.
@@ -110,8 +139,11 @@ async function openGroups(windowId) {
 // see and move here, and a tab added to one would vanish from view. In other browsers every group has such a tab.
 async function fillable(windowId) {
   const used = new Set((await chrome.tabs.query({ windowId, pinned: false })).map((t) => t.groupId));
-  return (await chrome.tabGroups.query({ windowId })).filter((g) => used.has(g.id));
+  return (await chrome.tabGroups.query({ windowId })).filter((g) => used.has(g.id) && !isAway(g));
 }
+
+// In a group the browser made by itself, and nobody named: as good as loose.
+const isAuto = ({ groupId }) => !!seen?.auto?.includes(groupId);
 
 const isWhole = (tab) => (tab.splitViewId ?? NO_SPLIT) === NO_SPLIT;
 
@@ -124,7 +156,7 @@ async function sortTabs(tabId, only) {
   for (const win of windows) {
     const loose = win.tabs.filter(
       (t) =>
-        (t.groupId === -1 || t.id === tabId) &&
+        (t.groupId === -1 || t.id === tabId || isAuto(t)) &&
         !t.pinned &&
         !isLeft(t) &&
         isWhole(t),
@@ -140,20 +172,20 @@ async function sortTabs(tabId, only) {
       if (tabId && !tabIds.includes(tabId)) continue;
       if (only && !only.some((t) => same(t, title))) continue;
       const existing = groups.find((g) => isAt(g.title, place));
-      const where = existing ? { groupId: existing.id } : { createProperties: { windowId: win.id } };
       // One tab is enough for a site you taught. Otherwise a group takes two, and a tab that had to leave its old one goes loose.
-      if (!existing && tabIds.length < 2 && !learnedGroup(tabs[0])) {
-        if (tabId && tabs[0].groupId !== -1) await ungroup(tabs);
+      if (!existing && tabIds.length < 2 && (pairs || !learnedGroup(tabs[0]))) {
+        if (tabId && tabs[0].groupId !== -1 && !isAuto(tabs[0])) await ungroup(tabs);
         continue;
       }
-      const groupId = await group({ ...where, tabIds: existing && tabId ? [tabId] : tabIds }).catch((e) => {
+      const look = { title: place.site ? siteTitle(tabs[0]) : title, color: colorFor(title) };
+      const job = existing ? group({ groupId: existing.id, tabIds: tabId ? [tabId] : tabIds }) : openGroup(tabIds, win.id, look, win.incognito);
+      const groupId = await job.catch((e) => {
         if (!REFUSED.test(e.message)) throw e;
+        return null;
       });
-      if (groupId === undefined) break; // this window won't group, so leave the rest of it alone
+      if (groupId === null) break; // this window won't group, so leave the rest of it alone
+      if (groupId === undefined) continue;
       if (!win.incognito) seen?.passing.push(...tabs.filter((t) => (isSearch(t) || place.label) && (!existing || !tabId || t.id === tabId)).map((t) => t.id));
-      if (!existing) {
-        await dress(groupId, { title: place.site ? siteTitle(tabs[0]) : title, color: colorFor(title) }, win.incognito);
-      }
     }
   }
   await remember();
@@ -189,7 +221,7 @@ async function assign(step, which, title) {
   const existing = (await openGroups(tab.windowId)).find((g) => isAt(g.title, { title, site: make && fresh.site }));
   // Move first: if the browser refuses, nothing is remembered either.
   if (existing) await group({ groupId: existing.id, tabIds });
-  else await dress(await group({ tabIds, createProperties: { windowId: tab.windowId } }), { title, color });
+  else if (!(await openGroup(tabIds, tab.windowId, { title, color }))) step.note = `${title} opens once it has two tabs.`;
   if (!keys.size) return;
   const learned = without(prefs.learned, keys);
   prefs.learned = learned;
@@ -202,8 +234,9 @@ const without = (all, keys) => Object.fromEntries(Object.entries(all).filter(([k
 async function assignPrivately(tabs, title) {
   const { windowId } = tabs[0];
   const existing = (await openGroups(windowId)).find((g) => same(g.title, title));
-  const id = await group({ tabIds: tabs.map((t) => t.id), ...(existing ? { groupId: existing.id } : { createProperties: { windowId } }) });
-  if (!existing) await dress(id, { title, color: colorFor(title) }, true);
+  const tabIds = tabs.map((t) => t.id);
+  if (existing) await group({ groupId: existing.id, tabIds });
+  else await openGroup(tabIds, windowId, { title, color: colorFor(title) }, true);
 }
 
 async function tabsIn(title) {
@@ -367,7 +400,7 @@ async function sameBrowser() {
 
 async function remember() {
   const now = await snapshot();
-  const { pending = {}, hand = [], passing = [], unnamed = {}, id = crypto.randomUUID() } = seen ?? {};
+  const { pending = {}, owed = {}, hand = [], passing = [], unnamed = {}, auto = [], id = crypto.randomUUID() } = seen ?? {};
   const here = (ids, all) => [...new Set(ids)].filter((id) => all[id]);
   for (const [g, { title }] of Object.entries(now.groups)) {
     // You're still typing this group's new name: the old one stays on record until you're done.
@@ -375,8 +408,8 @@ async function remember() {
     if (naming.has(+g) && old !== undefined && old !== title && ours.get(+g) !== title) pending[g] ??= old;
     if (g in pending) now.groups[g].title = pending[g];
   }
-  for (const list of [pending, unnamed]) for (const g in list) if (!now.groups[g]) delete list[g];
-  seen = { ...now, id, pending, unnamed, hand: here(hand, now.groups), passing: here(passing, now.tabs).filter((t) => now.tabs[t].group !== -1) };
+  for (const list of [pending, owed, unnamed]) for (const g in list) if (!now.groups[g]) delete list[g];
+  seen = { ...now, id, pending, owed, unnamed, hand: here(hand, now.groups), auto: here(auto, now.groups).filter((g) => !now.groups[g].title), passing: here(passing, now.tabs).filter((t) => now.tabs[t].group !== -1) };
   await chrome.storage.session.set({ seen });
   const strip = await picture();
   if (mark?.id !== id || mark.strip !== strip) await chrome.storage.local.set({ mark: (mark = { id, strip }) });
@@ -462,7 +495,7 @@ async function undo(id) {
 async function nameBack({ from, to }) {
   if (!from) return;
   for (const g of (await openGroups()).filter((g) => same(g.title, to))) {
-    const twin = (await openGroups(g.windowId)).find((t) => t.id !== g.id && same(t.title, from));
+    const twin = !isAway(g) && (await openGroups(g.windowId)).find((t) => t.id !== g.id && same(t.title, from));
     const tabIds = twin ? (await chrome.tabs.query({ groupId: g.id })).filter(isWhole).map((t) => t.id) : [];
     if (tabIds.length) await group({ groupId: twin.id, tabIds });
     else if (!twin) await dress(g.id, { title: from });
@@ -524,10 +557,14 @@ async function putBack({ tabs, groups, renamed, order }, steps) {
   const folded = [];
   for (const [old, tabIds] of places) {
     const was = groups[old];
-    const open = await openGroups(was.windowId);
-    const existing = open.find((g) => g.id === old) ?? open.find((g) => same(g.title, was.title));
-    const id = await group(existing ? { groupId: existing.id, tabIds } : { tabIds, createProperties: { windowId: was.windowId } });
-    if (!existing) await dress(id, was);
+    const away = isAway(was); // it was in another Opera workspace, where no group can be opened from here
+    const open = away ? (await publicGroups()).filter((g) => !isAway(g)) : await openGroups(was.windowId);
+    const existing = open.find((g) => g.id === old) ?? (away ? undefined : open.find((g) => same(g.title, was.title)));
+    const id = existing ? await group({ groupId: existing.id, tabIds }) : away ? undefined : await openGroup(tabIds, was.windowId, was);
+    if (id === undefined) {
+      all = false;
+      continue;
+    }
     if (was.collapsed && !existing) folded.push(id);
     if (id !== old) renumber(steps, old, id);
   }
@@ -601,7 +638,7 @@ const start = () =>
       return remember();
     }
     await drawBadge();
-    for (const id in seen.pending) if (!naming.has(+id)) wasNamed(+id); // the worker stopped while you typed
+    for (const id in seen.pending) if (!naming.has(+id) && !seen.owed?.[id]) wasNamed(+id); // the worker stopped while you typed
   });
 if (SUPPORTED) start();
 // Tab ids start over with the browser.
@@ -634,7 +671,8 @@ async function arrived(tabId, tab) {
   if (tab.groupId !== -1) {
     // A tab filed as a search page, or in a group that is only for its last site, may move on. Any other stays where it is.
     const [current] = onRecord([await chrome.tabGroups.get(tab.groupId).catch(() => ({}))], seen?.pending);
-    if (!current.title || isAt(current.title, place)) return;
+    if (!current.title) return enqueue(undefined, async () => isAuto(await chrome.tabs.get(tabId)) && sortTabs(tabId));
+    if (isAt(current.title, place)) return;
     const others = (await chrome.tabs.query({ groupId: tab.groupId })).filter((t) => t.id !== tabId);
     const oneSite = others.length > 0 && others.every((t) => isAt(current.title, siteGroup(t)));
     if (!seen?.passing.includes(tabId) && !(oneSite && !groupColors().has(current.title))) return;
@@ -643,6 +681,7 @@ async function arrived(tabId, tab) {
 }
 
 on(chrome.tabs.onRemoved, async (tabId) => {
+  went(tabId);
   await loaded;
   moving.delete(tabId);
   const { [tabId]: gone, ...rest } = left;
@@ -664,16 +703,37 @@ on(chrome.tabs.onCreated, (tab) => {
 // Know where tabs are before you drag one, but never look in the middle of a drag.
 const lookSoon = () => {
   clearTimeout(look);
-  look = setTimeout(() => enqueue(undefined, async () => dragged.size || pulled.size || (await remember())), 1000);
+  look = setTimeout(() => enqueue(undefined, async () => dragged.size || pulled.size || (await payOwed(), await remember())), 1000);
 };
 on(chrome.tabs.onMoved, lookSoon);
 on(chrome.tabs.onActivated, ({ tabId }) => seen && !seen.tabs[tabId] && lookSoon()); // you went to another space in Zen
 on(chrome.tabs.onAttached, lookSoon);
 
+// Tabs that just changed group or closed, and if that was our doing.
+const departed = new Map();
+function went(id) {
+  const now = { at: Date.now(), ours: isMoving(id) };
+  departed.set(id, now);
+  setTimeout(() => departed.get(id) === now && departed.delete(id), 3000);
+}
+// Opera breaks up a group with one tab left in it. That tab went loose because another one left, not because you took it out:
+// the other one closed, is in another group or window now, or was moved by us, at the very same time.
+function isLeftover(id, then, now) {
+  const was = then?.tabs[id];
+  if (!was || was.group === -1 || now.groups[was.group] || !departed.has(id)) return false;
+  return Object.entries(then.tabs).some(([mate, { group, window }]) => {
+    const left = +mate !== id && group === was.group && departed.get(+mate);
+    if (!left || Math.abs(left.at - departed.get(id).at) > 200) return false;
+    return left.ours || now.tabs[mate]?.group !== -1 || now.tabs[mate].window !== window;
+  });
+}
+
 let settle;
 let earlier; // how things were before the first of these
 on(chrome.tabs.onUpdated, async (tabId, change, tab) => {
-  if (change.groupId === undefined || tab.incognito || isMoving(tabId)) return;
+  if (change.groupId === undefined || tab.incognito) return;
+  went(tabId);
+  if (isMoving(tabId)) return;
   if (tab.pinned && change.groupId !== -1) return; // into a folder in Zen: groups never hold a pinned tab
   const born = created.get(tabId);
   if (born && change.groupId !== -1) {
@@ -687,13 +747,16 @@ on(chrome.tabs.onUpdated, async (tabId, change, tab) => {
   if (tab.highlighted) selected.add(tabId);
   clearTimeout(settle);
   settle = setTimeout(() => {
-    const [moved, out, then, chosen] = [[...dragged], [...pulled], earlier, new Set(selected)];
+    const [moved, all, then, chosen] = [[...dragged], [...pulled], earlier, new Set(selected)];
     dragged.clear();
     pulled.clear();
     selected.clear();
     enqueue(undefined, async () => {
-      if (moved.length === 1) await learn(moved, then);
-      else if (moved.length) await learnSeveral(moved, then, chosen);
+      const now = await snapshot();
+      const over = all.filter((id) => isLeftover(id, then, now));
+      const out = all.filter((id) => !over.includes(id));
+      if (moved.length === 1) await learn(moved, then, over);
+      else if (moved.length) await learnSeveral(moved, then, chosen, over);
       else if (then) await ungrouped(out, then);
       // What you took out of a group stays out. A tab that closed or went to another window doesn't count.
       const tabs = (await publicTabs({ pinned: false })).filter((t) => out.includes(t.id) && t.groupId === -1 && siteOf(t) && then?.tabs[t.id]?.window === t.windowId);
@@ -725,6 +788,7 @@ const wasNamed = (id) => {
   naming.set(id, setTimeout(() => enqueue(undefined, () => named(id)), 1500));
 };
 on(chrome.tabGroups?.onUpdated, (g) => {
+  if (seen?.owed?.[g.id]) return lookSoon(); // still under its old name, in a workspace you came back to
   // A cleared name still counts as the old one until there's a new one.
   if (!g.title) return void (seen?.groups[g.id]?.title && (seen.pending[g.id] ??= seen.groups[g.id].title));
   const first = !naming.has(g.id);
@@ -734,13 +798,19 @@ on(chrome.tabGroups?.onUpdated, (g) => {
   seen.pending[g.id] ??= old; // hold on to the old name, even if the worker stops
   chrome.storage.session.set({ seen });
 });
-on(chrome.tabGroups?.onCreated, ({ id, title }) =>
+on(chrome.tabGroups?.onCreated, ({ id, title }) => {
+  const links = [...created].filter(([, { at }]) => Date.now() - at < 200);
   enqueue(undefined, async () => {
     if (!(await publicGroups()).some((g) => g.id === id)) return;
-    if (!title && !ours.has(id)) seen?.hand.push(id);
+    if (!title && !ours.has(id)) {
+      // Nobody can open a link and group it with its page that fast by hand.
+      const ids = (await chrome.tabs.query({ groupId: id })).map((t) => t.id);
+      const auto = links.some(([tab, { opener }]) => ids.includes(tab) && ids.includes(opener));
+      if (seen) auto ? (seen.auto ??= []).push(id) : seen.hand.push(id);
+    }
     await remember();
-  }),
-);
+  });
+});
 
 // Another group already goes by this name.
 async function isTaken(title, id, old) {
@@ -778,9 +848,11 @@ async function named(id) {
 
 // Several tabs changed group at once. That is you only if you had them all selected. A group with a name and no other tabs in it
 // is a whole group on the move or being restored, and says nothing about its sites.
-async function learnSeveral(ids, then, selected) {
+async function learnSeveral(ids, then, selected, over) {
   const tabs = (await Promise.all(ids.map((id) => chrome.tabs.get(id).catch(() => null)))).filter((t) => t && t.groupId !== -1);
-  if (!tabs.length || tabs.some((t) => t.groupId !== tabs[0].groupId || !(t.highlighted || selected.has(t.id)))) return;
+  // Opera says highlighted: false on every tab it describes, but a query for them does find the selected ones.
+  for (const t of await chrome.tabs.query({ highlighted: true })) selected.add(t.id);
+  if (!tabs.length || tabs.some((t) => t.groupId !== tabs[0].groupId || !selected.has(t.id))) return;
   const { title } = await chrome.tabGroups.get(tabs[0].groupId);
   const members = await chrome.tabs.query({ groupId: tabs[0].groupId });
   if (title && members.every((t) => ids.includes(t.id))) return;
@@ -788,20 +860,21 @@ async function learnSeveral(ids, then, selected) {
   const from = new Set(tabs.map((t) => then?.tabs[t.id]?.group));
   const [only] = from;
   if (!title && from.size === 1 && then?.groups[only] && !then.groups[only].title && members.every((t) => ids.includes(t.id))) return;
-  await learn(tabs.map((t) => t.id), then);
+  await learn(tabs.map((t) => t.id), then, over);
 }
 
-async function learn(ids, then) {
+// over: tabs that went loose because these left their group; Undo brings them back too.
+async function learn(ids, then, over = []) {
   const found = (await Promise.all(ids.map((id) => chrome.tabs.get(id).catch(() => null)))).filter((t) => t && t.groupId !== -1);
   if (!found.length) return;
   const tabs = found.filter((t) => t.groupId === found[0].groupId);
   const [{ title, color, id }] = onRecord([await chrome.tabGroups.get(tabs[0].groupId)], seen.pending);
   // Where they were before you moved them.
   const were = { tabs: {}, groups: {} };
-  for (const t of tabs) {
-    const was = then?.tabs[t.id];
+  for (const id of [...tabs.map((t) => t.id), ...over]) {
+    const was = then?.tabs[id];
     if (!was) continue;
-    were.tabs[t.id] = was;
+    were.tabs[id] = was;
     if (then.groups[was.group]) were.groups[was.group] = then.groups[was.group];
   }
   if (!title) {
