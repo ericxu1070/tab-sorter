@@ -180,33 +180,34 @@
       "name": "Comet",
       "engine": "chromium",
       "status": "expected",
-      "evidence": "inferred",
+      "evidence": "documented",
       "minVersion": null,
       "package": "chromium",
       "storeName": "Chrome Web Store",
       "storeUrl": null,
-      "extensionsPage": "chrome://extensions",
-      "note": "Comet has tab groups and runs Chrome Web Store extensions, but we have not tested it.",
+      "extensionsPage": "comet://extensions",
+      "note": "Another extension creates and names tab groups in Comet, but we have not tested ours. Comet has no Linux version.",
       "sources": [
-        "https://chromewebstore.google.com/detail/comet-workspaces/gdkfmincajheeideimjmkffmlplkbbik",
-        "https://www.superchargebrowser.com/library/perplexity-comet-vs-chrome-extensions/"
+        "https://github.com/Person1782/Comet-Tab-Groups-Extension",
+        "https://www.perplexity.ai/help-center/comet/en/articles/11734716-extensions",
+        "https://www.perplexity.ai/help-center/comet/en/articles/11734730-operating-system-requirements"
       ]
     },
     {
       "id": "atlas",
       "name": "ChatGPT Atlas",
       "engine": "chromium",
-      "status": "expected",
-      "evidence": "inferred",
+      "status": "unsupported",
+      "evidence": "documented",
       "minVersion": null,
-      "package": "chromium",
-      "storeName": "Chrome Web Store",
+      "package": null,
+      "storeName": null,
       "storeUrl": null,
-      "extensionsPage": "chrome://extensions",
-      "note": "Atlas has tab groups and extensions, but we found no proof that extensions can control its groups.",
+      "extensionsPage": null,
+      "note": "OpenAI retired Atlas on August 9, 2026.",
       "sources": [
-        "https://help.openai.com/en/articles/12591856-chatgpt-atlas-release-notes",
-        "https://www.macrumors.com/2026/01/22/chatgpt-atlas-update-adds-tab-groups/"
+        "https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement",
+        "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes"
       ]
     },
     {
@@ -231,15 +232,16 @@
       "name": "Thorium",
       "engine": "chromium",
       "status": "expected",
-      "evidence": "inferred",
-      "minVersion": null,
+      "evidence": "documented",
+      "minVersion": "123",
       "package": "chromium",
       "storeName": "Chrome Web Store",
       "storeUrl": null,
       "extensionsPage": "thorium://extensions",
-      "note": "Thorium is built from Chromium, but we have not tested it.",
+      "note": "Thorium 159's source keeps Chromium's tab groups, but we have not tested it. Older Windows builds based on Chromium 122 are too old.",
       "sources": [
-        "https://raw.githubusercontent.com/Alex313031/thorium/main/README.md"
+        "https://github.com/Alex313031/thorium",
+        "https://github.com/Alex313031/thorium-legacy"
       ]
     },
     {
@@ -271,10 +273,11 @@
       "storeName": "Chrome Web Store",
       "storeUrl": null,
       "extensionsPage": "browser://extensions",
-      "note": "The desktop browser is built on Chromium but we have not tested it, and the Android version lacks the tab groups API.",
+      "note": "The desktop browser is built on Chromium but we have not tested it. The Android version installs extensions, but we could not confirm the tab groups API.",
       "sources": [
         "https://github.com/konabe-studio/konode/pull/116",
-        "https://hackernoon.com/how-i-built-a-chrome-extension-that-turns-40-tabs-into-one"
+        "https://hackernoon.com/how-i-built-a-chrome-extension-that-turns-40-tabs-into-one",
+        "https://yandex.ru/support/browser-mobile-android-phone/personal-settings/extensions.html"
       ]
     },
     {
@@ -322,9 +325,9 @@
       "storeName": null,
       "storeUrl": null,
       "extensionsPage": null,
-      "note": "We found no sign that it lets extensions use tab groups.",
+      "note": "Only developers Samsung approves can publish extensions, and we found no sign of the tab groups API.",
       "sources": [
-        "https://news.samsung.com/in/faster-safer-use-samsung-internet-browser-for-an-enhanced-user-experience"
+        "https://developer.samsung.com/internet/android/extension-guide.html"
       ]
     },
     {
@@ -355,12 +358,11 @@
       "storeName": "Firefox Add-ons",
       "storeUrl": null,
       "extensionsPage": "about:addons",
-      "note": "Extensions can create groups in Zen, but Zen turns off normal tab groups, so they may look or behave oddly.",
+      "note": "Should sort each space separately and leave folders alone, going by Zen's source code. Not yet run in Zen, and groups may break with several synced windows.",
       "sources": [
-        "https://github.com/mlsimon734/tabglutton/issues/112",
-        "https://github.com/zen-browser/desktop/issues/10167",
         "https://raw.githubusercontent.com/zen-browser/desktop/dev/prefs/firefox/browser.yaml",
-        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md"
+        "https://github.com/zen-browser/desktop/blob/dev/src/zen/spaces/ZenSpaceManager.mjs",
+        "https://github.com/zen-browser/desktop/blob/dev/src/browser/components/tabbrowser/content/tabs-mjs.patch"
       ]
     },
     {
@@ -461,9 +463,11 @@
       "storeName": null,
       "storeUrl": null,
       "extensionsPage": null,
-      "note": "Safari does not let extensions use its tab groups.",
+      "note": "Safari does not let extensions create or change tab groups, as of Safari 27.3.",
       "sources": [
-        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json"
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json",
+        "https://raw.githubusercontent.com/WebKit/WebKit/main/Source/WebKit/WebProcess/Extensions/Interfaces/WebExtensionAPINamespace.idl",
+        "https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes"
       ]
     },
     {
@@ -477,10 +481,11 @@
       "storeName": null,
       "storeUrl": null,
       "extensionsPage": null,
-      "note": "Another tab group extension reports that Orion lacks the tab groups API.",
+      "note": "The discontinued Linux beta lacks the tab groups API. Orion 1.5.9 for iPhone and iPad lists it, but we have not tested it, and we found no mention of it for Mac.",
       "sources": [
-        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md",
-        "https://help.kagi.com/orion/browser-extensions/macos-extensions.html"
+        "https://orionbrowser.com/updates/orion-iOS-release-notes.html",
+        "https://orionbrowser.com/updates/orion-release-notes.html",
+        "https://github.com/kagisearch/orion-linux"
       ]
     },
     {
@@ -514,7 +519,8 @@
       "note": "The regular Chrome app for Android does not run extensions.",
       "sources": [
         "https://extensionbooster.net/blog/chrome-extensions-android-2026-what-works-guide/",
-        "https://androidauthority.com/desktop-chrome-android-extensions-3488455"
+        "https://androidauthority.com/desktop-chrome-android-extensions-3488455",
+        "https://raw.githubusercontent.com/chromium/chromium/main/extensions/buildflags/buildflags.gni"
       ]
     },
     {
