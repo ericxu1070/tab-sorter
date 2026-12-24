@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab Sorter: browser tabs that sort themselves into groups</title>
+<meta name="description" content="A free, open source browser extension that puts your tabs into named groups as they open. Everything stays on your computer.">
+<link rel="canonical" href="https://ericxu1070.github.io/tab-sorter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tab Sorter">
+<meta property="og:description" content="Browser tabs that sort themselves into groups. Free, open source, and everything stays on your computer.">
+<meta property="og:url" content="https://ericxu1070.github.io/tab-sorter/">
+<meta property="og:image" content="https://ericxu1070.github.io/tab-sorter/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tab Sorter: a tab strip sorted into colored groups">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b5dbff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061a30" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="detect.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" id="demo">
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="media/icon.svg" alt="" width="28" height="28">Tab Sorter</a>
+    <a href="#browsers">Browsers</a>
+    <a class="extra" href="privacy.html">Privacy</a>
+    <a href="#source" data-repo="">Source code</a>
+  </header>
+  <div class="wrap hero">
+    <div>
+      <h1>Your tabs sort themselves into groups</h1>
+      <p class="lede">Tab Sorter puts each tab in a named group as it opens. Move one to another group and it remembers.</p>
+      <a id="get" class="make" href="downloads/tab-sorter-chromium.zip" download>Download for Chrome</a>
+      <p id="about-get" role="status">On Firefox 139 or newer, use the Firefox download instead. For any other browser, check the list below first.</p>
+      <p id="alt"><a href="downloads/tab-sorter-firefox.zip" download>Download for Firefox</a><a href="#install">How to install it</a></p>
+    </div>
+    <div class="pile" aria-hidden="true"></div>
+  </div>
+  <ul id="strip" aria-label="Example tabs, sorted into groups">
+    <li class="group" style="--c: var(--yellow)"><button class="chip" aria-expanded="true">School</button><ul>
+      <li class="slot"><div class="t" style="--f: var(--green)"><i aria-hidden="true">B</i><span>Biology</span></div></li>
+      <li class="slot"><div class="t" style="--f: var(--cyan)"><i aria-hidden="true">Q</i><span>Quiz 4</span></div></li>
+      <li class="slot"><div class="t" style="--f: var(--pink)"><i aria-hidden="true">G</i><span>Grades</span></div></li>
+    </ul></li>
+    <li class="group" style="--c: var(--orange)"><button class="chip" aria-expanded="true">Travel</button><ul>
+      <li class="slot"><div class="t" style="--f: var(--blue)"><i aria-hidden="true">L</i><span>Flats</span></div></li>
+      <li class="slot"><div class="t" style="--f: var(--grey)"><i aria-hidden="true">F</i><span>Flights</span></div></li>
+      <li class="slot"><div class="t" style="--f: var(--yellow)"><i aria-hidden="true">T</i><span>Tram map</span></div></li>
+    </ul></li>
+    <li class="group two" style="--c: var(--blue)"><button class="chip" aria-expanded="true">Docs</button><ul>
+      <li class="slot"><div class="t" style="--f: var(--purple)"><i aria-hidden="true">E</i><span>Essay</span></div></li>
+      <li class="slot"><div class="t" style="--f: var(--orange)"><i aria-hidden="true">P</i><span>Packing</span></div></li>
+    </ul></li>
+    <li class="group" style="--c: var(--red)"><button class="chip" aria-expanded="true">Mail &amp; Calendar</button><ul>
+      <li class="slot on"><div class="t" style="--f: var(--red)"><i aria-hidden="true">I</i><span>Inbox</span></div></li>
+      <li class="slot"><div class="t" style="--f: var(--green)"><i aria-hidden="true">C</i><span>Week</span></div></li>
+      <li class="slot"><div class="t" style="--f: var(--cyan)"><i aria-hidden="true">D</i><span>Dinner</span></div></li>
+    </ul></li>
+  </ul>
+</div>
+
+<main id="main" class="wrap">
+  <div class="report">
+    <p id="report">11 tabs, 4 groups. All sorted.<span>This strip is a demo. Click a group name to fold it.</span></p>
+    <button id="replay" class="plain" hidden>Undo</button>
+  </div>
+
+  <section id="watch">
+    <h2>See it work</h2>
+    <video id="film" controls playsinline preload="none" poster="media/poster.jpg" width="1920" height="1080">
+      <source src="media/launch.mp4" type="video/mp4">
+      <track kind="captions" src="media/launch.vtt" srclang="en" label="English">
+    </video>
+  </section>
+
+  <section id="install">
+    <h2 id="install-title" tabindex="-1">Install it</h2>
+    <p class="lede">It isn't in any browser's store yet, so you add the downloaded file yourself. It takes a few clicks.</p>
+    <div class="window">
+      <div class="bar"><div class="tab" id="window-title">Install steps</div></div>
+      <div class="page">
+        <div id="steps">
+          <h3>Chrome</h3>
+          <ol>
+            <li><a href="downloads/tab-sorter-chromium.zip" download>Download the zip</a> and unzip it into a folder you'll keep.</li>
+            <li>Go to <code>chrome://extensions</code> and turn on Developer mode.</li>
+            <li>Click Load unpacked and choose the unzipped folder.</li>
+          </ol>
+          <h3>Firefox 139 or newer</h3>
+          <ol>
+            <li><a href="downloads/tab-sorter-firefox.zip" download>Download the zip</a>. Leave it zipped.</li>
+            <li>Go to <code>about:debugging#/runtime/this-firefox</code>.</li>
+            <li>Click Load Temporary Add-on and choose the zip.<small>Firefox removes it when you close Firefox, because it isn't signed yet.</small></li>
+          </ol>
+        </div>
+        <div class="side">
+          <label id="pick" hidden><b>Your browser</b><select id="browser"></select></label>
+          <div id="standing"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Set it up once, then just browse</h2>
+    <ol class="how">
+      <li>
+        <div><h3>Pick what your tabs are for</h3><p>Student, developer, job seeker, gamer and more. Each comes with a set of groups, and you can change all of them.</p></div>
+        <div class="shot setup"><picture><source srcset="media/setup-dark.png" media="(prefers-color-scheme: dark)"><img src="media/setup-light.png" width="1000" height="618" loading="lazy" alt="The setup page asks what your tabs are mostly for. Each choice, such as Student or Developer, shows the colored groups it starts with."></picture></div>
+      </li>
+      <li>
+        <div><h3>Open tabs like you always do</h3><p>Two tabs that belong together become a group. Later ones join it as they load. Pinned tabs are left alone.</p></div>
+        <div class="shot tabs"><picture><source srcset="media/tabs-dark.png" media="(prefers-color-scheme: dark)"><img src="media/tabs-light.png" width="1280" height="420" loading="lazy" alt="A browser window with its tabs sorted into named, colored groups along the top."></picture></div>
+      </li>
+      <li>
+        <div><h3>Fix it by dragging</h3><p>If a tab lands in the wrong group, drag it to the right one. Its site goes there from then on. You can also move, rename and delete groups from the toolbar button.</p></div>
+        <div class="shot popup"><picture><source srcset="media/popup-dark.png" media="(prefers-color-scheme: dark)"><img src="media/popup-light.png" width="340" height="399" loading="lazy" alt="The Tab Sorter popup. It can make the current site a group or move the tab to another one, and it has an Undo button."></picture></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="browsers">
+    <h2>Will it work in your browser?</h2>
+    <p class="lede">It needs a browser that lets extensions make tab groups. Being built on Chrome isn't enough, so each one is listed on its own.</p>
+    <div id="list"><p class="lede">The list needs JavaScript. You can also <a href="browsers.json">read it as a plain file</a>.</p></div>
+  </section>
+
+  <section id="request">
+    <h2 id="request-title" tabindex="-1">Request support for a browser</h2>
+    <p class="lede">This opens a GitHub issue with these details filled in. Nothing is sent until you submit it there, and issues are public.</p>
+    <form id="ask">
+      <label><b>Browser and version</b><input name="browser" autocomplete="off" maxlength="60"></label>
+      <label><b>System</b><input name="os" autocomplete="off" maxlength="40"></label>
+      <label class="full"><b>Anything else? (optional)</b><textarea name="details" rows="3" maxlength="1500"></textarea></label>
+      <div class="full"><p>These three boxes are everything that gets passed along.</p><a id="ask-go" class="make" href="#source" data-repo="/issues/new?template=browser-support.yml">Continue on GitHub</a></div>
+    </form>
+  </section>
+
+  <section id="promises">
+    <h2>Your tabs are your business</h2>
+    <dl class="promises">
+      <div><dt>It never goes online</dt><dd>The extension makes no network requests. The list of known sites ships inside it.</dd></div>
+      <div><dt>It keeps very little</dt><dd>Your settings, the sites you taught it and your last few changes, saved in your own browser.</dd></div>
+      <div><dt>You can take it back</dt><dd>Deleting, renaming, moving, Sort all tabs now, or a drag it learned from: undo it from the toolbar button. It remembers the last 10 changes.</dd></div>
+      <div><dt>It never closes a tab</dt><dd>Deleting a group only takes its tabs out of the group. They stay open.</dd></div>
+    </dl>
+    <p><a href="privacy.html">Read the full privacy policy</a></p>
+  </section>
+
+  <section id="source">
+    <h2>Free and open source</h2>
+    <p class="lede">All of the code is on GitHub under the MIT license. Read it, change it, or tell us what's broken.</p>
+    <!-- The only place on this site that holds the repo address. site.js reads it from here. -->
+    <div class="links"><a id="repo" class="make" href="https://github.com/ericxu1070/tab-sorter">See the code on GitHub</a><a class="plain" href="#request" data-repo="/issues/new?template=feedback.yml">Send feedback</a></div>
+  </section>
+</main>
+<footer class="wrap"><span>Tab Sorter</span><a href="privacy.html">Privacy</a><a href="#source" data-repo="/issues">Issues</a><a href="#source" data-repo="">Source code</a></footer>
+</body>
+</html>

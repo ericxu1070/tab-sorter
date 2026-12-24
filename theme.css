@@ -1,0 +1,30 @@
+/* Shared look. It borrows the tab strip: your tab sits on top, groups are the browser's own colored chips. */
+:root {
+  color-scheme: light dark;
+  /* Day sky and night sky. The browser's light or dark setting picks. */
+  --strip: light-dark(#b5dbff, #061a30); --panel: light-dark(#fff, #0e2b4a); --ink: light-dark(#10264a, #eff7ff);
+  --soft: light-dark(#486183, #a9c5e2); --line: light-dark(#cde3f8, #2a5078); --press: light-dark(#e8f3fe, #193c62);
+  --grey: #dadce0; --blue: #8ab4f8; --red: #f28b82; --yellow: #fdd663; --green: #81c995;
+  --pink: #ff8bcb; --purple: #c58af9; --cyan: #78d9ec; --orange: #fcad70;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--strip); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hint, small { color: var(--soft); font-size: 12px; font-weight: 400; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { max-width: 100%; padding: 5px 10px; border-radius: 8px; background: var(--c); color: #1b1e21; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab { display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 14px; border-radius: 10px 10px 0 0; background: var(--panel); position: relative; }
+.tab::before, .tab::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 10px; }
+.tab::before { left: -10px; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--panel) 10px); }
+.tab::after { right: -10px; background: radial-gradient(circle at 100% 0, transparent 9.5px, var(--panel) 10px); }
+.make { width: 100%; padding: 13px 14px; border-radius: 12px; background: var(--c); color: #1b1e21; font-size: 16px; font-weight: 700; text-align: left; overflow-wrap: anywhere; }
+.make:hover { filter: brightness(1.06); }
+.make:active, button.chip:active:enabled { filter: brightness(.88); }
+.make:disabled { background: var(--press); color: var(--soft); filter: none; cursor: default; font-weight: 400; font-size: 14px; }
+button.chip:disabled { opacity: .5; cursor: default; }
+button.chip:hover:enabled { filter: brightness(1.08); }
+.link { padding: 2px 0; background: none; color: var(--soft); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

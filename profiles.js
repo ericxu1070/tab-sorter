@@ -1,0 +1,43 @@
+// Onboarding: what each kind of person starts with. Titles must exist in RULES.
+const PROFILES = [
+  { id: "student", name: "Student", line: "Classes, papers and deadlines", groups: ["School", "Mail & Calendar", "Docs", "Reading", "AI", "Social", "Entertainment", "Finance"] },
+  { id: "work", name: "Working", line: "Meetings, projects and docs", groups: ["Mail & Calendar", "Team chat", "Projects", "Docs", "AI", "Finance"] },
+  { id: "everyday", name: "Everyday", line: "Shopping, shows and plans", groups: EVERYDAY },
+  { id: "developer", name: "Developer", line: "Code, tickets and consoles", groups: ["GitHub", "Code help", "Local", "Cloud", "Projects", "Mail & Calendar", "AI", "Finance"] },
+  { id: "designer", name: "Designer", line: "Files, feedback and inspiration", groups: ["Design", "Projects", "Team chat", "Docs", "Mail & Calendar", "Finance"] },
+  { id: "researcher", name: "Researcher", line: "Papers, drafts and data", groups: ["Reading", "Docs", "GitHub", "Mail & Calendar", "News", "Finance"] },
+  { id: "teacher", name: "Teacher", line: "Lessons, grading and parents", groups: ["School", "Docs", "Mail & Calendar", "Team chat", "Reading", "Finance"] },
+  { id: "investor", name: "Investor", line: "Charts, screeners and accounts", groups: ["Markets", "Finance", "News", "Social", "Mail & Calendar", "AI"] },
+  { id: "creator", name: "Creator", line: "Posting, editing and numbers", groups: ["Creator tools", "Design", "Social", "Docs", "Mail & Calendar", "Finance"] },
+  { id: "business", name: "Small business", line: "Orders, books and customers", groups: ["Selling", "Finance", "Mail & Calendar", "Docs", "Creator tools", "Shopping"] },
+  { id: "jobs", name: "Job seeker", line: "Openings, applications and prep", groups: ["Jobs", "Mail & Calendar", "Docs", "Social", "AI", "Finance"] },
+  { id: "gamer", name: "Gamer", line: "Stores, guides and streams", groups: ["Games", "Social", "Entertainment", "Shopping", "Mail & Calendar", "Finance"] },
+];
+
+// What people see beside each group. Groups not listed here are never offered to others.
+const ABOUT = {
+  "School": "Canvas, Google Classroom, Gradescope",
+  "Mail & Calendar": "Gmail, Outlook, Google Calendar",
+  "Team chat": "Slack, Teams, Zoom",
+  "Projects": "Jira, Linear, Asana, Trello",
+  "Docs": "Google Docs, Drive, Notion",
+  "AI": "ChatGPT, Claude, Gemini",
+  "Reading": "arXiv, Wikipedia, Google searches",
+  "GitHub": "GitHub, GitLab",
+  "Code help": "Stack Overflow, MDN, npm",
+  "Local": "localhost pages",
+  "Design": "Figma, Dribbble, Canva",
+  "News": "New York Times, BBC, Reuters",
+  "Social": "Instagram, Reddit, X",
+  "Shopping": "Amazon, eBay, Etsy",
+  "Entertainment": "Netflix, Spotify, YouTube",
+  "Travel": "Airbnb, Google Maps, Booking",
+  "Finance": "Banks, brokerages, PayPal",
+  "Markets": "TradingView, Finviz, Yahoo Finance",
+  "Selling": "Shopify, Square, QuickBooks",
+  "Creator tools": "YouTube Studio, Buffer, Mailchimp",
+  "Games": "Steam, Roblox, Chess.com",
+  "Jobs": "LinkedIn Jobs, Handshake, Greenhouse",
+  "Grad apps": "University application portals",
+  "Cloud": "AWS, Google Cloud, Vercel",
+};

@@ -1,0 +1,587 @@
+{
+  "checked": "2026-12-23",
+  "browsers": [
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "engine": "chromium",
+      "status": "supported",
+      "evidence": "tested",
+      "minVersion": "123",
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "chrome://extensions",
+      "note": "Tested on Chrome 159 for Linux.",
+      "sources": [
+        "https://developer.chrome.com/docs/extensions/reference/api/tabGroups",
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json",
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/storage.json",
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/types/color.json"
+      ]
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "engine": "chromium",
+      "status": "supported",
+      "evidence": "tested",
+      "minVersion": "123",
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "chrome://extensions",
+      "note": "Tested on Chromium 159 for Linux.",
+      "sources": [
+        "https://developer.chrome.com/docs/extensions/reference/api/tabGroups",
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json",
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/css/types/color.json"
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "engine": "chromium",
+      "status": "supported",
+      "evidence": "tested",
+      "minVersion": "123",
+      "package": "chromium",
+      "storeName": "Microsoft Edge Add-ons",
+      "storeUrl": null,
+      "extensionsPage": "edge://extensions",
+      "note": "Tested on Edge 159 for Linux.",
+      "sources": [
+        "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/main/microsoft-edge/extensions/developer-guide/api-support.md",
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json"
+      ]
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "brave://extensions",
+      "note": "Brave has tab groups and runs Chrome Web Store extensions, but we have not tested it.",
+      "sources": [
+        "https://brave.com/compare/chrome-vs-brave/",
+        "https://brave.com/whats-new/",
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md"
+      ]
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "engine": "chromium",
+      "status": "supported",
+      "evidence": "documented",
+      "minVersion": "8.3",
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "vivaldi://extensions",
+      "note": "Vivaldi 8.3 added the tab groups API that extensions need, and we have not tested it ourselves.",
+      "sources": [
+        "https://vivaldi.com/blog/vivaldi-on-desktop-8-3/",
+        "https://vivaldi.com/blog/desktop/adblocker-tab-group-api-vivaldi-browser-snapshot-4185-3/"
+      ]
+    },
+    {
+      "id": "opera",
+      "name": "Opera One",
+      "engine": "chromium",
+      "status": "partial",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Opera add-ons",
+      "storeUrl": null,
+      "extensionsPage": "opera://extensions",
+      "note": "Another tab group extension says it works once automatic Tab Islands are turned off, but we have not tested it.",
+      "sources": [
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md",
+        "https://www.opera.com/features/tab-islands"
+      ]
+    },
+    {
+      "id": "opera-gx",
+      "name": "Opera GX",
+      "engine": "chromium",
+      "status": "partial",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Opera add-ons",
+      "storeUrl": null,
+      "extensionsPage": "opera://extensions",
+      "note": "Reports conflict: one extension lists it as working with automatic Tab Islands off, and one developer got a grouping error.",
+      "sources": [
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md",
+        "https://forums.opera.com/user/salimalbitar"
+      ]
+    },
+    {
+      "id": "opera-air",
+      "name": "Opera Air",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": "opera://extensions",
+      "note": "Tab Islands are disabled in Opera Air, and an extension developer reports that grouping fails.",
+      "sources": [
+        "https://forums.opera.com/topic/85188/opera-air-is-beauty-but-i-have-some-issues-with-it"
+      ]
+    },
+    {
+      "id": "arc",
+      "name": "Arc",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "Arc was retired on December 22, 2026, and its tab grouping calls never finished.",
+      "sources": [
+        "https://9to5mac.com/2026/10/22/arc-browser-gets-a-sunset-date-and-users-have-two-months-to-move-on/",
+        "https://github.com/anthropics/claude-code/issues/110851"
+      ]
+    },
+    {
+      "id": "dia",
+      "name": "Dia",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": "chrome://extensions",
+      "note": "Dia has its own tab groups, and an extension reported a grouping error there in early 2026, so newer versions may differ.",
+      "sources": [
+        "https://github.com/anthropics/claude-code/issues/19268",
+        "https://mikeshear.com/coding/diatabgroups",
+        "https://raw.githubusercontent.com/krashnakant/group-tabs/main/README.md"
+      ]
+    },
+    {
+      "id": "comet",
+      "name": "Comet",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "chrome://extensions",
+      "note": "Comet has tab groups and runs Chrome Web Store extensions, but we have not tested it.",
+      "sources": [
+        "https://chromewebstore.google.com/detail/comet-workspaces/gdkfmincajheeideimjmkffmlplkbbik",
+        "https://www.superchargebrowser.com/library/perplexity-comet-vs-chrome-extensions/"
+      ]
+    },
+    {
+      "id": "atlas",
+      "name": "ChatGPT Atlas",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "chrome://extensions",
+      "note": "Atlas has tab groups and extensions, but we found no proof that extensions can control its groups.",
+      "sources": [
+        "https://help.openai.com/en/articles/12591856-chatgpt-atlas-release-notes",
+        "https://www.macrumors.com/2026/01/22/chatgpt-atlas-update-adds-tab-groups/"
+      ]
+    },
+    {
+      "id": "helium",
+      "name": "Helium",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "chrome://extensions",
+      "note": "Helium follows current Chromium and keeps its tab groups, but we have not tested it.",
+      "sources": [
+        "https://raw.githubusercontent.com/imputnet/helium/main/chromium_version.txt",
+        "https://raw.githubusercontent.com/imputnet/helium/main/patches/series"
+      ]
+    },
+    {
+      "id": "thorium",
+      "name": "Thorium",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "thorium://extensions",
+      "note": "Thorium is built from Chromium, but we have not tested it.",
+      "sources": [
+        "https://raw.githubusercontent.com/Alex313031/thorium/main/README.md"
+      ]
+    },
+    {
+      "id": "ungoogled-chromium",
+      "name": "ungoogled-chromium",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": "chrome://extensions",
+      "note": "Another tab group extension lists it as supported, but we have not tested it and store installs need extra setup.",
+      "sources": [
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md",
+        "https://raw.githubusercontent.com/ungoogled-software/ungoogled-chromium/master/chromium_version.txt",
+        "https://raw.githubusercontent.com/ungoogled-software/ungoogled-chromium/master/patches/series"
+      ]
+    },
+    {
+      "id": "yandex",
+      "name": "Yandex Browser",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "browser://extensions",
+      "note": "The desktop browser is built on Chromium but we have not tested it, and the Android version lacks the tab groups API.",
+      "sources": [
+        "https://github.com/konabe-studio/konode/pull/116",
+        "https://hackernoon.com/how-i-built-a-chrome-extension-that-turns-40-tabs-into-one"
+      ]
+    },
+    {
+      "id": "whale",
+      "name": "Naver Whale",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "whale://extensions",
+      "note": "Another tab group extension lists it as supported, but we have not tested it.",
+      "sources": [
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md",
+        "https://browsers.to/naver-whale"
+      ]
+    },
+    {
+      "id": "samsung-windows",
+      "name": "Samsung Browser for Windows",
+      "engine": "chromium",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": "chromium",
+      "storeName": "Chrome Web Store",
+      "storeUrl": null,
+      "extensionsPage": "chrome://extensions",
+      "note": "It runs Chrome Web Store extensions, but we have not tested tab groups in it.",
+      "sources": [
+        "https://www.sammobile.com/news/samsung-internet-windows-pc-first-look-key-features/",
+        "https://developer.samsung.com/browser/release-note/windows-release-note.html"
+      ]
+    },
+    {
+      "id": "samsung-android",
+      "name": "Samsung Internet for Android",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "We found no sign that it lets extensions use tab groups.",
+      "sources": [
+        "https://news.samsung.com/in/faster-safer-use-samsung-internet-browser-for-an-enhanced-user-experience"
+      ]
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "engine": "firefox",
+      "status": "supported",
+      "evidence": "tested",
+      "minVersion": "139",
+      "package": "firefox",
+      "storeName": "Firefox Add-ons",
+      "storeUrl": null,
+      "extensionsPage": "about:addons",
+      "note": "Tested on Firefox 162 for Linux, and version 139 is the first with the full tab groups API.",
+      "sources": [
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json",
+        "https://blog.mozilla.org/addons/2025/04/30/webextensions-support-for-tab-groups/"
+      ]
+    },
+    {
+      "id": "zen",
+      "name": "Zen Browser",
+      "engine": "firefox",
+      "status": "partial",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": "firefox",
+      "storeName": "Firefox Add-ons",
+      "storeUrl": null,
+      "extensionsPage": "about:addons",
+      "note": "Extensions can create groups in Zen, but Zen turns off normal tab groups, so they may look or behave oddly.",
+      "sources": [
+        "https://github.com/mlsimon734/tabglutton/issues/112",
+        "https://github.com/zen-browser/desktop/issues/10167",
+        "https://raw.githubusercontent.com/zen-browser/desktop/dev/prefs/firefox/browser.yaml",
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md"
+      ]
+    },
+    {
+      "id": "librewolf",
+      "name": "LibreWolf",
+      "engine": "firefox",
+      "status": "expected",
+      "evidence": "documented",
+      "minVersion": "139",
+      "package": "firefox",
+      "storeName": "Firefox Add-ons",
+      "storeUrl": null,
+      "extensionsPage": "about:addons",
+      "note": "Another tab group extension supports LibreWolf, but we have not tested it.",
+      "sources": [
+        "https://raw.githubusercontent.com/simddev/Groupies/main/README.md",
+        "https://codeberg.org/librewolf/issues/issues/2458"
+      ]
+    },
+    {
+      "id": "waterfox",
+      "name": "Waterfox",
+      "engine": "firefox",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": "firefox",
+      "storeName": "Firefox Add-ons",
+      "storeUrl": null,
+      "extensionsPage": "about:addons",
+      "note": "Its source is based on Firefox 153 with tab groups on, but we have not tested it.",
+      "sources": [
+        "https://raw.githubusercontent.com/BrowserWorks/waterfox/current/browser/config/version.txt",
+        "https://raw.githubusercontent.com/BrowserWorks/waterfox/current/browser/app/profile/firefox.js"
+      ]
+    },
+    {
+      "id": "floorp",
+      "name": "Floorp",
+      "engine": "firefox",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": "firefox",
+      "storeName": "Firefox Add-ons",
+      "storeUrl": null,
+      "extensionsPage": "about:addons",
+      "note": "Floorp 12 is built on a new enough Firefox, but we have not tested it.",
+      "sources": [
+        "https://raw.githubusercontent.com/Floorp-Projects/Floorp-Runtime/main/browser/config/version.txt",
+        "https://github.com/Floorp-Projects/Floorp/discussions/1680"
+      ]
+    },
+    {
+      "id": "mullvad",
+      "advise": false,
+      "name": "Mullvad Browser",
+      "engine": "firefox",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": "15.0",
+      "package": "firefox",
+      "storeName": "Firefox Add-ons",
+      "storeUrl": null,
+      "extensionsPage": "about:addons",
+      "note": "The engine is new enough, but Mullvad advises against adding extensions because they can make you easier to identify.",
+      "sources": [
+        "https://mullvad.net/en/browser/hard-facts",
+        "https://mullvad.net/de/blog/2026/11/6/mullvad-browser-160"
+      ]
+    },
+    {
+      "id": "tor",
+      "advise": false,
+      "name": "Tor Browser",
+      "engine": "firefox",
+      "status": "expected",
+      "evidence": "inferred",
+      "minVersion": "15.0",
+      "package": "firefox",
+      "storeName": "Firefox Add-ons",
+      "storeUrl": null,
+      "extensionsPage": "about:addons",
+      "note": "The engine is new enough, but we do not recommend adding extensions to a browser built for anonymity.",
+      "sources": [
+        "https://blog.torproject.org/new-release-tor-browser-150/",
+        "https://www.privacyguides.org/browsers"
+      ]
+    },
+    {
+      "id": "safari",
+      "name": "Safari",
+      "engine": "webkit",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "Safari does not let extensions use its tab groups.",
+      "sources": [
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json"
+      ]
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "engine": "webkit",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "Another tab group extension reports that Orion lacks the tab groups API.",
+      "sources": [
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md",
+        "https://help.kagi.com/orion/browser-extensions/macos-extensions.html"
+      ]
+    },
+    {
+      "id": "duckduckgo",
+      "name": "DuckDuckGo",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "It only allows a short list of password manager extensions on Windows.",
+      "sources": [
+        "https://duckduckgo.com/duckduckgo-help-pages/passwords-autofill/adding-third-party-extensions",
+        "https://piunikaweb.com/2026/11/11/duckduckgo-password-manager-extensions-windows/"
+      ]
+    },
+    {
+      "id": "chrome-android",
+      "name": "Chrome for Android",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "The regular Chrome app for Android does not run extensions.",
+      "sources": [
+        "https://extensionbooster.net/blog/chrome-extensions-android-2026-what-works-guide/",
+        "https://androidauthority.com/desktop-chrome-android-extensions-3488455"
+      ]
+    },
+    {
+      "id": "edge-android",
+      "name": "Edge for Android",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "Microsoft lists the tab groups API for Windows, Linux and Mac only.",
+      "sources": [
+        "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/main/microsoft-edge/extensions/developer-guide/api-support.md"
+      ]
+    },
+    {
+      "id": "firefox-android",
+      "name": "Firefox for Android",
+      "engine": "firefox",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "It runs extensions, but not the tab groups API.",
+      "sources": [
+        "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json"
+      ]
+    },
+    {
+      "id": "kiwi",
+      "name": "Kiwi Browser",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "documented",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "Kiwi was archived in January 2025 and lacks the tab groups API.",
+      "sources": [
+        "https://raw.githubusercontent.com/kiwibrowser/src.next/kiwi/README.md",
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md"
+      ]
+    },
+    {
+      "id": "lemur",
+      "name": "Lemur Browser",
+      "engine": "chromium",
+      "status": "unsupported",
+      "evidence": "inferred",
+      "minVersion": null,
+      "package": null,
+      "storeName": null,
+      "storeUrl": null,
+      "extensionsPage": null,
+      "note": "It installs Chrome extensions on Android, but we found no sign that it has the tab groups API.",
+      "sources": [
+        "https://sourceforge.net/app/lemur-browser-extensions/",
+        "https://raw.githubusercontent.com/SpookyKipper/ContextualTabGroups/main/README.md"
+      ]
+    }
+  ]
+}

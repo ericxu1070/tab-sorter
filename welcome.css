@@ -1,0 +1,56 @@
+/* The setup steps are browser tabs; each profile previews its groups as chips. */
+nav { display: flex; gap: 4px; max-width: 880px; margin: 0 auto; padding: 14px 28px 0; }
+.step { position: relative; min-width: 0; flex: 0 1 170px; height: 40px; padding: 0 16px; border-radius: 10px 10px 0 0; background: none; color: var(--soft); text-align: left; white-space: nowrap; }
+.step:hover:enabled:not([aria-current]) { background: color-mix(in srgb, var(--panel) 50%, transparent); }
+.step:disabled { cursor: default; opacity: .6; }
+span.step { display: flex; align-items: center; }
+.step[aria-current] { background: var(--panel); color: var(--ink); font-weight: 600; }
+.step[aria-current]::before, .step[aria-current]::after { content: ""; position: absolute; bottom: 0; width: 10px; height: 10px; }
+.step[aria-current]::before { left: -10px; background: radial-gradient(circle at 0 0, transparent 9.5px, var(--panel) 10px); }
+.step[aria-current]::after { right: -10px; background: radial-gradient(circle at 100% 0, transparent 9.5px, var(--panel) 10px); }
+.step:focus-visible { outline-offset: -4px; }
+body { min-height: 100vh; background: linear-gradient(var(--strip) 54px, var(--panel) 54px); }
+main { max-width: 880px; margin: 0 auto; padding: 44px 28px 24px; }
+h1 { font-size: 32px; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; outline: none; }
+h2 { margin: 28px 0 10px; font-size: 16px; }
+.lede { margin: 8px 0 28px; color: var(--soft); font-size: 16px; }
+#profiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.profile { display: flex; flex-direction: column; align-items: flex-start; padding: 18px; border-radius: 14px; background: var(--press); text-align: left; }
+.profile:hover { background: var(--line); }
+.profile:active { filter: brightness(.9); }
+.profile b { font-size: 19px; }
+.profile > span { color: var(--soft); }
+.profile .chips { margin-top: 16px; gap: 4px; }
+.profile .chip { padding: 2px 7px; border-radius: 6px; font-size: 12px; }
+.quiet { margin-top: 20px; padding: 8px 0; background: none; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+.quiet:hover { color: var(--ink); }
+ul { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+li label { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+li .name { flex: 0 0 150px; }
+li .about { flex: 1; min-width: 0; color: var(--soft); }
+li input { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: 6px; border: 2px solid var(--soft); cursor: pointer; }
+li input:checked { border: 0; background: var(--green) no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%231b1e21' stroke-width='2.4'%3E%3Cpath d='M2 7.5l3.2 3.2L12 3.5'/%3E%3C/svg%3E"); }
+li:has(input:not(:checked)) .chip { background: none; color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); }
+#more .chip { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--c); }
+/* Turning the page: forward is always bottom right. */
+footer { position: sticky; bottom: 0; display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 28px; padding: 16px 0; background: var(--panel); }
+#go, #close, #request, #choose { width: auto; min-width: 200px; --c: var(--green); text-align: center; }
+.plain { margin-right: auto; padding: 13px 18px; border-radius: 12px; background: var(--press); font-weight: 600; }
+.plain:hover { background: var(--line); }
+.plain:active { filter: brightness(.88); }
+#result { margin-top: 20px; }
+#result .chip { padding: 8px 14px; font-size: 15px; }
+dl { margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.more { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 32px; }
+.more .link { font-size: 14px; }
+#choose { display: inline-block; cursor: pointer; }
+#choose:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+#said { margin: 20px 0; font-size: 16px; }
+dt { font-weight: 700; font-size: 16px; }
+dd { margin: 4px 0 0; color: var(--soft); }
+@media (max-width: 520px) {
+  nav { padding-inline: 14px; } main { padding: 32px 18px 16px; } h1 { font-size: 27px; }
+  li label { flex-wrap: wrap; gap: 4px 12px; } li .name { flex: 1; } li .about { order: 3; flex: 0 0 100%; } #go { flex: 1; min-width: 0; }
+}
+h1:focus-visible { outline: none; }
+.unseen { position: absolute; width: 1px; height: 1px; opacity: 0; }

@@ -1,0 +1,25 @@
+name: Browser support
+description: Ask for Tab Sorter in a browser where it doesn't work yet
+body:
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 162
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tab Sorter version
+      description: Leave this empty if you haven't installed it.
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else?
+      description: For example, whether the browser has tab groups of its own, or what you saw when you tried. This page is public.

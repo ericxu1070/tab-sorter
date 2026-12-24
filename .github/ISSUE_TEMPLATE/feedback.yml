@@ -1,0 +1,25 @@
+name: Feedback
+description: A bug, an idea, or anything else about Tab Sorter
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened, or what would you like?
+      description: This page is public. Leave out private sites and tab titles.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 162
+  - type: input
+    id: version
+    attributes:
+      label: Tab Sorter version
+      description: Leave this empty if you haven't installed it.
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows

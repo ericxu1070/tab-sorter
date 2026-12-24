@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab Sorter</title>
+<link rel="icon" href="icons/icon.svg">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<section id="unsupported" class="alone" hidden>
+  <h1>No tab groups here</h1>
+  <p>This browser doesn't offer tab groups to extensions, so Tab Sorter can't sort your tabs in it.</p>
+  <button id="request" class="make" style="--c: var(--blue)">Ask for support</button>
+  <button id="retry" class="plain">Try again</button>
+</section>
+<div id="app">
+<header><div class="tab"><i id="dot"></i><span id="page"></span></div></header>
+<main>
+  <button id="finish" class="make" style="--c: var(--yellow); margin-bottom: 16px" hidden>Finish setup</button>
+  <section id="here">
+    <button id="make" class="make"></button>
+    <p id="or" class="label"></p>
+    <div id="chips" class="chips"></div>
+    <p id="hint" class="hint"></p>
+    <div id="manage">
+      <button id="rename" class="plain">Rename</button>
+      <button id="delete" class="plain">Delete, keep tabs</button>
+    </div>
+    <form id="naming" hidden>
+      <input id="name" aria-label="Group name" autocomplete="off" maxlength="40">
+      <button class="plain">Save</button>
+    </form>
+    <p id="reach" class="hint" hidden></p>
+    <p id="taken" class="hint" role="alert"></p>
+  </section>
+  <p id="nowhere" class="hint" hidden>Open a website to group it.</p>
+</main>
+<div id="undo" class="undo" role="status" hidden><span id="last"></span><button>Undo</button></div>
+<details id="advanced">
+  <summary>Advanced settings</summary>
+  <button id="sort" class="plain first">Sort all tabs now</button>
+  <label class="line"><span>Group repeat sites<small>2 or more tabs from one site get a group with its name</small></span><input type="checkbox" role="switch" id="perSite"></label>
+  <div id="recent" hidden>
+    <p class="label">Recent changes <small>Undoing one also undoes the ones above it.</small></p>
+    <ul id="steps"></ul>
+  </div>
+  <p class="label">Sites you taught it</p>
+  <ul id="learned"></ul>
+  <p class="label">Groups in use <small>Tap to turn off or on. Tabs stay open.</small></p>
+  <div id="groups" class="chips"></div>
+  <button id="setup" class="plain">Pick a different setup</button>
+  <div class="row">
+    <button id="export" class="plain">Export</button>
+    <button id="import" class="plain">Import</button>
+    <button id="reset" class="plain">Start over</button>
+  </div>
+</details>
+</div>
+<footer><button id="feedback" class="link">Send feedback</button><button id="source" class="link">Tab Sorter is free and open source</button></footer>
+<script src="sites.js"></script>
+<script src="rules.js"></script>
+<script src="links.js"></script>
+<script src="backup.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
