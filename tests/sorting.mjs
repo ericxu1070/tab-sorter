@@ -1,5 +1,5 @@
 import {spawn} from 'node:child_process'; import {mkdtempSync} from 'node:fs';
-const dir=mkdtempSync(process.cwd()+'/prof-'), ext=process.env.EXT??new URL('..',import.meta.url).pathname;
+const dir=mkdtempSync(process.cwd()+'/prof-'), ext=process.env.EXT??new URL('../extension',import.meta.url).pathname;
 const urls=['https://mail.google.com/mail/u/0/','https://mail.google.com/mail/u/1/','https://calendar.notion.so/','https://claude.ai/a','https://claude.ai/b','https://docs.google.com/document/d/a','https://docs.google.com/document/d/b','https://github.com/ana-example','https://github.com/paperclipai/paperclip','https://school.instructure.com/courses/1','https://www.gradescope.com/courses/1','https://arxiv.org/pdf/2312.09926','https://www.youtube.com/watch?v=x','http://devbox:4777/#/'];
 const p=spawn(process.env.CHROMIUM??'/usr/lib/chromium/chromium',['--headless=new','--user-data-dir='+dir,'--remote-debugging-port=9377','--load-extension='+ext,'--host-resolver-rules=MAP * 127.0.0.1:9','--no-first-run','--disable-features=DisableLoadExtensionCommandLineSwitch','about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));

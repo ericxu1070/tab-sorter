@@ -7,7 +7,7 @@ try{let ws;for(let i=0;i<40&&!ws;i++){await sleep(400);ws=await new Promise(r=>{
  let n=0;const wait={};ws.onmessage=m=>{const d=JSON.parse(m.data);wait[d.id]?.(d)};
  const c=(method,params={})=>new Promise(r=>{const id=++n;wait[id]=r;ws.send(JSON.stringify({id,method,params}))});
  await c('session.new',{capabilities:{}});
- const ins=await c('webExtension.install',{extensionData:{type:'path',path:process.env.EXT??new URL('..',import.meta.url).pathname}}); console.log('install',JSON.stringify(ins.result??ins.message)); await sleep(1800);
+ const ins=await c('webExtension.install',{extensionData:{type:'path',path:process.env.EXT??new URL('../extension',import.meta.url).pathname}}); console.log('install',JSON.stringify(ins.result??ins.message)); await sleep(1800);
  const ctx=async()=>(await c('browsingContext.getTree')).result.contexts; let w=(await ctx()).find(x=>x.url.endsWith('/welcome.html')); ok('setup opens on install',!!w);
  if(!w){const t=await c('browsingContext.create',{type:'tab'});await c('browsingContext.navigate',{context:t.result.context,url:X+'welcome.html',wait:'complete'});w={context:t.result.context}}
  const ev=async(e,context=w.context)=>{const r=await c('script.evaluate',{expression:`(async()=>JSON.stringify(await (${e})))()`,target:{context},awaitPromise:true});if(r.error||r.result.type==='exception')console.log('ERR',JSON.stringify(r).slice(0,400));return JSON.parse(r.result?.result?.value??'null')};
@@ -32,7 +32,7 @@ try{let ws;for(let i=0;i<40&&!ws;i++){await sleep(400);ws=await new Promise(r=>{
  const pt=await c('browsingContext.create',{type:'tab'}); await c('browsingContext.navigate',{context:pt.result.context,url:X+'popup.html',wait:'complete'}); await sleep(500); ok('popup draws',(await ev(`document.querySelectorAll('#groups .chip').length`,pt.result.context))>5);
  await ev(`$('advanced').open=true,$('request').click()`,pt.result.context); await sleep(900); const form=(await ev(`chrome.tabs.query({}).then(t=>t.map(t=>t.url).find(u=>u.includes('/issues/new')))`))??''; ok('support form names Firefox',/browser=Firefox\+\d/.test(form)&&form.includes('os=Linux'));
  // the extension updates: tab numbers stay, so undo still finds everything
- was=await look(); await ev(`chrome.runtime.sendMessage({rename:'Fresh',title:'Newer'})`); await sleep(1300); await c('webExtension.install',{extensionData:{type:'path',path:process.env.EXT??new URL('..',import.meta.url).pathname}}); await sleep(1800);
+ was=await look(); await ev(`chrome.runtime.sendMessage({rename:'Fresh',title:'Newer'})`); await sleep(1300); await c('webExtension.install',{extensionData:{type:'path',path:process.env.EXT??new URL('../extension',import.meta.url).pathname}}); await sleep(1800);
  const ut=(await c('browsingContext.create',{type:'tab'})).result.context; await c('browsingContext.navigate',{context:ut,url:X+'popup.html',wait:'complete'}); await sleep(700);
  const words=await ev(`chrome.storage.local.get('history').then(({history:[s]})=>chrome.runtime.sendMessage({undo:s.id}))`,ut); v=JSON.parse(await ev(`(async()=>{const g=await chrome.tabGroups.query({});return JSON.stringify((await chrome.tabs.query({})).map(t=>[t.id,g.find(x=>x.id===t.groupId)?.title??'-',t.url]))})()`,ut)); if(words!=='Undone.')console.log(words);
  ok('undo after an update',words==='Undone.'&&at(v,'newsite')==='Fresh,Fresh,Fresh');
