@@ -129,7 +129,7 @@ const letters = (title) => title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const spells = (title, label) => !!title && !!label && !!letters(label) && letters(title) === letters(label);
 const colorFor = (title) => groupColors().get(title) ?? COLORS[[...letters(title)].reduce((n, c) => n + c.codePointAt(0), 0) % COLORS.length];
 
-// "nytimes" from cooking.nytimes.com, "bbc" from bbc.co.uk, "eric" from eric.github.io.
+// "nytimes" from cooking.nytimes.com, "bbc" from bbc.co.uk, "ana" from ana.github.io.
 const HOSTED = /\.(github\.io|gitlab\.io|readthedocs\.io|vercel\.app|netlify\.app|pages\.dev|web\.app|blogspot\.com|substack\.com|wordpress\.com)$/;
 // "xn--bcher-kva" is how an address spells "b\u00fccher" (punycode, RFC 3492).
 function unicode(part) {

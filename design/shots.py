@@ -1,6 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
-E=os.path.expanduser('~/Projects/tab-sorter/'); out=E+'design/'; chk='chk-'
+E=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; out=E+'design/'; chk='chk-'
 MOCK='''(()=>{const st=%s,ls=[],G=%s,T=%s;const f=(o,q)=>Object.entries(q).every(([k,v])=>['currentWindow','windowId','pinned','active'].includes(k)||o[k]===v);
 globalThis.chrome={storage:{local:{get:async d=>({...d,...st}),set:async o=>{const c={};for(const k in o){st[k]=o[k];c[k]={newValue:o[k]}}ls.forEach(f=>f(c))}},session:{get:async()=>(%s)},onChanged:{addListener:f=>ls.push(f)}},runtime:{sendMessage:async()=>true},tabGroups:{query:async()=>G},tabs:{group(){},query:async q=>T.filter(t=>f(t,q)),create(){},getCurrent:async()=>T[0],remove(){}}}})()'''
 import json,time

@@ -8,7 +8,7 @@ const f=new Function('chrome',sites+src+';prefs.perSite=false;return ruleFor')(c
 for(const [url,title,want] of [
  
  
- ['https://github.com/ericxu1070/workout-tracker','x','GitHub'],['https://gist.github.com/a','x','GitHub'],
+ ['https://github.com/ana/thesis','x','GitHub'],['https://gist.github.com/a','x','GitHub'],
  ['https://accounts.google.com/v3/signin?continue=https://mail.google.com/mail','Sign in',undefined],
  ['https://mail.google.com/mail/u/0/','Inbox','Mail & Calendar'],['https://calendar.notion.so/','x','Mail & Calendar'],
  ['https://www.google.com/search?q=github+skills','x','Reading'],['https://www.google.com/maps','x',undefined],
@@ -41,7 +41,7 @@ eq('learned repo',T('https://github.com/a/b/pull/1'),'Thesis'); eq('sibling repo
 eq('learned subdomain',T('https://cooking.nytimes.com/1'),'News'); eq('path only',T('https://foo.com/y'),undefined);
 L.prefs.off=['News']; eq('group off',T('https://nytimes.com/'),undefined);
 const N=new Function('chrome',sites+src+';return {siteLabel,siteTitle,newGroupFor,ruleFor,learnKey}')(chromeStub);
-for(const [h,w] of [['cooking.nytimes.com','nytimes'],['bbc.co.uk','bbc'],['eric.github.io','eric'],['devbox:4777','devbox:4777'],['127.0.0.1:80','127.0.0.1:80'],['t.co','t'],['x.ai','x']]) eq('label '+h,N.siteLabel(h),w);
+for(const [h,w] of [['cooking.nytimes.com','nytimes'],['bbc.co.uk','bbc'],['ana.github.io','ana'],['devbox:4777','devbox:4777'],['127.0.0.1:80','127.0.0.1:80'],['t.co','t'],['x.ai','x']]) eq('label '+h,N.siteLabel(h),w);
 eq('title spelled like the page',N.siteTitle({url:'https://stackoverflow.com/q/1',title:'How to x - Stack Overflow'}),'Stack Overflow');
 eq('title fallback',N.siteTitle({url:'https://www.nytimes.com/',title:'News'}),'Nytimes');
 eq('repo group',N.newGroupFor({url:'https://github.com/a/b/pull/1',title:''}).title,'b');

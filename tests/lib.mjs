@@ -4,7 +4,7 @@ export const EXT=process.env.EXT??new URL('..',import.meta.url).pathname, sleep=
 export const ok=(n,c)=>console.log(c?'PASS':'FAIL',n);
 export const until=async(f,ms=7000)=>{for(const end=Date.now()+ms;;await sleep(80)){let v;try{v=await f()}catch{}if(v||Date.now()>end)return v}};
 export async function browser(port,{ext=EXT,setup=true,hosts='',dir:kept,args=[]}={}){
- const dir=kept??mkdtempSync(process.cwd()+'/prof-'), p=spawn('/usr/lib/chromium/chromium',['--headless=new','--user-data-dir='+dir,'--remote-debugging-port='+port,'--disable-features=DisableLoadExtensionCommandLineSwitch','--load-extension='+ext,`--host-resolver-rules=${hosts}MAP * 127.0.0.1:9`,'--no-first-run',...args,...(kept?[]:['about:blank'])],{stdio:'ignore'});
+ const dir=kept??mkdtempSync(process.cwd()+'/prof-'), p=spawn(process.env.CHROMIUM??'/usr/lib/chromium/chromium',['--headless=new','--user-data-dir='+dir,'--remote-debugging-port='+port,'--disable-features=DisableLoadExtensionCommandLineSwitch','--load-extension='+ext,`--host-resolver-rules=${hosts}MAP * 127.0.0.1:9`,'--no-first-run',...args,...(kept?[]:['about:blank'])],{stdio:'ignore'});
  const list=async()=>(await fetch(`http://127.0.0.1:${port}/json`)).json();
  process.on('SIGTERM',()=>{p.kill();process.exit(1)});
  const open=async t=>{const ws=new WebSocket(t.webSocketDebuggerUrl);let n=0;const waits={};ws.onmessage=m=>{const d=JSON.parse(m.data);waits[d.id]?.(d)};

@@ -1,7 +1,7 @@
 import {spawn} from 'node:child_process'; import {mkdtempSync,writeFileSync} from 'node:fs';
 const dir=mkdtempSync(process.cwd()+'/prof-ff'), U='11111111-2222-4333-8444-555555555555', X='moz-extension://'+U+'/', sleep=ms=>new Promise(r=>setTimeout(r,ms));
 writeFileSync(dir+'/user.js',Object.entries({'extensions.webextensions.uuids':JSON.stringify({'tab-sorter@ericxu1070':U}),'network.proxy.type':1,'network.proxy.http':'127.0.0.1','network.proxy.http_port':9,'network.proxy.ssl':'127.0.0.1','network.proxy.ssl_port':9,'browser.tabs.groups.enabled':true,'datareporting.policy.dataSubmissionEnabled':false,'browser.shell.checkDefaultBrowser':false,'app.update.enabled':false}).map(([k,v])=>`user_pref(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join('\n'));
-const p=spawn('/usr/bin/firefox',['--headless','--no-remote','--profile',dir,'--remote-debugging-port','9397','--remote-allow-system-access','about:blank'],{stdio:'ignore',env:{...process.env,MOZ_REMOTE_ALLOW_SYSTEM_ACCESS:'1'}});
+const p=spawn(process.env.FIREFOX??'/usr/bin/firefox',['--headless','--no-remote','--profile',dir,'--remote-debugging-port','9397','--remote-allow-system-access','about:blank'],{stdio:'ignore',env:{...process.env,MOZ_REMOTE_ALLOW_SYSTEM_ACCESS:'1'}});
 const ok=(n,c)=>console.log(c?'PASS':'FAIL',n);
 try{let ws;for(let i=0;i<40&&!ws;i++){await sleep(400);ws=await new Promise(r=>{const w=new WebSocket('ws://127.0.0.1:9397/session');w.onopen=()=>r(w);w.onerror=()=>r()})}
  let n=0;const wait={};ws.onmessage=m=>{const d=JSON.parse(m.data);wait[d.id]?.(d)};

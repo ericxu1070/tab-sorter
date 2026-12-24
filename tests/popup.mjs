@@ -1,6 +1,6 @@
 import {spawn} from 'node:child_process'; import {mkdtempSync} from 'node:fs';
 const dir=mkdtempSync(process.cwd()+'/prof-'), ext=process.env.EXT??new URL('..',import.meta.url).pathname, sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const p=spawn('/usr/lib/chromium/chromium',['--headless=new','--user-data-dir='+dir,'--remote-debugging-port=9393','--disable-features=DisableLoadExtensionCommandLineSwitch','--load-extension='+ext,'--host-resolver-rules=MAP * 127.0.0.1:9','--no-first-run','https://www.nytimes.com/1'],{stdio:'ignore'});
+const p=spawn(process.env.CHROMIUM??'/usr/lib/chromium/chromium',['--headless=new','--user-data-dir='+dir,'--remote-debugging-port=9393','--disable-features=DisableLoadExtensionCommandLineSwitch','--load-extension='+ext,'--host-resolver-rules=MAP * 127.0.0.1:9','--no-first-run','https://www.nytimes.com/1'],{stdio:'ignore'});
 const list=async()=>(await fetch('http://127.0.0.1:9393/json')).json();
 const conn=async t=>{const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);return e=>new Promise(r=>{ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id!==1)return;if(d.error||d.result.exceptionDetails)console.log('CDP',e.slice(0,60),JSON.stringify(d.error??d.result.exceptionDetails.exception?.description).slice(0,200));r(d.result?.result?.value)};ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression:e,awaitPromise:true,returnByValue:true}}))})};
 const ok=(n,c)=>console.log(c?'PASS':'FAIL',n);

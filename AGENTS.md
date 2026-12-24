@@ -20,11 +20,15 @@ Status: 2.0, first public release. Not in any store yet.
 | Design board | `design/index.html` |
 
 ## Commands
-- Test: `tests/run.sh` (about a minute, throwaway profiles). `EXT=DIR tests/run.sh` tests another copy, such as an unzipped build.
+- Test: `tests/run.sh` (about a minute, throwaway profiles). `EXT=DIR tests/run.sh` tests another copy, such as an unzipped build. Set `CHROMIUM` or `FIREFOX` to the browser's path if it isn't at `/usr/lib/chromium/chromium` or `/usr/bin/firefox`.
 - Build the zips: `python3 build.py`
 - Export the public source: `python3 build.py --source DIR`
 - Reshoot the board: `uv run --with playwright==1.64.0 python design/shots.py dark`, then again with `light`
 - Load it: `chrome://extensions`, Developer mode, Load unpacked, this folder. Reload the card after each change.
+
+## Personal settings
+- Keep your own instructions in `CLAUDE.local.md` and your own Claude Code settings in `.claude/settings.local.json`. Git ignores both.
+- Commit under the identity of whoever you are working for. Don't put anyone's name, email or home folder in tracked files.
 
 ## Undo
 - Every change someone makes goes through `undoable()` in `sort.js`, which keeps the settings from before and where each tab was.

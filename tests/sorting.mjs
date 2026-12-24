@@ -1,7 +1,7 @@
 import {spawn} from 'node:child_process'; import {mkdtempSync} from 'node:fs';
 const dir=mkdtempSync(process.cwd()+'/prof-'), ext=process.env.EXT??new URL('..',import.meta.url).pathname;
-const urls=['https://mail.google.com/mail/u/0/','https://mail.google.com/mail/u/1/','https://calendar.notion.so/','https://claude.ai/a','https://claude.ai/b','https://docs.google.com/document/d/a','https://docs.google.com/document/d/b','https://github.com/ericxu1070','https://github.com/paperclipai/paperclip','https://school.instructure.com/courses/1','https://www.gradescope.com/courses/1','https://arxiv.org/pdf/2312.09926','https://www.youtube.com/watch?v=x','http://devbox:4777/#/'];
-const p=spawn('/usr/lib/chromium/chromium',['--headless=new','--user-data-dir='+dir,'--remote-debugging-port=9377','--load-extension='+ext,'--host-resolver-rules=MAP * 127.0.0.1:9','--no-first-run','--disable-features=DisableLoadExtensionCommandLineSwitch','about:blank'],{stdio:'ignore'});
+const urls=['https://mail.google.com/mail/u/0/','https://mail.google.com/mail/u/1/','https://calendar.notion.so/','https://claude.ai/a','https://claude.ai/b','https://docs.google.com/document/d/a','https://docs.google.com/document/d/b','https://github.com/ana-example','https://github.com/paperclipai/paperclip','https://school.instructure.com/courses/1','https://www.gradescope.com/courses/1','https://arxiv.org/pdf/2312.09926','https://www.youtube.com/watch?v=x','http://devbox:4777/#/'];
+const p=spawn(process.env.CHROMIUM??'/usr/lib/chromium/chromium',['--headless=new','--user-data-dir='+dir,'--remote-debugging-port=9377','--load-extension='+ext,'--host-resolver-rules=MAP * 127.0.0.1:9','--no-first-run','--disable-features=DisableLoadExtensionCommandLineSwitch','about:blank'],{stdio:'ignore'});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 try{ let sw; for(let i=0;i<30&&!sw;i++){await sleep(500);try{const l=await(await fetch('http://127.0.0.1:9377/json')).json();sw=l.find(t=>t.type==='service_worker'&&t.url.endsWith('/sort.js'))}catch{}}
  if(!sw) throw Error('extension worker not found; targets: '+JSON.stringify((await(await fetch('http://127.0.0.1:9377/json')).json()).map(t=>[t.type,t.url])));
@@ -14,13 +14,13 @@ try{ let sw; for(let i=0;i<30&&!sw;i++){await sleep(500);try{const l=await(await
  let v=await state('burst'); console.log(v.tabs.map(t=>t[1]+' | '+t[2]).join('\n'));
  ok('burst: 6 groups, no duplicates',v.groups.length===6&&new Set(v.groups).size===6);
  ok('unmatched stays loose',G(v,'devbox')[0]==='-');
- const gh=v.tabs.find(t=>t[2].endsWith('/ericxu1070'))[0];
+ const gh=v.tabs.find(t=>t[2].endsWith('/ana-example'))[0];
  await ev(`chrome.tabs.create({url:'https://www.researchgate.net/publication/1',active:false}).then(()=>1)`); await sleep(1500);
  v=await state('rg'); ok('ResearchGate joins Reading',G(v,'researchgate')[0]==='Reading');
  await ev(`chrome.tabs.ungroup(${gh})`);
  await ev(`chrome.tabs.create({url:'https://github.com/new/one',active:false}).then(()=>1)`); await sleep(2000);
- v=await state('later'); ok('new tab joins existing group',G(v,'new/one')[0]==='GitHub'); ok('tab pulled out by hand stays out',G(v,'/ericxu1070')[0]==='-');
- await ev(`ACTIONS.sort({}).then(()=>1)`); v=await state("click"); ok('full sort picks it up',G(v,'/ericxu1070')[0]==='GitHub');
+ v=await state('later'); ok('new tab joins existing group',G(v,'new/one')[0]==='GitHub'); ok('tab pulled out by hand stays out',G(v,'/ana-example')[0]==='-');
+ await ev(`ACTIONS.sort({}).then(()=>1)`); v=await state("click"); ok('full sort picks it up',G(v,'/ana-example')[0]==='GitHub');
  const yt=v.tabs.find(t=>t[2].includes('youtube'))[0], rd=(await ev(`chrome.tabs.create({url:'https://www.google.com/search?q=x',active:false}).then(t=>t.id)`)).result.value; await sleep(1500); await ev(`chrome.tabs.update(${yt},{url:'https://github.com/from/video'}).then(()=>1)`);
  await ev(`chrome.tabs.update(${rd},{url:'https://github.com/from/search'}).then(()=>1)`); await sleep(2000);
  v=await state('navigate'); ok('search tab moves to GitHub on navigation',G(v,'from/search')[0]==='GitHub'); ok('other Reading tab stays put',G(v,'from/video')[0]==='Reading');

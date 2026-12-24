@@ -1,9 +1,9 @@
 import os
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
     for w,h in((1440,900),(390,800)):
-        q=b.new_page(viewport=dict(width=w,height=h)); q.on('pageerror',lambda e:print('ERR',e)); q.goto('file://'+os.path.expanduser('~/Projects/tab-sorter/design/index.html')); q.wait_for_timeout(500)
+        q=b.new_page(viewport=dict(width=w,height=h)); q.on('pageerror',lambda e:print('ERR',e)); q.goto('file://'+os.path.join(os.path.dirname(os.path.abspath(__file__)),'index.html')); q.wait_for_timeout(500)
         q.screenshot(path=f'b{w}.png')
         print(w,q.evaluate("[document.documentElement.scrollWidth,board.offsetWidth,board.offsetHeight,pct.textContent,[...document.images].every(i=>!i.src||i.naturalWidth)]"))
         if w>1000:
