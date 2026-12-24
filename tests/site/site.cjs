@@ -117,12 +117,16 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
 
     page = await open(null, FIX, { javaScriptEnabled: false });
     ok("no JavaScript: both downloads", (await page.locator("a[href$='chromium.zip']:visible").count()) > 0 && (await page.locator("a[href$='firefox.zip']:visible").count()) > 0);
+    ok("no JavaScript: the browser's own video controls", await page.locator("#film[controls]").count() === 1 && !(await page.locator("#film-bar").isVisible()));
     await page.close();
 
     if (fs.existsSync(path.join(docs, "media/launch.mp4"))) {
       page = await open(chrome);
       const film = page.locator("#film");
-      ok("video waits to be asked", await film.evaluate((v) => v.paused && !v.autoplay && v.controls && v.preload !== "auto"));
+      // The button changes its name a moment after the video starts or stops.
+      const labelled = (name) => page.waitForFunction((name) => document.querySelector("#film-play").textContent === name, name, { timeout: 3000 }).then(() => true, () => false);
+      ok("video waits to be asked", await film.evaluate((v) => v.paused && !v.autoplay && v.preload !== "auto"));
+      ok("nothing covers the captions", await page.evaluate(() => !document.querySelector("#film").controls && document.querySelector("#film-bar").getBoundingClientRect().top >= document.querySelector("#film").getBoundingClientRect().bottom));
       ok("video plays with captions", await film.evaluate(async (v) => {
         v.muted = true;
         v.textTracks[0].mode = "showing";
@@ -130,6 +134,13 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
         await new Promise((done) => setTimeout(done, 1500));
         return v.currentTime > 0.5 && v.videoWidth > 0 && v.textTracks[0].cues?.length > 0 && !v.error;
       }).catch((e) => (console.log(e.message), false)));
+      ok("pause button", await labelled("Pause"));
+      await page.click("#film-play");
+      ok("paused", await labelled("Play") && await film.evaluate((v) => v.paused));
+      await page.focus("#film-seek"); await page.keyboard.press("End"); await page.keyboard.press("Home");
+      ok("slider moves the video", await film.evaluate((v) => v.currentTime < 0.2));
+      await page.click("#film-full");
+      ok("full screen has the browser's controls", await page.waitForFunction(() => document.fullscreenElement?.id === "film" && document.fullscreenElement.controls, null, { timeout: 3000 }).then(() => true, () => false));
       await page.close();
     }
     for (const colorScheme of ["light", "dark"]) {

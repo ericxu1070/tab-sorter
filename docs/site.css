@@ -114,6 +114,15 @@ select, input, textarea { width: 100%; padding: 11px 12px; border: 1px solid var
 .shot { border: 1px solid var(--line); border-radius: 16px; background: var(--press); overflow: hidden; }
 .shot img { display: block; max-width: 100%; height: auto; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 28px; border-radius: 16px; background: var(--strip); }
+/* Under the video, because the browser's own controls put a dark fade over the captions. */
+#film-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
+#film-play { min-width: 92px; }
+#film-seek { flex: 1 1 200px; min-width: 0; height: 24px; padding: 0; border: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; }
+#film-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line); }
+#film-seek::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+#film-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--blue); }
+#film-seek::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--blue); }
+#film-time { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
 
 /* Browsers are listed the way the product would: as named groups. */
 .set { margin-top: 36px; padding-left: 18px; border-left: 3px solid var(--c); }

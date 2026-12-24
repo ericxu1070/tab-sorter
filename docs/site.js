@@ -9,6 +9,30 @@ const link = (text, href, props = {}) => el("a", { textContent: text, href, ...p
 const REPO = $("repo").href;
 for (const a of document.querySelectorAll("[data-repo]")) a.href = REPO + a.dataset.repo;
 
+// The video's controls sit under it. The browser's own stay for full screen and for people without JavaScript.
+{
+  const film = $("film"), seek = $("film-seek");
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const toggle = () => (film.paused ? film.play().catch(() => {}) : film.pause());
+  const show = () => {
+    const total = film.duration || Number(seek.max);
+    seek.max = total;
+    seek.value = film.currentTime;
+    $("film-time").textContent = `${clock(film.currentTime)} / ${clock(total)}`;
+    seek.setAttribute("aria-valuetext", $("film-time").textContent);
+    $("film-play").textContent = film.paused ? "Play" : "Pause";
+  };
+  for (const type of ["play", "pause", "timeupdate", "durationchange", "ended"]) film.addEventListener(type, show);
+  const inFull = () => (document.fullscreenElement ?? document.webkitFullscreenElement) === film;
+  for (const type of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(type, () => { film.controls = inFull(); });
+  film.addEventListener("click", () => film.controls || toggle());
+  $("film-play").onclick = toggle;
+  $("film-full").onclick = () => (film.requestFullscreen ?? film.webkitRequestFullscreen ?? film.webkitEnterFullscreen)?.call(film);
+  seek.oninput = () => { film.currentTime = Number(seek.value); };
+  film.controls = false;
+  $("film-bar").hidden = false;
+}
+
 // --- The demo strip: the page's own markup is the sorted state; "messy" throws the tabs in a pile. ---
 {
   const demo = $("demo");
