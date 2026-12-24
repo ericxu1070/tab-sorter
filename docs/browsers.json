@@ -341,7 +341,7 @@
       "storeName": "Firefox Add-ons",
       "storeUrl": null,
       "extensionsPage": "about:addons",
-      "note": "Tested on Firefox 162 for Linux, and version 139 is the first with the full tab groups API.",
+      "note": "Tested on Firefox 139 and 162 for Linux. Version 139 is the first with the full tab groups API.",
       "sources": [
         "https://raw.githubusercontent.com/mdn/browser-compat-data/main/webextensions/api/tabGroups.json",
         "https://blog.mozilla.org/addons/2025/04/30/webextensions-support-for-tab-groups/"

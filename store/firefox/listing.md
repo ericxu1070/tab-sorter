@@ -25,7 +25,7 @@ Lines marked **CONFIRM** need a check before submitting. Mozilla published a pos
 | Firefox for desktop | Yes, 139.0 and later |
 | Firefox for Android | No. Leave it unticked. |
 
-Tested with Firefox 162 on Linux only. Version 139 has not been run.
+Tested with Firefox 139 and 162 on Linux only.
 
 ## Source code question
 
