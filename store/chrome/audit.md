@@ -36,7 +36,7 @@ Fix `PRIVACY.md:30`, `docs/privacy.html:50` and `docs/index.html:141`:
 
 The store wants a sentence on the extension's website, on the homepage or one click from it, saying that data use follows the Limited Use rules. Neither page has one. `docs/index.html` already links to the privacy page, so add it there and in `PRIVACY.md`. This follows the policy's own sample:
 
-> Tab Sorter's use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+> TabsForTabs's use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.
 
 ### 4. The setup page doesn't say what is read or saved
 
@@ -44,7 +44,7 @@ The policy asks for a prominent disclosure and the user's consent, and the FAQ s
 
 Setup is a good place, because nothing is sorted until it is finished (`sort.js:115`, `sort.js:552`). Add this to the first step in `welcome.html`, visible without scrolling, with a link to the privacy page:
 
-> Tab Sorter reads the address and title of your open tabs to pick a group. It saves your settings and the sites you teach it in this browser.
+> TabsForTabs reads the address and title of your open tabs to pick a group. It saves your settings and the sites you teach it in this browser.
 
 ### 5. No screenshot has an accepted size
 
@@ -77,7 +77,7 @@ At least one is required, at 1280 x 800 or 640 x 400. Existing pictures are 680 
 | No sale, ads or unrelated transfer | [Limited Use][limited] | Pass | No network code. Only `links.js:17` opens an outside page with details in it, after a click |
 | Dashboard answers match the code | [Troubleshooting][trouble] | Pass if [listing.md](listing.md#data-usage) is followed | |
 | Private tabs aren't saved, as the policy claims | [Policies][policies] | Pass, by reading | `sort.js:94-98`, `sort.js:146`, `sort.js:181-186`, `sort.js:647`. `tests/private.mjs` covers it but was not run for this audit |
-| Name up to 75 characters, summary up to 132 | [Name][name], [Description][description] | Pass | 10 and 91: `manifest.json:3`, `manifest.json:5` |
+| Name up to 75 characters, summary up to 132 | [Name][name], [Description][description] | Pass | 11 and 91: `manifest.json:3`, `manifest.json:5` |
 | No misleading or blank listing text, no superlatives or status claims | [Listing requirements][listingreq], [Troubleshooting][trouble] | Pass | [listing.md](listing.md) |
 | No keyword spam. At most five sites or brands listed | [Spam FAQ][spam] | Pass | The description lists no example sites. "Tab" and "group" appear more than five times, which the FAQ allows where it is natural |
 | Google trademarks need attribution, and no Google logos | [Branding][branding] | Pass | None in the name, icon or description |

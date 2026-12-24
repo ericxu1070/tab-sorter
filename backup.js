@@ -18,10 +18,10 @@ function readBackup(text) {
   try {
     file = JSON.parse(text);
   } catch {
-    throw Error("That file isn't a Tab Sorter backup.");
+    throw Error("That file isn't a TabsForTabs backup.");
   }
-  need(isObject(file) && file.app === "tab-sorter", "That file isn't a Tab Sorter backup.");
-  need(file.format === 1, "That backup comes from a newer Tab Sorter. Update this one first.");
+  need(isObject(file) && file.app === "tab-sorter", "That file isn't a TabsForTabs backup.");
+  need(file.format === 1, "That backup comes from a newer TabsForTabs. Update this one first.");
   const { settings } = file;
   need(only(settings, BACKUP), "That backup is missing something, or has something extra.");
   const { learned, off, names, siteNames, groups, perSite } = settings;

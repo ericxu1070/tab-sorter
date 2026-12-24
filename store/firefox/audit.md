@@ -18,7 +18,7 @@ Checked December 24, 2026, against commit `3352c8f`, plus a second lint of the w
 |---|---|---|
 | 4 | Raise `strict_min_version` to `140.0` (`manifest.json:38`). Also `tests/build.mjs:9`, `README.md`, `AGENTS.md`, `docs/index.html` and `docs/browsers.json` | Firefox 139 doesn't know `data_collection_permissions`. Clears one linter warning (tried in a copy). |
 | 5 | Stop putting the browser, version and system in the feedback link, or say beside the button what it sends | Keeps the "none" declaration beyond question. |
-| 6 | Choose a name that differs from the "Tab Sorter" add-ons already on AMO | Avoids confusion. |
+| 6 | Done: renamed to "TabsForTabs", because AMO has other add-ons called "Tab Sorter" | Avoids confusion. |
 | 7 | Consider putting the upstream list in the source upload (359 KB) and letting `update-sites.py` read it | Policy says dependencies must be in the upload or come from official package managers. Whether that covers a data file from GitHub is unconfirmed. |
 
 No change needed: the add-on ID, `gecko_android`, the permissions, or the split view code.
@@ -101,7 +101,7 @@ Sources: [Policies](https://extensionworkshop.com/documentation/publish/add-on-p
 | License from the list; `MIT` exists | [Licenses](https://addons-server.readthedocs.io/en/latest/topics/api/licenses.html) | Ready |
 | Screenshots 1280 x 800 or 1.6:1, no added text | Listing guide | **To make** |
 | Doesn't imply Mozilla made or endorses it | [Distribution agreement](https://extensionworkshop.com/documentation/publish/firefox-add-on-distribution-agreement/) | Pass |
-| Names don't clash | No rule found | [Two](https://addons.mozilla.org/en-US/firefox/addon/tab-sorter/) [others](https://addons.mozilla.org/en-US/firefox/addon/tab-sorter-/) are called "Tab Sorter" (6) |
+| Names don't clash | No rule found | A web search found no "TabsForTabs". The closest add-on is "Tabs on Tabs" |
 
 **Unconfirmed:** the name length limit, the list and number of tags, the listing icon size, screenshot file limits, API rate limits, any age requirement in the distribution agreement, and what the new Developer Hub changed.
 
@@ -111,7 +111,7 @@ Sources: [Policies](https://extensionworkshop.com/documentation/publish/add-on-p
 
 1. Create or sign in to a Mozilla account and turn on two-step authentication ([required to use the Developer Hub](https://blog.mozilla.org/addons/2021/03/11/two-factor-authentication-required-for-extension-developers/)).
 2. Read and accept the distribution agreement and policies.
-3. Choose the public display name, the support email and the add-on name.
+3. Choose the public display name, the support email and check that nobody else uses the add-on name.
 4. For the API route, create the API key and secret.
 5. Submit, or approve someone else submitting, and answer reviewers.
 

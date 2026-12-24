@@ -7,7 +7,7 @@ $("file").onchange = async ({ target }) => {
   $("undo").hidden = true;
   try {
     await ready;
-    if (file.size > 5e6) throw Error("That file is too big to be a Tab Sorter backup.");
+    if (file.size > 5e6) throw Error("That file is too big to be a TabsForTabs backup.");
     const settings = readBackup(await file.text());
     const before = await latest();
     await chrome.runtime.sendMessage({ restore: settings });

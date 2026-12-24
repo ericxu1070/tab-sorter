@@ -1,6 +1,6 @@
 # Privacy
 
-Tab Sorter makes no network requests. It has no server, no account, no analytics and no ads. Nothing it knows leaves your browser unless you export it yourself or send feedback.
+TabsForTabs makes no network requests. It has no server, no account, no analytics and no ads. Nothing it knows leaves your browser unless you export it yourself or send feedback.
 
 ## What it reads
 
@@ -20,7 +20,7 @@ A group named after a page or a site carries that name. All of this is in the ex
 
 ## How it is used
 
-Only to sort your tabs, remember your choices and undo changes. It is never sold, shared or used for ads. Tab Sorter's use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+Only to sort your tabs, remember your choices and undo changes. It is never sold, shared or used for ads. TabsForTabs's use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.
 
 ## Private windows
 
@@ -32,7 +32,7 @@ Export saves a file with your settings and the sites you taught it, including th
 
 ## Feedback
 
-"Send feedback" and "Ask for support" open a new issue on GitHub with the browser's name and version, the Tab Sorter version and your operating system filled in. Sites, tab titles and groups are never filled in. GitHub receives those details when the page opens, because they are part of its address. Nothing is posted until you submit the form, which is public and needs a GitHub account. GitHub's own privacy policy applies there.
+"Send feedback" and "Ask for support" open a new issue on GitHub with the browser's name and version, the TabsForTabs version and your operating system filled in. Sites, tab titles and groups are never filled in. GitHub receives those details when the page opens, because they are part of its address. Nothing is posted until you submit the form, which is public and needs a GitHub account. GitHub's own privacy policy applies there.
 
 ## Erasing it
 

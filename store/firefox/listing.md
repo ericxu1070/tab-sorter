@@ -1,6 +1,6 @@
 # Firefox Add-ons listing
 
-Paste-ready text for a listed submission of Tab Sorter 2.1 on addons.mozilla.org (AMO). The rules behind it are in [audit.md](audit.md).
+Paste-ready text for a listed submission of TabsForTabs 2.1 on addons.mozilla.org (AMO). The rules behind it are in [audit.md](audit.md).
 
 Lines marked **CONFIRM** need a check before submitting. Mozilla published a post about a new Developer Hub on November 20, 2026, and its contents could not be read, so form labels and order may differ from the ones here.
 
@@ -36,19 +36,15 @@ Does the add-on need a source code submission? **Yes.**
 ## Name
 
 ```
-Tab Sorter
+TabsForTabs
 ```
 
-**CONFIRM:** AMO already lists at least two add-ons called "Tab Sorter". The address `tab-sorter` is taken, so AMO will need a different one. To tell this one apart, use this name in the listing and the manifest:
-
-```
-Tab Sorter: Named Tab Groups
-```
+A web search on December 24, 2026 found no add-on with this name. The closest is "Tabs on Tabs".
 
 ## Address (slug)
 
 ```
-tab-sorter-groups
+tabsfortabs
 ```
 
 **CONFIRM:** availability was not checked.
@@ -64,7 +60,7 @@ Sorts tabs into named groups as they load, and learns when you drag a tab to ano
 ## Description
 
 ```
-Tab Sorter puts your tabs into named tab groups as they load.
+TabsForTabs puts your tabs into named tab groups as they load.
 
 When you install it, a setup page asks what your tabs are mostly for, such as school, work or everyday browsing. It suggests groups that fit, and you choose which ones to use. Nothing moves until you finish setup.
 
@@ -95,7 +91,7 @@ Permissions
 
 It needs Firefox 139 or later on a computer. It doesn't work in Firefox for Android.
 
-Tab Sorter is open source under the MIT License. The list of known sites comes from v2fly/domain-list-community, also under the MIT License.
+TabsForTabs is open source under the MIT License. The list of known sites comes from v2fly/domain-list-community, also under the MIT License.
 ```
 
 - **CONFIRM:** compare the permission wording with Firefox's own install prompt.
@@ -137,7 +133,7 @@ AMO offers its own list of tags, which could not be read. Choose the ones that e
 A policy hosted on AMO is optional for an add-on that sends no data; a link from the listing is recommended. The policy page is `https://ericxu1070.github.io/tab-sorter/privacy.html`. Text for the AMO field:
 
 ```
-Tab Sorter has no server, no account, no analytics and no ads. It makes no network requests of its own. It opens a web page only when you click a link or button for one.
+TabsForTabs has no server, no account, no analytics and no ads. It makes no network requests of its own. It opens a web page only when you click a link or button for one.
 
 What it reads
 The address and title of your open tabs, to decide which group each one belongs in. It doesn't read what is on the pages.
@@ -162,7 +158,7 @@ The export file
 Export saves a file with your settings and the sites you taught it, including the partial paths described above. It doesn't contain your undo history or your open tabs. The file goes to your downloads.
 
 Feedback
-"Send feedback" and "Ask for support" open a form on GitHub. The link carries your browser's name and version, the Tab Sorter version and your operating system, so GitHub receives those when the page opens. Sites, tab titles and groups are never included. The form is posted publicly only if you submit it. GitHub's own privacy policy applies there.
+"Send feedback" and "Ask for support" open a form on GitHub. The link carries your browser's name and version, the TabsForTabs version and your operating system, so GitHub receives those when the page opens. Sites, tab titles and groups are never included. The form is posted publicly only if you submit it. GitHub's own privacy policy applies there.
 
 Erasing it
 Remove the extension and the browser deletes everything it saved. "Start over" and "Forget" can be undone, so a copy stays in the undo history until 10 newer changes push it out. Files you exported are yours to delete.

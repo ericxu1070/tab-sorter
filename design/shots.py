@@ -2,7 +2,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 E=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; out=E+'design/'; chk='chk-'
 MOCK='''(()=>{const st=%s,ls=[],G=%s,T=%s;const f=(o,q)=>Object.entries(q).every(([k,v])=>['currentWindow','windowId','pinned','active'].includes(k)||o[k]===v);
-globalThis.chrome={storage:{local:{get:async d=>({...d,...st}),set:async o=>{const c={};for(const k in o){st[k]=o[k];c[k]={newValue:o[k]}}ls.forEach(f=>f(c))}},session:{get:async()=>(%s)},onChanged:{addListener:f=>ls.push(f)}},runtime:{sendMessage:async()=>true},tabGroups:{query:async()=>G},tabs:{group(){},query:async q=>T.filter(t=>f(t,q)),create(){},getCurrent:async()=>T[0],remove(){}}}})()'''
+globalThis.chrome={storage:{local:{get:async d=>({...d,...st}),set:async o=>{const c={};for(const k in o){st[k]=o[k];c[k]={newValue:o[k]}}ls.forEach(f=>f(c))}},session:{get:async()=>(%s)},onChanged:{addListener:f=>ls.push(f)}},runtime:{sendMessage:async()=>true},windows:{WINDOW_ID_NONE:-1,getCurrent:async()=>({id:1}),getAll:async()=>[{id:1,incognito:false}]},tabGroups:{query:async()=>G},tabs:{group(){},query:async q=>T.filter(t=>f(t,q)),create(){},getCurrent:async()=>T[0],remove(){}}}})()'''
 import json,time
 ago=lambda label,minutes:dict(id=label,label=label,at=int(time.time()*1000)-minutes*60000)
 def g(*n): return [dict(id=i+1,title=t,color=c,windowId=1) for i,(t,c) in enumerate(n)]

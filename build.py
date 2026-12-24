@@ -78,8 +78,8 @@ def write_zip(files, target):
 def edge_privacy():
     """The same policy for Edge Add-ons, whose rules want it to speak about Edge and not about other stores."""
     text = (ROOT / "docs/privacy.html").read_text()
-    for old, new in [(r" Tab Sorter's use of information received from Google APIs[^<]*", ""), ("<title>Tab Sorter privacy", "<title>Tab Sorter for Microsoft Edge privacy"),
-                     ("Privacy policy. Last", "Privacy policy for Tab Sorter on Microsoft Edge. Last"), (r"tab-sorter/privacy\.html", "tab-sorter/privacy-edge.html"),
+    for old, new in [(r" TabsForTabs's use of information received from Google APIs[^<]*", ""), ("<title>TabsForTabs privacy", "<title>TabsForTabs for Microsoft Edge privacy"),
+                     ("Privacy policy. Last", "Privacy policy for TabsForTabs on Microsoft Edge. Last"), (r"tab-sorter/privacy\.html", "tab-sorter/privacy-edge.html"),
                      ("  <!-- Down to[^\n]*", "  <!-- Made from privacy.html by build.py; do not edit. -->")]:
         text, n = re.subn(old, new, text)
         assert n == 1, f"privacy.html changed: {old}"

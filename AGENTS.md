@@ -1,4 +1,4 @@
-# Tab Sorter
+# TabsForTabs
 
 Browser extension (Manifest V3, no build step to work on it) that sorts tabs into named groups. Chromium 123+ and Firefox 139+.
 

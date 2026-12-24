@@ -166,7 +166,7 @@ function draw() {
   if (kind === "mobile") {
     button("Copy the link for your computer", "./");
     get.onclick = (e) => { e.preventDefault(); copy(location.href.split("#")[0], get, "Link copied"); };
-    say("Tab Sorter runs in desktop browsers. Phone and tablet browsers don't let extensions group tabs.");
+    say("TabsForTabs runs in desktop browsers. Phone and tablet browsers don't let extensions group tabs.");
     also(link("See which browsers work", "#browsers"));
   } else if (kind === "unknown") {
     button("Pick your browser", "#install");
@@ -176,7 +176,7 @@ function draw() {
   } else if (kind === "unlisted") {
     button(`Request support for ${name}`, "#request");
     get.onclick = () => fillAsk(now);
-    say(`${name} isn't on our list, so we don't know if Tab Sorter works in it.`);
+    say(`${name} isn't on our list, so we don't know if TabsForTabs works in it.`);
     also(pickAnother("Pick a different browser"));
   } else if (kind === "no") {
     button(`Request support for ${name}`, "#request");
@@ -190,7 +190,7 @@ function draw() {
     also(link("See which browsers work", "#browsers"));
   } else if (kind === "old") {
     button(`Update ${name} first`, "#install");
-    say(`Tab Sorter needs ${name} ${entry.version} or newer. You have ${now.version}.`);
+    say(`TabsForTabs needs ${name} ${entry.version} or newer. You have ${now.version}.`);
     also(pickAnother("Pick a different browser"));
   } else {
     button(kind === "store" ? `Add to ${name}` : `Download for ${name}`, entry.store || entry.zip);
@@ -229,7 +229,7 @@ function steps(kind, entry, name, now) {
   if (kind === "unknown") return [el("h3", { textContent: "Which browser do you use?" }), p("Pick it from the menu to see if it works and how to install it."), gap(askFor("Mine isn't listed"))];
   if (kind === "unlisted") return [el("h3", { textContent: `We haven't looked at ${name} yet` }), p("Ask for it and we'll know someone wants it."), gap(el("p", {}, askFor(`Request support for ${name}`)))];
   if (kind === "against") return [el("h3", { textContent: `Not recommended in ${name}` }), p(entry.note)];
-  if (kind === "old") return [el("h3", { textContent: `Update ${name}, then come back` }), p(`Tab Sorter needs version ${entry.version} or newer. You have ${now.version}. In most browsers, opening the About page from the menu starts the update.`)];
+  if (kind === "old") return [el("h3", { textContent: `Update ${name}, then come back` }), p(`TabsForTabs needs version ${entry.version} or newer. You have ${now.version}. In most browsers, opening the About page from the menu starts the update.`)];
   if (kind === "store") return [el("h3", { textContent: "Add it from the store" }), el("p", {}, link(`Get it from ${entry.storeName || "the store"}`, entry.store, { className: "make" })), gap(p("A setup page opens when it's done. Pick what your tabs are for."))];
   if (kind === "no" && !(entry.status === "partial" && entry.zip)) return [el("h3", { textContent: `Not in ${name} for now` }), p(entry.note || "It can't run here today."), gap(el("p", {}, askFor(`Request support for ${name}`)))];
 

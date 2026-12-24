@@ -23,7 +23,7 @@ Nothing else in the package or manifest was found that must change first.
 
 ### Name
 
-Policy 1.1.2 bars names similar to other extensions (**search**). [TabSorter - Group Tabs & Find Duplicates][tabsorter] is already in Edge Add-ons and also groups tabs. "Tab Sorter Pro" is reported to be there too. The owner should choose between keeping "Tab Sorter" and accepting that risk, or using a more distinct name. The name comes from `manifest.json:3`, so changing it means a new zip.
+Policy 1.1.2 bars names similar to other extensions (**search**). The extension was called "Tab Sorter", close to [TabSorter - Group Tabs & Find Duplicates][tabsorter], which also groups tabs. It is now "TabsForTabs". A web search on December 24, 2026 found no extension with that name; the store's own search was not checked.
 
 ## Recommended
 
@@ -39,7 +39,7 @@ Policy 1.1.2 bars names similar to other extensions (**search**). [TabSorter - G
 |---|---|---|---|
 | 1.1 Listing matches what the extension does | [Policies][policies], search | Pass | [listing.md](listing.md) |
 | 1.1.1 One narrow purpose | [Policies][policies], search. [Publish][publish] | Pass | `manifest.json:5`. All actions serve tab grouping |
-| 1.1.2 No similar name or icon | [Policies][policies], search | **Risk** | `manifest.json:3`. See [Name](#name) |
+| 1.1.2 No similar name or icon | [Policies][policies], search | Pass, by web search | `manifest.json:3`. See [Name](#name) |
 | 1.1.2 No reference to other browsers | [Policies][policies], search | Pass with [listing.md](listing.md) | Name and description name none: `manifest.json:3`, `manifest.json:5`. The pages people see name none. Code comments do, such as `sort.js:1` |
 | 1.1.3 Fully working, no broken links | [Policies][policies], search | Pass, except the website | Tests below. The website and privacy page could not be opened from here |
 | 1.1.4 At most seven relevant search terms, 30 characters each, 21 words in all | [Policies][policies], search. [Publish][publish] | Pass | [listing.md](listing.md#search-terms-at-most-7-terms-30-characters-each-21-words-in-all) |
@@ -111,7 +111,7 @@ One developer reports an individual enrollment [blocked][qa-enroll] by an automa
 - The category list. The guide's picture shows only Accessibility.
 - Character limits for permission justifications.
 - Whether the small tile is required. The guide says optional, a policy summary says required.
-- Whether "Tab Sorter Pro" is in Edge Add-ons now.
+- Whether Edge's own search finds another "TabsForTabs".
 - The live website and privacy page, which were blocked here.
 
 [repo]: https://github.com/MicrosoftDocs/edge-developer/tree/main/microsoft-edge/extensions

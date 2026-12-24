@@ -12,10 +12,10 @@ The official pages could only be read through web search, not opened. Fields mar
 
 ## Store listing tab
 
-### Name (from the manifest, 10 of 75 characters)
+### Name (from the manifest, 11 of 75 characters)
 
 ```
-Tab Sorter
+TabsForTabs
 ```
 
 ### Summary (from the manifest `description`, 91 of 132 characters)
@@ -27,7 +27,7 @@ Sorts tabs into named groups as they load, and learns when you drag a tab to ano
 ### Detailed description
 
 ```
-Tab Sorter puts your tabs into named, colored tab groups as they load.
+TabsForTabs puts your tabs into named, colored tab groups as they load.
 
 When you install it, pick what your tabs are mostly for, such as work, school or shopping. It starts with groups that fit, and you can change every one of them. Nothing moves until you finish setup.
 
@@ -44,7 +44,7 @@ What it does
 Pinned tabs and tabs in split view are left alone.
 
 Your data
-Tab Sorter reads the address and title of your open tabs to choose a group for each one. It does not read what is on the pages. It saves your settings, the sites you taught it and your recent changes in this browser. It has no server, account, ads or analytics. If you choose Send feedback, it opens a GitHub page with your browser version, Tab Sorter version and operating system filled in.
+TabsForTabs reads the address and title of your open tabs to choose a group for each one. It does not read what is on the pages. It saves your settings, the sites you taught it and your recent changes in this browser. It has no server, account, ads or analytics. If you choose Send feedback, it opens a GitHub page with your browser version, TabsForTabs version and operating system filled in.
 
 In Incognito it only runs if you allow it, and it saves nothing about those tabs.
 
@@ -53,7 +53,7 @@ Permissions
 - Tab groups: to create, name, color and move groups.
 - Storage: to remember your settings and the sites you taught it.
 
-Tab Sorter is free and open source. The code and the issue list are on GitHub.
+TabsForTabs is free and open source. The code and the issue list are on GitHub.
 ```
 
 The "Send feedback" sentence is true today. Update it if the prefilled details are removed.
@@ -118,7 +118,7 @@ Optional. **check:** it takes a YouTube link, so `launch.mp4` would have to be u
 ### Single purpose
 
 ```
-Tab Sorter organizes the user's open tabs into named tab groups. It files tabs by site, and lets the user correct, rename, undo and back up that grouping.
+TabsForTabs organizes the user's open tabs into named tab groups. It files tabs by site, and lets the user correct, rename, undo and back up that grouping.
 ```
 
 ### Permission justifications
@@ -126,7 +126,7 @@ Tab Sorter organizes the user's open tabs into named tab groups. It files tabs b
 `tabs`:
 
 ```
-Tab Sorter chooses a group for each tab from the tab's address and title, so it needs the url and title of all open tabs, including tabs that finish loading in the background. It also uses the address to remember which group the user wants for a site after they drag a tab. activeTab is not enough: it covers only the current tab, and only after a click. No host permissions are requested and page content is never read.
+TabsForTabs chooses a group for each tab from the tab's address and title, so it needs the url and title of all open tabs, including tabs that finish loading in the background. It also uses the address to remember which group the user wants for a site after they drag a tab. activeTab is not enough: it covers only the current tab, and only after a click. No host permissions are requested and page content is never read.
 ```
 
 `tabGroups`:
