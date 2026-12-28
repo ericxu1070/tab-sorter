@@ -337,7 +337,7 @@
       "minVersion": "139",
       "package": "firefox",
       "storeName": "Firefox Add-ons",
-      "storeUrl": null,
+      "storeUrl": "https://addons.mozilla.org/firefox/addon/tabsfortabs/",
       "extensionsPage": "about:addons",
       "note": "Tested on Firefox 139 and 162 for Linux. Version 139 is the first with the full tab groups API.",
       "sources": [
@@ -354,7 +354,7 @@
       "minVersion": null,
       "package": "firefox",
       "storeName": "Firefox Add-ons",
-      "storeUrl": null,
+      "storeUrl": "https://addons.mozilla.org/firefox/addon/tabsfortabs/",
       "extensionsPage": "about:addons",
       "note": "Should sort each space separately and leave folders alone, going by Zen's source code. Not yet run in Zen, and groups may break with several synced windows.",
       "sources": [
@@ -372,7 +372,7 @@
       "minVersion": "139",
       "package": "firefox",
       "storeName": "Firefox Add-ons",
-      "storeUrl": null,
+      "storeUrl": "https://addons.mozilla.org/firefox/addon/tabsfortabs/",
       "extensionsPage": "about:addons",
       "note": "Another tab group extension supports LibreWolf, but we have not tested it.",
       "sources": [
@@ -389,7 +389,7 @@
       "minVersion": null,
       "package": "firefox",
       "storeName": "Firefox Add-ons",
-      "storeUrl": null,
+      "storeUrl": "https://addons.mozilla.org/firefox/addon/tabsfortabs/",
       "extensionsPage": "about:addons",
       "note": "Its source is based on Firefox 153 with tab groups on, but we have not tested it.",
       "sources": [
@@ -406,7 +406,7 @@
       "minVersion": null,
       "package": "firefox",
       "storeName": "Firefox Add-ons",
-      "storeUrl": null,
+      "storeUrl": "https://addons.mozilla.org/firefox/addon/tabsfortabs/",
       "extensionsPage": "about:addons",
       "note": "Floorp 12 is built on a new enough Firefox, but we have not tested it.",
       "sources": [
@@ -424,7 +424,7 @@
       "minVersion": "15.0",
       "package": "firefox",
       "storeName": "Firefox Add-ons",
-      "storeUrl": null,
+      "storeUrl": "https://addons.mozilla.org/firefox/addon/tabsfortabs/",
       "extensionsPage": "about:addons",
       "note": "The engine is new enough, but Mullvad advises against adding extensions because they can make you easier to identify.",
       "sources": [
@@ -442,7 +442,7 @@
       "minVersion": "15.0",
       "package": "firefox",
       "storeName": "Firefox Add-ons",
-      "storeUrl": null,
+      "storeUrl": "https://addons.mozilla.org/firefox/addon/tabsfortabs/",
       "extensionsPage": "about:addons",
       "note": "The engine is new enough, but we do not recommend adding extensions to a browser built for anonymity.",
       "sources": [

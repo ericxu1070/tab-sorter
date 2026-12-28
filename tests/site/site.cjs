@@ -21,7 +21,7 @@ const brands = (name, v, c = v) => [G, { brand: "Chromium", version: String(c) }
 const and = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko)";
 const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)";
 const ff = (v) => `Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:${v}.0) Gecko/20100101 Firefox/${v}.0`;
-const zipC = /downloads\/tab-sorter-chromium\.zip$/, zipF = /downloads\/tab-sorter-firefox\.zip$/, ask = /#request$/;
+const zipC = /downloads\/tab-sorter-chromium\.zip$/, amo = /^https:\/\/addons\.mozilla\.org\/firefox\/addon\/tabsfortabs\/$/, ask = /#request$/;
 // name, visitor, button label, button link, text under the button, install steps
 const CASES = [
   ["Chrome", { ua: cr(150), brands: brands("Google Chrome", 150) }, "Download for Chrome", zipC, /Chrome or a Chrome-based browser/, /chrome:\/\/extensions.*Load unpacked/s],
@@ -40,7 +40,7 @@ const CASES = [
   ["Arc", { ua: cr(150), brands: brands("Google Chrome", 150), arc: true }, "Request support for Arc", ask, /^Not supported\. /, /Not in Arc/],
   ["Unknown Chromium", { ua: cr(150), brands: brands("Comet", 150) }, "Request support for Comet", ask, /isn't on our list/, /haven't looked/],
   ["Plain Chromium, unlisted", { ua: cr(150), brands: [G, { brand: "Chromium", version: "150" }] }, "Request support for Chromium", ask, /isn't on our list/, /haven't looked/],
-  ["Firefox", { ua: ff(150) }, "Download for Firefox", zipF, /removes it when you close Firefox/, /about:debugging.*Load Temporary Add-on.*isn't signed/s],
+  ["Firefox", { ua: ff(150) }, "Add to Firefox", amo, /^/, /Get it from/],
   ["Old Firefox", { ua: ff(128) }, "Update Firefox first", /#install$/, /139 or newer\. You have 128/, /Update Firefox/],
   ["Safari", { ua: `${mac} Version/19.0 Safari/605.1.15` }, "Request support for Safari", ask, /^Not supported\. /, /Not in Safari/],
   ["Samsung Internet", { ua: `${and} SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36` }, "Copy the link for your computer", /tab-sorter\/$/, /desktop browsers/, /on your computer/],
@@ -87,7 +87,7 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
       }
       if (name === "Garbage") {
         await page.selectOption("#browser", "firefox");
-        ok("picking a browser by hand", (await read(page)).label === "Download for Firefox", await read(page));
+        ok("picking a browser by hand", (await read(page)).label === "Add to Firefox", await read(page));
         await page.selectOption("#browser", "opera");
         ok("picking a partial one gives no download button", (await read(page)).label === "Request support for Opera", await read(page));
         await page.selectOption("#browser", "tor");
@@ -116,7 +116,7 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
     await page.close();
 
     page = await open(null, FIX, { javaScriptEnabled: false });
-    ok("no JavaScript: both downloads", (await page.locator("a[href$='chromium.zip']:visible").count()) > 0 && (await page.locator("a[href$='firefox.zip']:visible").count()) > 0);
+    ok("no JavaScript: the download and the store link", (await page.locator("a[href$='chromium.zip']:visible").count()) > 0 && (await page.locator("a[href^='https://addons.mozilla.org/']:visible").count()) > 0);
     ok("no JavaScript: the browser's own video controls, with room under the picture", await page.locator("#film[controls]").evaluate((v) => v.clientHeight - v.clientWidth * 9 / 16 > 100) && !(await page.locator("#film-bar").isVisible()));
     await page.close();
 

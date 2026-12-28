@@ -41,10 +41,8 @@ Pick what your tabs are mostly for, and TabsForTabs starts with groups that fit.
 
 ## Install
 
-TabsForTabs isn't in any store yet. Download a zip and unzip it:
-
-- **Chromium browsers, version 123 or later:** get the [Chromium zip](https://ericxu1070.github.io/tab-sorter/downloads/tab-sorter-chromium.zip). Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick the unzipped folder.
-- **Firefox 139 or later:** get the [Firefox zip](https://ericxu1070.github.io/tab-sorter/downloads/tab-sorter-firefox.zip). Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick `manifest.json`. Firefox removes it when it closes.
+- **Firefox 139 or later:** [add it from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tabsfortabs/).
+- **Chromium browsers, version 123 or later:** it isn't in their stores yet. Download and unzip the [Chromium zip](https://ericxu1070.github.io/tab-sorter/downloads/tab-sorter-chromium.zip). Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick the unzipped folder.
 
 The browser has to offer tab groups to extensions. If yours doesn't, the popup says so and has a button to ask for support.
 

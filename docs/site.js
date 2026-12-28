@@ -151,7 +151,7 @@ function verdict(now) {
   return { kind: entry.store ? "store" : "zip" };
 }
 
-const NO_STORE = $("install-about").textContent;
+const BY_HAND = $("install-about").textContent;
 function draw() {
   const now = shown();
   const { entry } = now;
@@ -203,7 +203,6 @@ function draw() {
     }
     const twin = picked === null && !me.sure;
     if (twin && me.engine === "chromium") say("You're on Chrome or a Chrome-based browser. Some of those look exactly like Chrome to this page, and not all of them work. If yours isn't Chrome, pick it.");
-    else if (entry.zip === ZIP.firefox && kind === "zip") say(`${standing}${twin ? " If yours is based on Firefox but isn't Firefox, pick it below." : ""} For now Firefox removes it when you close Firefox, because it isn't signed yet.`.trim());
     else say(standing);
     also(pickAnother(twin && me.engine === "chromium" ? "Pick your browser" : `Not using ${name}?`), ...(kind === "zip" ? [link("How to install it", "#install")] : []));
   }
@@ -211,8 +210,7 @@ function draw() {
   $("window-title").textContent = name ? (kind === "zip" || kind === "store" ? `Install in ${name}` : kind === "mobile" ? "On your computer" : name) : "Pick your browser";
   $("browser").value = picked ?? entry?.id ?? "";
   $("steps").replaceChildren(...steps(kind, entry, name, now));
-  $("install-about").textContent = kind === "store" ? "Your browser adds it from its store and keeps it up to date."
-    : browsers.some((b) => b.store) ? "Some browsers can add it from their store. In the others, you add the downloaded file yourself." : NO_STORE;
+  $("install-about").textContent = kind === "store" ? "Your browser adds it from its store and keeps it up to date." : BY_HAND;
   const mark = entry && STATUS[entry.status];
   $("standing").replaceChildren(...(mark ? [chip(mark), el("p", { textContent: [entry.note, proof(entry)].filter(Boolean).join(" ") })] : []));
 }
@@ -232,28 +230,22 @@ function steps(kind, entry, name, now) {
   if (kind === "unlisted") return [el("h3", { textContent: `We haven't looked at ${name} yet` }), p("Ask for it and we'll know someone wants it."), gap(el("p", {}, askFor(`Request support for ${name}`)))];
   if (kind === "against") return [el("h3", { textContent: `Not recommended in ${name}` }), p(entry.note)];
   if (kind === "old") return [el("h3", { textContent: `Update ${name}, then come back` }), p(`TabsForTabs needs version ${entry.version} or newer. You have ${now.version}. In most browsers, opening the About page from the menu starts the update.`)];
-  if (kind === "store") return [el("h3", { textContent: "Add it from the store" }), el("p", {}, link(`Get it from ${entry.storeName || "the store"}`, entry.store, { className: "make" })), gap(p("A setup page opens when it's done. Pick what your tabs are for."))];
-  if (kind === "no" && !(entry.status === "partial" && entry.zip)) return [el("h3", { textContent: `Not in ${name} for now` }), p(entry.note || "It can't run here today."), gap(el("p", {}, askFor(`Request support for ${name}`)))];
+  const partial = entry.status === "partial";
+  if (entry.store && (kind === "store" || partial)) return [el("h3", { textContent: partial ? "You can try it, but expect problems" : "Add it from the store" }), el("p", {}, link(`Get it from ${entry.storeName || "the store"}`, entry.store, { className: "make" })), gap(p("A setup page opens when it's done. Pick what your tabs are for."))];
+  if (kind === "no" && !(partial && entry.zip)) return [el("h3", { textContent: `Not in ${name} for now` }), p(entry.note || "It can't run here today."), gap(el("p", {}, askFor(`Request support for ${name}`)))];
 
   const row = (...parts) => el("li", {}, ...parts);
   const small = (textContent) => el("small", { textContent });
   const get = link("Download the zip", entry.zip, { download: "" });
   const setup = row("A setup page opens. Pick what your tabs are for.");
-  const list = entry.zip === ZIP.firefox
-    ? [
-        row(get, ". Leave it zipped."),
-        row(`Copy this address and paste it into ${name}'s address bar.`, address(/^about:debugging/.test(entry.address) ? entry.address : "about:debugging#/runtime/this-firefox")),
-        row("Click Load Temporary Add-on and choose the zip.", small("Firefox removes it when you close Firefox. That's its rule for add-ons that aren't signed, and this one isn't signed yet.")),
-        setup,
-      ]
-    : [
-        row(get, " and unzip it into a folder you'll keep.", small("The browser runs it from that folder, so don't delete it.")),
-        entry.address ? row(`Copy this address and paste it into ${name}'s address bar.`, address(entry.address), small("Web pages aren't allowed to open it for you.")) : row(`Open the extensions page from ${name}'s menu.`),
-        row("Turn on Developer mode."),
-        row("Click Load unpacked and choose the unzipped folder.", small("It's the one with manifest.json inside. It won't update by itself when added this way.")),
-        setup,
-      ];
-  const head = entry.status === "partial" ? [el("h3", { textContent: "You can try it, but expect problems" })] : [];
+  const list = [
+    row(get, " and unzip it into a folder you'll keep.", small("The browser runs it from that folder, so don't delete it.")),
+    entry.address ? row(`Copy this address and paste it into ${name}'s address bar.`, address(entry.address), small("Web pages aren't allowed to open it for you.")) : row(`Open the extensions page from ${name}'s menu.`),
+    row("Turn on Developer mode."),
+    row("Click Load unpacked and choose the unzipped folder.", small("It's the one with manifest.json inside. It won't update by itself when added this way.")),
+    setup,
+  ];
+  const head = partial ? [el("h3", { textContent: "You can try it, but expect problems" })] : [];
   return [...head, el("ol", {}, ...list)];
 }
 
