@@ -9,7 +9,7 @@ const link = (text, href, props = {}) => el("a", { textContent: text, href, ...p
 const REPO = $("repo").href;
 for (const a of document.querySelectorAll("[data-repo]")) a.href = REPO + a.dataset.repo;
 
-// The video's own words run along its bottom edge, so its controls sit under it, in full screen too. The browser's own stay
+// The video's captions run along its bottom edge, so its controls sit under it, in full screen too. The browser's own stay
 // for people without JavaScript, with room made for them in site.css.
 {
   const film = $("film"), seek = $("film-seek"), player = $("player");

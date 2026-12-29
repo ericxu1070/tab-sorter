@@ -127,7 +127,7 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
       const labelled = (name) => page.waitForFunction((name) => document.querySelector("#film-play").textContent === name, name, { timeout: 3000 }).then(() => true, () => false);
       ok("video waits to be asked", await film.evaluate((v) => v.paused && !v.autoplay && v.preload !== "auto"));
       const clear = () => page.evaluate(() => !document.querySelector("#film").controls && !document.querySelector("#film").textTracks.length && document.querySelector("#film-bar").getBoundingClientRect().top >= document.querySelector("#film").getBoundingClientRect().bottom);
-      ok("nothing covers the words in the video", await clear());
+      ok("nothing covers the captions in the video", await clear());
       ok("video plays", await film.evaluate(async (v) => {
         v.muted = true;
         await v.play();
@@ -141,7 +141,7 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
       await page.click("#film-mute");
       const loud = await says(false, "Mute");
       await page.click("#film-mute");
-      ok("mute button turns the music off and on", loud && await says(true, "Unmute"));
+      ok("mute button turns the sound off and on", loud && await says(true, "Unmute"));
       await page.focus("#film-seek"); await page.keyboard.press("End"); await page.keyboard.press("Home");
       ok("slider moves the video", await film.evaluate((v) => v.currentTime < 0.2));
       await page.click("#film-full");
