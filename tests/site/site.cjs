@@ -171,6 +171,20 @@ function spoof({ ua, brands, platform, mobile = false, touch = 0, brave, arc }) 
     ok("one h1, all images have alt", await page.evaluate(() => document.querySelectorAll("h1").length === 1 && [...document.images].every((i) => i.hasAttribute("alt"))));
     await page.close();
 
+    // What search engines read. The addresses in it have to be real files, and the length has to be the video's.
+    page = await open(chrome);
+    const seo = await page.evaluate(async () => {
+      const film = document.querySelector("#film");
+      if (!film.duration) await new Promise((done) => { film.onloadedmetadata = film.onerror = done; film.preload = "metadata"; film.load(); });
+      return { title: document.title.length, about: document.querySelector("meta[name=description]").content.length, data: JSON.parse(document.querySelector("script[type='application/ld+json']").textContent), seconds: Math.round(film.duration) };
+    });
+    ok("title and description fit in a search result", seo.title <= 60 && seo.about <= 160, seo);
+    ok("structured data has the video's real length", seo.data.find((d) => d["@type"] === "VideoObject").duration === `PT${seo.seconds}S`, seo);
+    const home = "https://ericxu1070.github.io/tab-sorter/";
+    const listed = [...JSON.stringify(seo.data).split('"'), ...fs.readFileSync(path.join(docs, "sitemap.xml"), "utf8").split(/[<>]/)].filter((s) => s.startsWith(home)).map((s) => s.slice(home.length) || "index.html");
+    ok("sitemap and structured data point at real files", listed.length === 6 && listed.every((f) => fs.existsSync(path.join(docs, f))), listed);
+    await page.close();
+
     const policy = path.join(docs, "..", "PRIVACY.md");
     if (fs.existsSync(policy)) {
       page = await open(null); await page.goto(URL_ + "privacy.html");

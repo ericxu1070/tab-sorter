@@ -33,8 +33,8 @@ section { padding-top: 104px; scroll-margin-top: -40px; }
 .make, .plain, .chip, .copy button, .set button, a { transition: background-color .15s, filter .15s, transform .15s, text-decoration-color .15s; }
 .make:hover { filter: brightness(1.06); } .plain:hover { background: var(--line); }
 .make:active, .plain:active, button.chip:active { filter: brightness(.88); transform: translateY(1px); }
-.lede a, .text a, #alt a, .promises + p a, footer a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
-.lede a:hover, .text a:hover, #alt a:hover, .promises + p a:hover, footer a:hover { text-decoration-color: currentColor; }
+.lede a, .text a, #alt a, .promises a, .promises + p a, footer a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.lede a:hover, .text a:hover, #alt a:hover, .promises a:hover, .promises + p a:hover, footer a:hover { text-decoration-color: currentColor; }
 
 /* The sky, with the tab strip along its lower edge. */
 .sky { background: var(--strip); overflow: hidden; }

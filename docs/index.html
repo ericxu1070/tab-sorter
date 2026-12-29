@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TabsForTabs: browser tabs that sort themselves into groups</title>
-<meta name="description" content="A free, open source browser extension that puts your tabs into named groups as they open. Everything stays on your computer.">
+<title>TabsForTabs: automatic tab groups for Chrome and Firefox</title>
+<meta name="description" content="Free, open source extension that groups your tabs automatically in Chrome, Edge, Brave and Firefox. Drag a tab to teach it. Nothing leaves your browser.">
 <link rel="canonical" href="https://ericxu1070.github.io/tab-sorter/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TabsForTabs">
@@ -19,6 +19,35 @@
 <meta name="theme-color" content="#061a30" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TabsForTabs",
+  "url": "https://ericxu1070.github.io/tab-sorter/",
+  "description": "Free, open source extension that groups your tabs automatically in Chrome, Edge, Brave and Firefox. Drag a tab to teach it. Nothing leaves your browser.",
+  "image": "https://ericxu1070.github.io/tab-sorter/media/og.png",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "offers": {
+   "@type": "Offer",
+   "price": 0,
+   "priceCurrency": "USD"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "TabsForTabs: tabs in the wild",
+  "description": "A 28-second nature documentary about 41 open tabs that sort themselves into groups.",
+  "thumbnailUrl": "https://ericxu1070.github.io/tab-sorter/media/poster.jpg",
+  "contentUrl": "https://ericxu1070.github.io/tab-sorter/media/launch.mp4",
+  "uploadDate": "2026-12-29T00:41:58-08:00",
+  "duration": "PT28S"
+ }
+]
+</script>
 <script src="detect.js" defer></script>
 <script src="site.js" defer></script>
 </head>
@@ -174,6 +203,18 @@
       <div><dt>It never closes a tab</dt><dd>Deleting a group only takes its tabs out of the group. They stay open.</dd></div>
     </dl>
     <p><a href="privacy.html">Read the full privacy policy</a></p>
+  </section>
+
+  <section id="questions">
+    <h2>Questions about grouping tabs</h2>
+    <dl class="promises">
+      <div><dt>How do I group tabs automatically in Chrome?</dt><dd>Install TabsForTabs and pick what your tabs are mostly for. From then on it puts each tab in a named tab group as it loads. It isn't in the Chrome Web Store yet, so you <a href="#install">add it yourself</a>. It needs Chrome 123 or newer, and works in Edge and Brave too.</dd></div>
+      <div><dt>Does Firefox have automatic tab groups?</dt><dd>Firefox has tab groups, and TabsForTabs fills them for you. <a href="https://addons.mozilla.org/firefox/addon/tabsfortabs/">Add it from Firefox Add-ons</a> on Firefox 139 or newer.</dd></div>
+      <div><dt>Can it group tabs by website?</dt><dd>Yes. When two or more tabs come from a site that fits none of your groups, they get a group with the site's name. You can also make a group from any site in the popup.</dd></div>
+      <div><dt>Does it use AI to sort tabs?</dt><dd>No. It goes by each tab's address and title, a list of known sites that ships inside it, and what you taught it by dragging. Nothing is sent anywhere.</dd></div>
+      <div><dt>What about pinned tabs and private windows?</dt><dd>Pinned tabs stay where they are. It only runs in private windows if you allow it in your browser's settings, and it remembers nothing about them.</dd></div>
+      <div><dt>Can I use the same groups on another computer?</dt><dd>Yes. Export your settings to a file, then import the file on the other computer.</dd></div>
+    </dl>
   </section>
 
   <section id="source">
