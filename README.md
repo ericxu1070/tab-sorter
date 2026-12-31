@@ -13,7 +13,7 @@ A free, private browser extension for Chromium browsers and Firefox.
 ![Chromium 123+](https://img.shields.io/badge/Chromium-123%2B-blue)
 ![Firefox 139+](https://img.shields.io/badge/Firefox-139%2B-blue)
 
-[Website](https://ericxu1070.github.io/tab-sorter/) · [Install](#install) · [Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md) · [Send feedback](https://github.com/ericxu1070/tab-sorter/issues/new?template=feedback.yml)
+[Website](https://ericxu1070.github.io/tab-sorter/) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tabsfortabs/) · [Install](#install) · [Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md) · [Send feedback](https://github.com/ericxu1070/tab-sorter/issues/new?template=feedback.yml)
 
 <picture>
   <source srcset="docs/media/tabs-dark.png" media="(prefers-color-scheme: dark)">
